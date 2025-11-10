@@ -1,0 +1,72 @@
+---
+// レスポンシブ対応のコンポーネント例
+---
+
+<div class="card">
+  <h3 class="card-title">カードタイトル</h3>
+  <p class="card-text">これはレスポンシブ対応のカードコンポーネントの例です。</p>
+</div>
+
+<style>
+  .card {
+    padding: var(--spacing-md);
+    background: var(--color-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-base);
+    transition: all var(--transition-base);
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .card-title {
+    font-size: var(--font-size-xl);
+    margin: 0 0 var(--spacing-sm) 0;
+    color: var(--color-text);
+  }
+
+  .card-text {
+    font-size: var(--font-size-base);
+    color: var(--color-text-light);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* モバイル: フル幅、デスクトップ: 最大幅制限 */
+  .card {
+    width: 100%;
+  }
+
+  /* タブレット以上（768px以上） */
+  @media (min-width: 768px) {
+    .card {
+      max-width: 400px;
+    }
+
+    .card-title {
+      font-size: var(--font-size-2xl);
+    }
+  }
+
+  /* デスクトップ以上（1024px以上） */
+  @media (min-width: 1024px) {
+    .card {
+      padding: var(--spacing-lg);
+      max-width: 500px;
+    }
+
+    .card-text {
+      font-size: var(--font-size-lg);
+    }
+  }
+
+  /* 大型デスクトップ（1280px以上） */
+  @media (min-width: 1280px) {
+    .card {
+      max-width: 600px;
+    }
+  }
+</style>
+

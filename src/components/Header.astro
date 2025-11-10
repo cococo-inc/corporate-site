@@ -1,0 +1,347 @@
+---
+// ヘッダーコンポーネント
+interface Props {
+  siteName?: string;
+  logoUrl?: string;
+}
+
+const { 
+  siteName = 'COCOCO',
+  logoUrl = '/logo.svg'
+} = Astro.props;
+---
+
+<header class="header" data-header>
+  <div class="header-container">
+    <div class="header-logo">
+      <a href="/" class="logo-link">
+        <img src={logoUrl} alt={siteName} class="logo-image" />
+      </a>
+    </div>
+
+    <nav class="header-nav" data-header-nav aria-label="メインナビゲーション">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="/about" class="nav-link">会社概要</a>
+        </li>
+        <li class="nav-item">
+          <a href="/contact" class="nav-link">お問い合わせ</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header-actions" data-header-actions>
+      <a href="/download" class="btn btn-outline">資料ダウンロード</a>
+      <a href="/contact" class="btn btn-primary">無料相談する</a>
+    </div>
+
+    <button class="header-toggle" aria-label="メニューを開く" aria-expanded="false" id="menu-toggle">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    top: 0;
+    z-index: 100;
+    background-color: transparent;
+    height: 105px;
+    width: 100%;
+    transition: background-color var(--transition-base);
+
+    &.scrolled {
+      background-color: #ffffff !important;
+      box-shadow: var(--shadow-sm);
+    }
+  }
+
+  .header-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 60px;
+    height: 100%;
+  }
+
+  .header-logo {
+    flex-shrink: 0;
+  }
+
+  .logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .logo-image {
+    width: 146.143px;
+    height: 31.969px;
+    display: block;
+  }
+
+  .header-nav {
+    flex: 1;
+    display: none;
+    justify-content: right;
+    margin-left: auto;
+    margin-right: 40px;
+    margin-bottom: 0;
+
+    @media (min-width: 768px) {
+      display: flex;
+    }
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav-item {
+    margin: 0;
+  }
+
+  .nav-link {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Noto Sans CJK JP', 'Noto Sans JP', sans-serif;
+    color: var(--cococo-black, #0c0c0c);
+    text-decoration: none;
+    letter-spacing: 0.48px;
+    line-height: 1.8;
+    transition: color var(--transition-base);
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+
+  .header-actions {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+
+    @media (min-width: 768px) {
+      display: flex;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 6px 12px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Noto Sans CJK JP', 'Noto Sans JP', sans-serif;
+    line-height: 1.8;
+    text-decoration: none;
+    border-radius: 23px;
+    transition: all var(--transition-base);
+    white-space: nowrap;
+    width: 160px;
+  }
+
+  .btn-outline {
+    color: var(--cococo-black, #0c0c0c);
+    background-color: transparent;
+    border: 1px solid var(--cococo-black, #0c0c0c);
+
+    &:hover {
+      background-color: var(--color-bg-secondary);
+    }
+  }
+
+  .btn-primary {
+    color: #ffffff !important;
+    background-color: #0c0c0c !important;
+    background: #0c0c0c !important; // グラデーションを上書き
+    border: none;
+    letter-spacing: 0.75px;
+    box-shadow: none !important; // グローバルスタイルのbox-shadowを削除
+
+    &:hover {
+      background-color: #000000 !important;
+      background: #000000 !important; // ホバー時もグラデーションを上書き
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+  }
+
+  .header-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+
+    @media (min-width: 768px) {
+      display: none;
+    }
+  }
+
+  .hamburger-line {
+    width: 100%;
+    height: 2px;
+    background-color: var(--cococo-black, #0c0c0c);
+    border-radius: 2px;
+    transition: all var(--transition-base);
+  }
+
+  /* モバイルメニュー */
+  .header-toggle[aria-expanded="true"] {
+    .hamburger-line {
+      &:nth-child(1) {
+        transform: rotate(45deg) translate(8px, 8px);
+      }
+
+      &:nth-child(2) {
+        opacity: 0;
+      }
+
+      &:nth-child(3) {
+        transform: rotate(-45deg) translate(8px, -8px);
+      }
+    }
+  }
+
+  /* タブレット・モバイル表示時の調整 */
+  @media (max-width: 767px) {
+    .header-container {
+      padding: 0 20px;
+    }
+
+    .header-nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background-color: var(--color-bg);
+      border-top: 1px solid var(--color-border);
+      box-shadow: var(--shadow-md);
+      padding: var(--spacing-md);
+      margin: 0;
+      flex: none;
+
+      &:global(.nav-open) {
+        display: block;
+      }
+    }
+
+    .nav-list {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .nav-link {
+      padding: var(--spacing-sm) var(--spacing-md);
+      border-radius: var(--radius-md);
+
+      &:hover {
+        background-color: var(--color-bg-secondary);
+      }
+    }
+
+    .header-actions {
+      position: static;
+      flex-direction: column;
+      width: 100%;
+      padding: var(--spacing-md);
+      transform: none;
+      gap: var(--spacing-sm);
+      border-top: 1px solid var(--color-border);
+      background-color: var(--color-bg);
+
+      &:global(.nav-open) {
+        display: flex;
+      }
+    }
+
+    .btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<script is:inline>
+  // スクロール位置に応じてHeaderの背景を変更
+  (function() {
+    const SCROLL_THRESHOLD = 10; // このpx数以上スクロールしたら白背景になる
+    
+    function initHeaderScroll() {
+      const header = document.querySelector('[data-header]');
+      if (!header) {
+        // DOMが読み込まれるまで待つ
+        setTimeout(initHeaderScroll, 100);
+        return;
+      }
+      
+      function handleScroll() {
+        const scrollY = window.scrollY || window.pageYOffset;
+        
+        if (scrollY > SCROLL_THRESHOLD) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      }
+
+      // 初回読み込み時とスクロール時に実行
+      handleScroll();
+      window.addEventListener('scroll', handleScroll, { passive: true });
+    }
+
+    // DOMContentLoadedまたは即座に実行
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initHeaderScroll);
+    } else {
+      initHeaderScroll();
+    }
+  })();
+
+  // モバイルメニューのトグル機能
+  function initMobileMenu() {
+    const menuToggle = document.getElementById('menu-toggle');
+    const headerNav = document.querySelector('[data-header-nav]');
+    const headerActions = document.querySelector('[data-header-actions]');
+
+    if (menuToggle && headerNav) {
+      menuToggle.addEventListener('click', () => {
+        const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+        headerNav.classList.toggle('nav-open');
+        
+        if (headerActions) {
+          headerActions.classList.toggle('nav-open');
+        }
+      });
+    }
+  }
+
+  // DOMContentLoadedまたは即座に実行
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMobileMenu);
+  } else {
+    initMobileMenu();
+  }
+</script>

@@ -1,0 +1,38 @@
+---
+// CSS Modulesの使用例
+import styles from './Button.module.css';
+
+interface Props {
+  variant?: 'primary' | 'secondary';
+  size?: 'small' | 'medium' | 'large';
+  disabled?: boolean;
+  href?: string;
+  children: string;
+}
+
+const { 
+  variant = 'primary', 
+  size = 'medium', 
+  disabled = false,
+  href,
+  children 
+} = Astro.props;
+
+const classNames = [
+  styles.button,
+  variant === 'secondary' && styles.secondary,
+  size === 'small' && styles.small,
+  size === 'large' && styles.large,
+].filter(Boolean).join(' ');
+---
+
+{href ? (
+  <a href={href} class={classNames} class:list={{ [styles.button]: true, disabled }}>
+    {children}
+  </a>
+) : (
+  <button class={classNames} disabled={disabled}>
+    {children}
+  </button>
+)}
+

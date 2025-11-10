@@ -1,11 +1,121 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import { getImage } from 'astro:assets';
+import bgTopMv from '../assets/bg_top_mv.jpg';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// WebPに最適化された画像を取得
+const optimizedImage = await getImage({
+	src: bgTopMv,
+	format: 'webp',
+	quality: 80,
+});
+
 ---
 
 <Layout>
-	<Welcome />
+	<div class="hero-section">
+		<div class="hero-section__bg" style={`background-image: url(${optimizedImage.src});`}></div>
+		<div class="hero-section__content">
+			<section>
+				<h1>顧客と共に考え、<br>
+					体験と成果をつくる<br>
+					デジタルエージェンシー</h1>
+				<p>テクノロジーを​軸に、​体験と​ビジネスの​両面から​事業に​伴走します。​</p>
+			</section>
+			<section>
+				<h2>デジタルエージェンシーとは</h2>
+				<p>テクノロジーを​軸に、​体験と​ビジネスの​両面から​事業に​伴走します。​</p>	
+			</section>
+		</div>
+	</div>
 </Layout>
+
+<style>
+	.hero-section {
+		position: relative;
+		min-height: 100vh;
+		overflow: hidden;
+		padding-top: 105px;
+	}
+
+	.hero-section__bg {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 120%;
+		background-size: cover;
+		background-position: center;
+		background-repeat: no-repeat;
+		will-change: transform;
+		z-index: -1;
+	}
+
+	.hero-section__content {
+		position: relative;
+		z-index: 1;
+	}
+</style>
+
+<script is:inline>
+	// パララックス効果の実装
+	(function() {
+		let ticking = false;
+		let heroSection = null;
+		let bgElement = null;
+
+		function init() {
+			heroSection = document.querySelector('.hero-section');
+			bgElement = document.querySelector('.hero-section__bg');
+			
+			if (!heroSection || !bgElement) {
+				// 要素がまだ読み込まれていない場合は少し待つ
+				setTimeout(init, 100);
+				return;
+			}
+			
+			updateParallax();
+			window.addEventListener('scroll', requestTick, { passive: true });
+			window.addEventListener('resize', updateParallax, { passive: true });
+		}
+
+		function updateParallax() {
+			if (!heroSection || !bgElement) return;
+			
+			const scrolled = window.pageYOffset || window.scrollY || 0;
+			const heroRect = heroSection.getBoundingClientRect();
+			const heroTop = heroRect.top + scrolled;
+			const heroBottom = heroTop + heroSection.offsetHeight;
+			
+			// セクションがビューポート内にある場合のみパララックス効果を適用
+			if (scrolled + window.innerHeight >= heroTop && scrolled <= heroBottom) {
+				// スクロール位置に基づいて背景を移動（0.5倍速でゆっくり動く）
+				const parallaxOffset = (scrolled - heroTop) * 0.5;
+				bgElement.style.transform = 'translateY(' + parallaxOffset + 'px)';
+			} else if (scrolled < heroTop) {
+				// セクションより上にいる場合は初期位置
+				bgElement.style.transform = 'translateY(0px)';
+			} else if (scrolled > heroBottom) {
+				// セクションより下にいる場合は最終位置を保持
+				const maxOffset = (heroBottom - heroTop) * 0.5;
+				bgElement.style.transform = 'translateY(' + maxOffset + 'px)';
+			}
+			
+			ticking = false;
+		}
+
+		function requestTick() {
+			if (!ticking) {
+				window.requestAnimationFrame(updateParallax);
+				ticking = true;
+			}
+		}
+
+		// DOMContentLoadedまたは既に読み込まれている場合
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', init);
+		} else {
+			init();
+		}
+	})();
+</script>

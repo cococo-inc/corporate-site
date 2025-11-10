@@ -1,0 +1,59 @@
+---
+// 要素ごとのmargin定義の使用例
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <main class="container">
+    <!-- セクション要素 - elements.cssで定義されたmarginが適用される -->
+    <section>
+      <h1>メインタイトル</h1>
+      <p>これは段落です。typography.cssで定義されたmargin-bottomが適用されます。</p>
+      <p>2つ目の段落も同様にmarginが適用されます。</p>
+    </section>
+
+    <!-- 大きなセクション -->
+    <section class="hero">
+      <h2>ヒーローセクション</h2>
+      <p>大きなセクションには、より大きなmarginが適用されます。</p>
+    </section>
+
+    <!-- 通常のセクション -->
+    <section>
+      <h3>通常のセクション</h3>
+      <p>コンテンツの内容...</p>
+      
+      <ul>
+        <li>リストアイテム1</li>
+        <li>リストアイテム2</li>
+        <li>リストアイテム3</li>
+      </ul>
+    </section>
+
+    <!-- コンポーネント固有のmarginを定義する例 -->
+    <section class="custom-section">
+      <h2>カスタムセクション</h2>
+      <p>このセクションは、コンポーネント内でカスタムmarginを定義しています。</p>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  /* コンポーネント固有のmarginを定義 */
+  .custom-section {
+    /* グローバルスタイルを上書き */
+    margin: var(--spacing-3xl) 0;
+    padding: var(--spacing-2xl);
+    background-color: var(--color-bg-secondary);
+    border-radius: var(--radius-lg);
+  }
+
+  /* レスポンシブ対応 */
+  @media (min-width: 768px) {
+    .custom-section {
+      margin: var(--spacing-3xl) 0;
+      padding: var(--spacing-3xl);
+    }
+  }
+</style>
+
