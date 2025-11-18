@@ -1,0 +1,110 @@
+---
+interface Props {
+	titleMain: string;
+	titleSub: string;
+	description: string[];
+}
+
+const { titleMain, titleSub, description } = Astro.props;
+
+// 改行文字を<br>タグに変換する関数
+const formatTextWithBreaks = (text: string) => {
+	return text.split('\n').join('<br>');
+};
+---
+
+<div class="section-header">
+	<div class="section-header__title">
+		<h2 class="section-header__title-main" set:html={formatTextWithBreaks(titleMain)} />
+		<div class="section-header__title-sub">
+			<img src="/icon_line.svg" alt="" class="section-header__icon-line" />
+			<p>{titleSub}</p>
+		</div>
+	</div>
+	<div class="section-header__description">
+		{description.map((text) => (
+			<p set:html={formatTextWithBreaks(text)} />
+		))}
+	</div>
+</div>
+
+<style>
+	.section-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		/* margin-bottomは親コンポーネントで管理 */
+	}
+
+	.section-header__title {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		width: 432px;
+	}
+
+	.section-header__title-main {
+		font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+		font-weight: 400;
+		font-size: 64px;
+		line-height: 1;
+		color: var(--cococo-black, #0c0c0c);
+		margin: 0;
+	}
+
+	.section-header__title-sub {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.section-header__icon-line {
+		width: 27px;
+		height: 5px;
+		display: block;
+	}
+
+	.section-header__title-sub p {
+		font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+		font-weight: 700;
+		font-size: 15px;
+		line-height: 1.8;
+		color: var(--cococo-black, #0c0c0c);
+		margin: 0;
+		white-space: nowrap;
+	}
+
+	.section-header__description {
+		width: 493px;
+		font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+	}
+
+	.section-header__description p {
+		font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+		font-weight: 400;
+		font-size: 16px;
+		line-height: 1.8;
+		color: var(--cococo-black, #0c0c0c);
+		margin: 0;
+		margin-bottom: 0;
+	}
+
+	.section-header__description p:last-child {
+		margin-bottom: 0;
+	}
+
+	/* スマホでは改行を非表示 */
+	.section-header__title-main br,
+	.section-header__description br {
+		display: none;
+	}
+
+	/* タブレット以上（768px以上）で改行を表示 */
+	@media (min-width: 768px) {
+		.section-header__title-main br,
+		.section-header__description br {
+			display: block;
+		}
+	}
+</style>
+
