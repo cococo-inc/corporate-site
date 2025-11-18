@@ -1,0 +1,207 @@
+---
+// フッターコンポーネント
+interface Props {
+  siteName?: string;
+  copyrightYear?: number;
+  links?: Array<{
+    title: string;
+    url: string;
+  }>;
+  socialLinks?: Array<{
+    name: string;
+    url: string;
+    icon?: string;
+  }>;
+}
+
+const { 
+  siteName = 'サイト名',
+  copyrightYear = new Date().getFullYear(),
+  links = [
+    { title: 'プライバシーポリシー', url: '/privacy' },
+    { title: '利用規約', url: '/terms' },
+    { title: 'お問い合わせ', url: '/contact' },
+  ],
+  socialLinks = []
+} = Astro.props;
+---
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3 class="footer-title">{siteName}</h3>
+        <p class="footer-description">
+          企業サイトの説明文をここに記載します。
+        </p>
+      </div>
+
+      {links.length > 0 && (
+        <div class="footer-section">
+          <h4 class="footer-heading">リンク</h4>
+          <ul class="footer-links">
+            {links.map((link) => (
+              <li class="footer-link-item">
+                <a href={link.url} class="footer-link">{link.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {socialLinks.length > 0 && (
+        <div class="footer-section">
+          <h4 class="footer-heading">SNS</h4>
+          <ul class="footer-social">
+            {socialLinks.map((social) => (
+              <li class="footer-social-item">
+                <a 
+                  href={social.url} 
+                  class="footer-social-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.name}
+                >
+                  {social.icon || social.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">
+        &copy; {copyrightYear} {siteName}. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: var(--spacing-3xl);
+    padding: var(--spacing-xl) 0 var(--spacing-lg);
+    background-color: var(--color-bg-secondary);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+  }
+
+  .footer-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+
+    @media (min-width: 640px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .footer-section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .footer-title {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .footer-description {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .footer-heading {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .footer-link-item {
+    margin: 0;
+  }
+
+  .footer-link {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+    transition: color var(--transition-base);
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+
+  .footer-social {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: var(--spacing-md);
+  }
+
+  .footer-social-item {
+    margin: 0;
+  }
+
+  .footer-social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    font-size: var(--font-size-lg);
+    color: var(--color-text-light);
+    background-color: var(--color-bg);
+    border-radius: var(--radius-full);
+    transition: all var(--transition-base);
+
+    &:hover {
+      color: var(--color-primary);
+      background-color: var(--color-bg-overlay);
+      transform: translateY(-2px);
+    }
+  }
+
+  .footer-bottom {
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+
+    @media (min-width: 768px) {
+      text-align: left;
+    }
+  }
+
+  .footer-copyright {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+    margin: 0;
+  }
+</style>
+

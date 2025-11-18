@@ -1,0 +1,240 @@
+---
+import SectionHeader from './SectionHeader.astro';
+---
+
+<section class="services-section">
+	<div class="services-section__container">
+		<SectionHeader
+			titleMain="Our\nServices"
+			titleSub="私たちができること"
+			description={[
+				'事業課題に​応じた​最適な​開発体制で、​成果を​実現します。​',
+				'解くべきテーマを​整理し、​UX設計から​運用保守まで​一貫した​体制で​並走。​',
+				'フェーズを​またいで​知見を​つなぎ、​目的に​最適な​アプローチで​共に​成果を​育てていきます。​'
+			]}
+		/>
+		<div class="services-section__accordion">
+			<div class="services-section__accordion-item" data-accordion-item>
+				<div class="services-section__accordion-header" data-accordion-toggle>
+					<div class="services-section__accordion-title">
+						<span class="services-section__accordion-number">01</span>
+						<h3 class="services-section__accordion-title-text">Webアプリ・システム開発</h3>
+					</div>
+					<button class="services-section__accordion-icon" aria-label="開閉">
+						<img src="/icon_minus.svg" alt="" class="icon-minus" />
+						<img src="/icon_plus.svg" alt="" class="icon-plus" style="display: none;" />
+					</button>
+				</div>
+				<div class="services-section__accordion-content" data-accordion-content>
+					<p>説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。</p>
+				</div>
+				<div class="services-section__accordion-divider"></div>
+			</div>
+			<div class="services-section__accordion-item" data-accordion-item>
+				<div class="services-section__accordion-header" data-accordion-toggle>
+					<div class="services-section__accordion-title">
+						<span class="services-section__accordion-number">02</span>
+						<h3 class="services-section__accordion-title-text">ECサイト制作</h3>
+					</div>
+					<button class="services-section__accordion-icon" aria-label="開閉">
+						<img src="/icon_minus.svg" alt="" class="icon-minus" style="display: none;" />
+						<img src="/icon_plus.svg" alt="" class="icon-plus" />
+					</button>
+				</div>
+				<div class="services-section__accordion-content" data-accordion-content style="display: none;">
+					<p>説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。</p>
+				</div>
+				<div class="services-section__accordion-divider"></div>
+			</div>
+			<div class="services-section__accordion-item" data-accordion-item>
+				<div class="services-section__accordion-header" data-accordion-toggle>
+					<div class="services-section__accordion-title">
+						<span class="services-section__accordion-number">03</span>
+						<h3 class="services-section__accordion-title-text">新規デジタルサービス開発</h3>
+					</div>
+					<button class="services-section__accordion-icon" aria-label="開閉">
+						<img src="/icon_minus.svg" alt="" class="icon-minus" style="display: none;" />
+						<img src="/icon_plus.svg" alt="" class="icon-plus" />
+					</button>
+				</div>
+				<div class="services-section__accordion-content" data-accordion-content style="display: none;">
+					<p>説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。</p>
+				</div>
+				<div class="services-section__accordion-divider"></div>
+			</div>
+			<div class="services-section__accordion-item" data-accordion-item>
+				<div class="services-section__accordion-header" data-accordion-toggle>
+					<div class="services-section__accordion-title">
+						<span class="services-section__accordion-number">04</span>
+						<h3 class="services-section__accordion-title-text">AIソリューション開発・導入支援</h3>
+					</div>
+					<button class="services-section__accordion-icon" aria-label="開閉">
+						<img src="/icon_minus.svg" alt="" class="icon-minus" style="display: none;" />
+						<img src="/icon_plus.svg" alt="" class="icon-plus" />
+					</button>
+				</div>
+				<div class="services-section__accordion-content" data-accordion-content style="display: none;">
+					<p>説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。</p>
+				</div>
+				<div class="services-section__accordion-divider"></div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	/* Services Section */
+	.services-section {
+		position: relative;
+		min-height: 928px;
+		padding-top: 100px;
+		padding-bottom: 100px;
+	}
+
+	.services-section__container {
+		position: relative;
+		max-width: 1440px;
+		margin: 0 auto;
+		padding: 0 214px;
+	}
+
+	/* SectionHeaderのmargin-bottomを設定 */
+	:global(.section-header) {
+		margin-bottom: 85px;
+	}
+
+	.services-section__accordion {
+		position: relative;
+		width: 1012px;
+	}
+
+	.services-section__accordion-item {
+		position: relative;
+	}
+
+	.services-section__accordion-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+		padding: 16px 0;
+		cursor: pointer;
+		background: none;
+		border: none;
+		width: 100%;
+		text-align: left;
+	}
+
+	.services-section__accordion-title {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		flex: 1;
+	}
+
+	.services-section__accordion-number {
+		font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+		font-weight: 400;
+		font-size: 14px;
+		line-height: 1;
+		letter-spacing: 0.7px;
+		color: var(--cococo-black, #0c0c0c);
+		width: 32px;
+		flex-shrink: 0;
+	}
+
+	.services-section__accordion-title-text {
+		font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+		font-weight: 700;
+		font-size: 32px;
+		line-height: 1.5;
+		color: var(--cococo-black, #0c0c0c);
+		margin: 0;
+		flex: 1;
+	}
+
+	.services-section__accordion-icon {
+		width: 79px;
+		height: 64px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: none;
+		border: none;
+		cursor: pointer;
+		padding: 0;
+		flex-shrink: 0;
+	}
+
+	.services-section__accordion-icon img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		display: block;
+	}
+
+	.services-section__accordion-content {
+		padding: 0 0 12px 44px;
+		overflow: hidden;
+		transition: all 0.3s ease;
+	}
+
+	.services-section__accordion-content p {
+		font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+		font-weight: 400;
+		font-size: 20px;
+		line-height: 1.5;
+		color: var(--cococo-black, #0c0c0c);
+		margin: 0;
+		padding-top: 10px;
+	}
+
+	.services-section__accordion-divider {
+		height: 1px;
+		width: 100%;
+		background-color: rgba(167, 167, 167, 1);
+		margin: 16px 0;
+	}
+</style>
+
+<script>
+	// アコーディオンの実装
+	(function() {
+		function initAccordion() {
+			const accordionItems = document.querySelectorAll('[data-accordion-item]');
+			
+			accordionItems.forEach(item => {
+				const toggle = item.querySelector('[data-accordion-toggle]');
+				const content = item.querySelector('[data-accordion-content]') as HTMLElement;
+				const iconMinus = item.querySelector('.icon-minus') as HTMLElement;
+				const iconPlus = item.querySelector('.icon-plus') as HTMLElement;
+				
+				if (!toggle || !content) return;
+				
+				toggle.addEventListener('click', () => {
+					const isOpen = content.style.display !== 'none';
+					
+					if (isOpen) {
+						// 閉じる
+						content.style.display = 'none';
+						if (iconMinus) iconMinus.style.display = 'none';
+						if (iconPlus) iconPlus.style.display = 'block';
+					} else {
+						// 開く
+						content.style.display = 'block';
+						if (iconMinus) iconMinus.style.display = 'block';
+						if (iconPlus) iconPlus.style.display = 'none';
+					}
+				});
+			});
+		}
+		
+		// DOMContentLoadedまたは既に読み込まれている場合
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', initAccordion);
+		} else {
+			initAccordion();
+		}
+	})();
+</script>
+

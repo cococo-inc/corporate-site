@@ -1,0 +1,135 @@
+/* ============================================
+   グローバルスタイル - リセットCSSとベーススタイル
+   ============================================ */
+
+/* ============================================
+   リセットCSS
+   ============================================ */
+
+/* Box sizing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* マージンとパディングのリセット */
+html,
+body,
+h1, h2, h3, h4, h5, h6,
+p, blockquote, pre,
+ul, ol, li,
+dl, dt, dd,
+figure, figcaption,
+hr {
+  margin: 0;
+  padding: 0;
+}
+
+/* HTML5要素の表示設定 */
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+main,
+menu,
+nav,
+section,
+summary {
+  display: block;
+}
+
+/* リストのスタイルリセット */
+ul,
+ol {
+  list-style: none;
+}
+
+/* リンクのデフォルトスタイル */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 画像の表示 */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* フォーム要素のリセット */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ボタンのスタイルリセット */
+button {
+  cursor: pointer;
+  
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* テーブルのリセット */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* HTML要素のベーススタイル */
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Lenis smooth scroll用のスタイル */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  font-family: var(--font-family-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
