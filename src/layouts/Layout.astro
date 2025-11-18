@@ -1,3 +1,11 @@
+---
+// グローバルSCSSをインポート
+import '../styles/_global.scss';
+// コンポーネントをインポート
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
@@ -8,7 +16,61 @@
 		<title>Astro Basics</title>
 	</head>
 	<body>
-		<slot />
+		<Header siteName="サイト名" logoUrl="/logo.svg" />
+		<main>
+			<slot />
+		</main>
+		<Footer 
+			siteName="サイト名"
+			links={[
+				{ title: 'プライバシーポリシー', url: '/privacy' },
+				{ title: '利用規約', url: '/terms' },
+				{ title: 'お問い合わせ', url: '/contact' },
+			]}
+		/>
+		<script>
+			import Lenis from 'lenis';
+			
+			// Lenisの初期化
+			const lenis = new Lenis({
+				duration: 1.2,
+				easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+				orientation: 'vertical',
+				gestureOrientation: 'vertical',
+				smoothWheel: true,
+				wheelMultiplier: 1,
+				touchMultiplier: 2,
+				infinite: false,
+			});
+
+			// requestAnimationFrameでLenisを更新
+			function raf(time: number) {
+				lenis.raf(time);
+				requestAnimationFrame(raf);
+			}
+
+			requestAnimationFrame(raf);
+
+			// リンクのスムーススクロールを有効化
+			document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+				anchor.addEventListener('click', function (e) {
+					const href = (anchor as HTMLAnchorElement).getAttribute('href');
+					if (href && href !== '#') {
+						e.preventDefault();
+						const target = document.querySelector(href) as HTMLElement;
+						if (target) {
+							lenis.scrollTo(target, {
+								offset: 0,
+								duration: 1.2,
+							});
+						}
+					}
+				});
+			});
+
+			// グローバルにlenisインスタンスを公開（他のスクリプトから使用可能にする）
+			(window as any).lenis = lenis;
+		</script>
 	</body>
 </html>
 
