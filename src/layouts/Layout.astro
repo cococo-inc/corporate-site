@@ -6,11 +6,12 @@ import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 
 interface Props {
+	title?: string;
 	backgroundPc?: string;
 	backgroundSp?: string;
 }
 
-const { backgroundPc, backgroundSp } = Astro.props;
+const { title = "株式会社cococo", backgroundPc, backgroundSp } = Astro.props;
 ---
 
 <!doctype html>
@@ -20,7 +21,7 @@ const { backgroundPc, backgroundSp } = Astro.props;
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>株式会社cococo</title>
+		<title>{title}</title>
 	</head>
 	<body>
 		{backgroundPc && backgroundSp && (
@@ -35,7 +36,7 @@ const { backgroundPc, backgroundSp } = Astro.props;
 		<Footer 
 			siteName="サイト名"
 			links={[
-				{ title: 'プライバシーポリシー', url: '/privacy' },
+				{ title: 'プライバシーポリシー', url: '/privacy-policy' },
 				{ title: '利用規約', url: '/terms' },
 				{ title: 'お問い合わせ', url: '/contact' },
 			]}
