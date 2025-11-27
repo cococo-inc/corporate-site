@@ -1,0 +1,27 @@
+/* ============================================
+   ブレイクポイント変数
+   ============================================ */
+
+// ブレイクポイントの定義
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+$breakpoint-2xl: 1536px;
+
+// ブレイクポイントのマップ（mixinで使用）
+$breakpoints: (
+  'sm': $breakpoint-sm,
+  'md': $breakpoint-md,
+  'lg': $breakpoint-lg,
+  'xl': $breakpoint-xl,
+  '2xl': $breakpoint-2xl,
+) !default;
+
+/* ============================================
+   デザイン基準幅
+   ============================================ */
+
+// SPデザインの基準幅（375px）
+$design-width-sp: 375px;
+

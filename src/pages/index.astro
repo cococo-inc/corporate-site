@@ -2,63 +2,57 @@
 import HeroContent from '../components/home/HeroContent.astro';
 import ServicesSection from '../components/home/ServicesSection.astro';
 import FeaturesSection from '../components/home/FeaturesSection.astro';
+import ContactSection from '../components/home/ContactSection.astro';
+import CompanySection from '../components/home/CompanySection.astro';
 import Layout from '../layouts/Layout.astro';
-import { getImage } from 'astro:assets';
-import bgTopMv from '../assets/top/bg_top_mv.jpg';
+import { getImage } from 'astro:assets';			
+import bgTopMv from '../assets/top/bg_top_mv.png';
+import bgTopMvSp from '../assets/top/bg_top_mv_sp.png';
 
 // WebPに最適化された画像を取得
-const optimizedImage = await getImage({
+const optimizedImagePc = await getImage({
 	src: bgTopMv,
 	format: 'webp',
+	width: 1920,
+	height: 1080,
+	quality: 80,
+});
+
+const optimizedImageSp = await getImage({
+	src: bgTopMvSp,
+	format: 'webp',
+	width: 750,
+	height: 1334,
 	quality: 80,
 });
 ---
 
-<Layout>
-	<!-- Hero + Services: 共通背景のセクション -->
-	<div class="hero-wrapper">
-		<div class="hero-section">
-			<div class="hero-section__bg" style={`background-image: url(${optimizedImage.src});`}></div>
-			<div class="hero-section__content">
-				<HeroContent />
-				<ServicesSection />
-			</div>
-		</div>
+<Layout backgroundPc={optimizedImagePc.src} backgroundSp={optimizedImageSp.src}>
+	<div class="home-container">
+		<!-- Hero + Services: 共通背景のセクション -->
+		<HeroContent />
+		<ServicesSection />
+	
+		<!-- Features Section -->
+		<FeaturesSection />
+
+		<!-- Contact Section -->
+		<ContactSection />
+
+		<!-- Company Section -->
+		<CompanySection />
 	</div>
 
-	<!-- Features Section -->
-	<FeaturesSection />
+
 </Layout>
 
-<style>
-	.hero-wrapper {
-		position: relative;
-		z-index: 1;
-	}
+<style lang="scss">
+	@use '../styles/mixins' as *;
 
-	.hero-section {
-		position: relative;
-		overflow: hidden;
-		padding-top: 105px;
-		z-index: 1;
-	}
-
-	.hero-section__bg {
-		position: absolute;
-		top: -10%;
-		left: 0;
-		width: 100%;
-		height: 120%;
-		background-size: cover;
-		background-position: top center;
-		background-repeat: no-repeat;
-		will-change: transform;
-		z-index: -1;
-		transform: translateY(0);
-	}
-
-	.hero-section__content {
-		position: relative;
-		z-index: 1;
+	.home-container {
+		/* HeroContentで設定されていたSP時のpadding-topを継承 */
+		@include sp {
+			padding-top: px-to-vw(105);
+		}
 	}
 </style>

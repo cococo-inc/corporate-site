@@ -15,7 +15,6 @@ import SectionHeader from './SectionHeader.astro';
 				'課題を正しく整理し、柔軟で透明性の高いプロセスで成果を再現します。',
 			]}
 		/>
-
 		<!-- Feature 01: コンセプト -->
 		<div class="features-section__feature features-section__feature--01">
 			<div class="features-section__feature-header">
@@ -109,7 +108,9 @@ import SectionHeader from './SectionHeader.astro';
 	</div>
 </section>
 
-<style>
+<style lang="scss">
+	@use '../../styles/mixins' as *;
+
 	/* Features Section */
 	.features-section {
 		position: relative;

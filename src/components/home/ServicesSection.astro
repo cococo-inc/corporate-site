@@ -13,126 +13,116 @@ import SectionHeader from './SectionHeader.astro';
 				'フェーズを​またいで​知見を​つなぎ、​目的に​最適な​アプローチで​共に​成果を​育てていきます。​'
 			]}
 		/>
-		<div class="services-section__accordion">
-			<div class="services-section__accordion-item" data-accordion-item>
-				<div class="services-section__accordion-header" data-accordion-toggle>
-					<div class="services-section__accordion-title">
-						<span class="services-section__accordion-number">01</span>
-						<h3 class="services-section__accordion-title-text">Webアプリ・システム開発</h3>
-					</div>
-					<button class="services-section__accordion-icon" aria-label="開閉">
-						<img src="/icon_minus.svg" alt="" class="icon-minus" />
-						<img src="/icon_plus.svg" alt="" class="icon-plus" style="display: none;" />
-					</button>
+		<div class="services-list">
+			<div class="services-list__border-top"></div>
+			<div class="services-list__item">
+				<div class="services-list__content">
+					<span class="services-list__number">01</span>
+					<h3 class="services-list__title">Webアプリ・システム開発</h3>
 				</div>
-				<div class="services-section__accordion-content" data-accordion-content>
-					<p>説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。</p>
-				</div>
-				<div class="services-section__accordion-divider"></div>
+				<div class="services-list__divider"></div>
 			</div>
-			<div class="services-section__accordion-item" data-accordion-item>
-				<div class="services-section__accordion-header" data-accordion-toggle>
-					<div class="services-section__accordion-title">
-						<span class="services-section__accordion-number">02</span>
-						<h3 class="services-section__accordion-title-text">ECサイト制作</h3>
-					</div>
-					<button class="services-section__accordion-icon" aria-label="開閉">
-						<img src="/icon_minus.svg" alt="" class="icon-minus" style="display: none;" />
-						<img src="/icon_plus.svg" alt="" class="icon-plus" />
-					</button>
+			<div class="services-list__item">
+				<div class="services-list__content">
+					<span class="services-list__number">02</span>
+					<h3 class="services-list__title">ECサイト制作</h3>
 				</div>
-				<div class="services-section__accordion-content" data-accordion-content style="display: none;">
-					<p>説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。</p>
-				</div>
-				<div class="services-section__accordion-divider"></div>
+				<div class="services-list__divider"></div>
 			</div>
-			<div class="services-section__accordion-item" data-accordion-item>
-				<div class="services-section__accordion-header" data-accordion-toggle>
-					<div class="services-section__accordion-title">
-						<span class="services-section__accordion-number">03</span>
-						<h3 class="services-section__accordion-title-text">新規デジタルサービス開発</h3>
-					</div>
-					<button class="services-section__accordion-icon" aria-label="開閉">
-						<img src="/icon_minus.svg" alt="" class="icon-minus" style="display: none;" />
-						<img src="/icon_plus.svg" alt="" class="icon-plus" />
-					</button>
+			<div class="services-list__item">
+				<div class="services-list__content">
+					<span class="services-list__number">03</span>
+					<h3 class="services-list__title">新規デジタルサービス開発</h3>
 				</div>
-				<div class="services-section__accordion-content" data-accordion-content style="display: none;">
-					<p>説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。</p>
-				</div>
-				<div class="services-section__accordion-divider"></div>
+				<div class="services-list__divider"></div>
 			</div>
-			<div class="services-section__accordion-item" data-accordion-item>
-				<div class="services-section__accordion-header" data-accordion-toggle>
-					<div class="services-section__accordion-title">
-						<span class="services-section__accordion-number">04</span>
-						<h3 class="services-section__accordion-title-text">AIソリューション開発・導入支援</h3>
-					</div>
-					<button class="services-section__accordion-icon" aria-label="開閉">
-						<img src="/icon_minus.svg" alt="" class="icon-minus" style="display: none;" />
-						<img src="/icon_plus.svg" alt="" class="icon-plus" />
-					</button>
+			<div class="services-list__item">
+				<div class="services-list__content">
+					<span class="services-list__number">04</span>
+					<h3 class="services-list__title">AIソリューション開発・導入支援</h3>
 				</div>
-				<div class="services-section__accordion-content" data-accordion-content style="display: none;">
-					<p>説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。</p>
-				</div>
-				<div class="services-section__accordion-divider"></div>
+				<div class="services-list__divider"></div>
 			</div>
 		</div>
 	</div>
 </section>
 
-<style>
+<style lang="scss">
+	@use '../../styles/mixins' as *;
+
 	/* Services Section */
 	.services-section {
 		position: relative;
 		min-height: 928px;
 		padding-top: 100px;
 		padding-bottom: 100px;
+
+		@include sp {
+			min-height: px-to-vw(928);
+			padding-top: px-to-vw(70);
+			padding-bottom: px-to-vw(70);
+		}
 	}
 
 	.services-section__container {
 		position: relative;
-		max-width: 1440px;
+		max-width: 1052px;
+		width: 100%;
 		margin: 0 auto;
-		padding: 0 214px;
+		padding: 0 20px;
+
+		@include sp {
+			padding: 0 px-to-vw(18);
+		}
 	}
 
 	/* SectionHeaderのmargin-bottomを設定 */
 	:global(.section-header) {
-		margin-bottom: 85px;
+		margin-bottom: 64px;
+
+		@include sp {
+			margin-bottom: px-to-vw(60);
+		}
 	}
 
-	.services-section__accordion {
+	.services-list {
 		position: relative;
-		width: 1012px;
-	}
-
-	.services-section__accordion-item {
-		position: relative;
-	}
-
-	.services-section__accordion-header {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 24px;
-		padding: 16px 0;
-		cursor: pointer;
-		background: none;
-		border: none;
 		width: 100%;
-		text-align: left;
+		max-width: 1012px;
+
+		@include sp {
+			width: 100%;
+		}
 	}
 
-	.services-section__accordion-title {
+	.services-list__border-top {
+		width: 100%;
+		height: 1px;
+		background-color: rgba(167, 167, 167, 1);
+	}
+
+	.services-list__item {
+		position: relative;
+		padding-top: 16px;
+
+		@include sp {
+			padding-top: px-to-vw(16);
+		}
+	}
+
+	.services-list__content {
 		display: flex;
 		align-items: center;
 		gap: 12px;
-		flex: 1;
+
+		@include sp {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: px-to-vw(6);
+		}
 	}
 
-	.services-section__accordion-number {
+	.services-list__number {
 		font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
 		font-weight: 400;
 		font-size: 14px;
@@ -141,100 +131,35 @@ import SectionHeader from './SectionHeader.astro';
 		color: var(--cococo-black, #0c0c0c);
 		width: 32px;
 		flex-shrink: 0;
+
+		@include sp {
+			font-size: px-to-vw(14);
+			letter-spacing: px-to-vw(0.7);
+			width: px-to-vw(32);
+		}
 	}
 
-	.services-section__accordion-title-text {
+	.services-list__title {
 		font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
 		font-weight: 700;
 		font-size: 32px;
 		line-height: 1.5;
 		color: var(--cococo-black, #0c0c0c);
 		margin: 0;
-		flex: 1;
+
+		@include sp {
+			font-size: px-to-vw(24);
+		}
 	}
 
-	.services-section__accordion-icon {
-		width: 79px;
-		height: 64px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		background: none;
-		border: none;
-		cursor: pointer;
-		padding: 0;
-		flex-shrink: 0;
-	}
-
-	.services-section__accordion-icon img {
-		width: 100%;
-		height: 100%;
-		object-fit: contain;
-		display: block;
-	}
-
-	.services-section__accordion-content {
-		padding: 0 0 12px 44px;
-		overflow: hidden;
-		transition: all 0.3s ease;
-	}
-
-	.services-section__accordion-content p {
-		font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
-		font-weight: 400;
-		font-size: 20px;
-		line-height: 1.5;
-		color: var(--cococo-black, #0c0c0c);
-		margin: 0;
-		padding-top: 10px;
-	}
-
-	.services-section__accordion-divider {
+	.services-list__divider {
 		height: 1px;
 		width: 100%;
 		background-color: rgba(167, 167, 167, 1);
-		margin: 16px 0;
+		margin-top: 16px;
+
+		@include sp {
+			margin-top: px-to-vw(16);
+		}
 	}
 </style>
-
-<script>
-	// アコーディオンの実装
-	(function() {
-		function initAccordion() {
-			const accordionItems = document.querySelectorAll('[data-accordion-item]');
-			
-			accordionItems.forEach(item => {
-				const toggle = item.querySelector('[data-accordion-toggle]');
-				const content = item.querySelector('[data-accordion-content]') as HTMLElement;
-				const iconMinus = item.querySelector('.icon-minus') as HTMLElement;
-				const iconPlus = item.querySelector('.icon-plus') as HTMLElement;
-				
-				if (!toggle || !content) return;
-				
-				toggle.addEventListener('click', () => {
-					const isOpen = content.style.display !== 'none';
-					
-					if (isOpen) {
-						// 閉じる
-						content.style.display = 'none';
-						if (iconMinus) iconMinus.style.display = 'none';
-						if (iconPlus) iconPlus.style.display = 'block';
-					} else {
-						// 開く
-						content.style.display = 'block';
-						if (iconMinus) iconMinus.style.display = 'block';
-						if (iconPlus) iconPlus.style.display = 'none';
-					}
-				});
-			});
-		}
-		
-		// DOMContentLoadedまたは既に読み込まれている場合
-		if (document.readyState === 'loading') {
-			document.addEventListener('DOMContentLoaded', initAccordion);
-		} else {
-			initAccordion();
-		}
-	})();
-</script>
-

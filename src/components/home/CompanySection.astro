@@ -1,0 +1,180 @@
+---
+import SectionHeader from './SectionHeader.astro';
+---
+
+<section class="company-section">
+	<div class="company-section__container">
+		<SectionHeader
+			titleMain="Company"
+			titleSub="会社概要"
+			description={[]}
+		/>
+		
+		<dl class="company-list">
+			<div class="company-list__row">
+				<dt class="company-list__term">会社名</dt>
+				<dd class="company-list__description">株式会社cococo / cococo Inc.</dd>
+			</div>
+
+			<div class="company-list__row">
+				<dt class="company-list__term">設立</dt>
+				<dd class="company-list__description">2023年12月7日</dd>
+			</div>
+
+			<div class="company-list__row">
+				<dt class="company-list__term">従業員数</dt>
+				<dd class="company-list__description">13名​（業務委託を​含む）​</dd>
+			</div>
+
+			<div class="company-list__row">
+				<dt class="company-list__term">資本金</dt>
+				<dd class="company-list__description">100万円</dd>
+			</div>
+
+			<div class="company-list__row">
+				<dt class="company-list__term">電話番号</dt>
+				<dd class="company-list__description">03-6161-1637</dd>
+			</div>
+
+			<div class="company-list__row">
+				<dt class="company-list__term">住所</dt>
+				<dd class="company-list__description">
+					〒141-0031<br>
+					東京都品川区西五反田5-23-3 BLOCKS目黒不動前107
+				</dd>
+			</div>
+
+			<div class="company-list__row">
+				<dt class="company-list__term">事業内容</dt>
+				<dd class="company-list__description">​デジタルラボ事業</dd>
+			</div>
+
+			<div class="company-list__row">
+				<dt class="company-list__term">経営陣</dt>
+				<dd class="company-list__description">
+					代表取締役　矢島 揚大<br>
+					取締役　　　藤井 騰太郎
+				</dd>
+			</div>
+		</dl>
+	</div>
+</section>
+
+<style lang="scss">
+	@use '../../styles/mixins' as *;
+
+	.company-section {
+		position: relative;
+        margin-top: 120px;
+		@include sp {
+			padding-top: px-to-vw(30);
+			padding-bottom: px-to-vw(100);
+		}
+	}
+
+	.company-section__container {
+		position: relative;
+		max-width: 1052px;
+		width: 100%;
+		margin: 0 auto;
+		padding: 0 20px;
+
+		@include sp {
+			padding: 0 px-to-vw(18);
+		}
+	}
+
+	/* SectionHeaderのmargin-bottomを設定 */
+	:global(.company-section .section-header) {
+		margin-bottom: 40px;
+
+		@include sp {
+			margin-bottom: px-to-vw(30);
+			flex-direction: column;
+			gap: px-to-vw(8);
+		}
+	}
+
+	/* SectionHeaderのタイトルサイズ上書き */
+	:global(.company-section .section-header__title-main) {
+		font-size: 64px;
+
+		@include sp {
+			font-size: px-to-vw(40);
+		}
+	}
+	
+	/* SectionHeaderのdescriptionを非表示 */
+	:global(.company-section .section-header__description) {
+		display: none;
+	}
+	
+	/* SP版でSectionHeaderの配置を調整 */
+	:global(.company-section .section-header__title) {
+		@include sp {
+			gap: px-to-vw(8);
+			width: 100%;
+		}
+	}
+
+	.company-list {
+		position: relative;
+		width: 100%;
+		max-width: 1012px;
+		margin: 0;
+		border-top: 1px solid rgba(167, 167, 167, 1);
+
+		@include sp {
+			width: 100%;
+		}
+	}
+
+	.company-list__row {
+		position: relative;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		padding-top: 16px;
+		padding-bottom: 16px;
+		gap: 24px;
+		border-bottom: 1px solid rgba(167, 167, 167, 1);
+
+		@include sp {
+			flex-direction: column;
+			padding-top: px-to-vw(12);
+			padding-bottom: px-to-vw(12);
+			gap: px-to-vw(4);
+		}
+	}
+
+	.company-list__term {
+		width: 160px;
+		font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+		font-weight: 700;
+		font-size: 16px;
+		line-height: 1.5;
+		color: var(--cococo-black, #0c0c0c);
+		margin: 0;
+		flex-shrink: 0;
+
+		@include sp {
+			width: 100%;
+			font-size: px-to-vw(16);
+		}
+	}
+
+	.company-list__description {
+		flex: 1;
+		font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+		font-weight: 400;
+		font-size: 16px;
+		line-height: 1.5;
+		color: var(--cococo-black, #0c0c0c);
+		margin: 0;
+
+		@include sp {
+			width: 100%;
+			font-size: px-to-vw(16);
+		}
+	}
+</style>

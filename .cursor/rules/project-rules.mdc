@@ -1,0 +1,38 @@
+# Cursor Rules for this Project
+
+## Tech Stack
+- **Framework**: Astro
+- **Styling**: SCSS (Sass)
+- **Scripting**: TypeScript
+
+## Styling Guidelines
+- **Desktop-First Approach**:
+  - Write styles for PC (desktop) as the default/base styles.
+  - Use media queries (e.g., `@include sp { ... }`) to override styles for SP (mobile/tablet).
+  - Avoid using `@include pc { ... }` unless absolutely necessary for specific overrides that cannot be handled by the base styles.
+
+### Example
+```scss
+.my-component {
+  /* PC styles (Base) */
+  width: 100%;
+  padding: 40px;
+  font-size: 16px;
+
+  /* SP styles (Override) */
+  @include sp {
+    padding: 20px;
+    font-size: 14px;
+  }
+}
+```
+
+## SCSS Mixins & Functions
+- Use `@use '../../styles/mixins' as *;` to import mixins.
+- `px-to-vw($px)` function is available for responsive fluid typography/spacing on mobile.
+
+## File Structure
+- **Components**: `src/components/`
+- **Pages**: `src/pages/`
+- **Layouts**: `src/layouts/`
+- **Styles**: `src/styles/`

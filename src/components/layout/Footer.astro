@@ -1,207 +1,189 @@
 ---
-// フッターコンポーネント
-interface Props {
-  siteName?: string;
-  copyrightYear?: number;
-  links?: Array<{
-    title: string;
-    url: string;
-  }>;
-  socialLinks?: Array<{
-    name: string;
-    url: string;
-    icon?: string;
-  }>;
-}
-
-const { 
-  siteName = 'サイト名',
-  copyrightYear = new Date().getFullYear(),
-  links = [
-    { title: 'プライバシーポリシー', url: '/privacy' },
-    { title: '利用規約', url: '/terms' },
-    { title: 'お問い合わせ', url: '/contact' },
-  ],
-  socialLinks = []
-} = Astro.props;
 ---
 
 <footer class="footer">
-  <div class="footer-container">
-    <div class="footer-content">
-      <div class="footer-section">
-        <h3 class="footer-title">{siteName}</h3>
-        <p class="footer-description">
-          企業サイトの説明文をここに記載します。
-        </p>
-      </div>
-
-      {links.length > 0 && (
-        <div class="footer-section">
-          <h4 class="footer-heading">リンク</h4>
-          <ul class="footer-links">
-            {links.map((link) => (
-              <li class="footer-link-item">
-                <a href={link.url} class="footer-link">{link.title}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {socialLinks.length > 0 && (
-        <div class="footer-section">
-          <h4 class="footer-heading">SNS</h4>
-          <ul class="footer-social">
-            {socialLinks.map((social) => (
-              <li class="footer-social-item">
-                <a 
-                  href={social.url} 
-                  class="footer-social-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.name}
-                >
-                  {social.icon || social.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </div>
-
-    <div class="footer-bottom">
-      <p class="footer-copyright">
-        &copy; {copyrightYear} {siteName}. All rights reserved.
-      </p>
-    </div>
-  </div>
+	<div class="footer__bg"></div>
+	<div class="footer__container">
+		<div class="footer__logo-area">
+			<div class="footer__logo">
+				<img src="/logo.svg" alt="cococo" width="76" height="50" />
+			</div>
+			<div class="footer__company-info">
+				<p class="footer__company-name">株式会社cococo</p>
+				<p class="footer__address">〒141-0031<br class="u-sp-only">東京都品川区西五反田5-23-3 BLOCKS目黒不動前107</p>
+			</div>
+		</div>
+		<div class="footer__links">
+			<a href="/privacy-policy" class="footer__link">個人情報保護方針</a>
+		</div>
+	</div>
+	<div class="footer__copyright">
+		<small>&copy; cococo Inc.</small>
+	</div>
 </footer>
 
-<style>
-  .footer {
-    margin-top: var(--spacing-3xl);
-    padding: var(--spacing-xl) 0 var(--spacing-lg);
-    background-color: var(--color-bg-secondary);
-    border-top: 1px solid var(--color-border);
-  }
+<style lang="scss">
+	@use '../../styles/mixins' as *;
 
-  .footer-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 var(--spacing-md);
-  }
+	.footer {
+		width: 100%;
+		position: relative;
+		padding-top: 61px;
 
-  .footer-content {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--spacing-xl);
-    margin-bottom: var(--spacing-xl);
+		@include sp {
+			padding-top: px-to-vw(40);
+		}
+	}
 
-    @media (min-width: 640px) {
-      grid-template-columns: repeat(2, 1fr);
-    }
+	.footer__bg {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background-color: #ffffff;
+		opacity: 0; /* 透過度調整：背景画像が見えるように */
+		z-index: -1;
+	}
 
-    @media (min-width: 1024px) {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
+	.footer__container {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 42px; /* Adjusted for PC spacing */
+		padding-bottom: 94px; /* Adjusted bottom padding */
 
-  .footer-section {
-    display: flex;
-    flex-direction: column;
-  }
+		@include sp {
+			gap: px-to-vw(42);
+			padding-bottom: px-to-vw(30);
+		}
+	}
 
-  .footer-title {
-    font-size: var(--font-size-xl);
-    font-weight: 700;
-    color: var(--color-text);
-    margin-bottom: var(--spacing-md);
-  }
+	.footer__logo-area {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 47px; /* Gap between Logo and Text Group */
 
-  .footer-description {
-    font-size: var(--font-size-sm);
-    color: var(--color-text-light);
-    line-height: 1.6;
-    margin: 0;
-  }
+		@include sp {
+			gap: px-to-vw(30);
+		}
+	}
 
-  .footer-heading {
-    font-size: var(--font-size-base);
-    font-weight: 600;
-    color: var(--color-text);
-    margin-bottom: var(--spacing-md);
-  }
+	.footer__logo {
+		width: 230px; /* Combined width approx */
+		height: 50px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
 
-  .footer-links {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-sm);
-  }
+		@include sp {
+			width: px-to-vw(176); /* Adjusted for SP */
+			height: px-to-vw(38);
+		}
 
-  .footer-link-item {
-    margin: 0;
-  }
+		img {
+			width: auto;
+			height: 100%;
+			object-fit: contain;
+		}
+	}
 
-  .footer-link {
-    font-size: var(--font-size-sm);
-    color: var(--color-text-light);
-    transition: color var(--transition-base);
+	.footer__company-info {
+		display: flex;
+		flex-direction: column;
+		gap: 8px; /* Gap between Name and Address */
+		font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+		color: var(--cococo-black, #0c0c0c);
+		text-align: center;
 
-    &:hover {
-      color: var(--color-primary);
-    }
-  }
+		@include sp {
+			gap: px-to-vw(4);
+			width: px-to-vw(375);
+		}
+	}
 
-  .footer-social {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    gap: var(--spacing-md);
-  }
+	.footer__company-name {
+		font-weight: 700;
+		font-size: 16px;
+		line-height: 1.6;
+		letter-spacing: 0.48px;
+		margin: 0;
 
-  .footer-social-item {
-    margin: 0;
-  }
+		@include sp {
+			font-size: px-to-vw(16);
+			letter-spacing: px-to-vw(0.48);
+			width: 100%;
+		}
+	}
 
-  .footer-social-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    font-size: var(--font-size-lg);
-    color: var(--color-text-light);
-    background-color: var(--color-bg);
-    border-radius: var(--radius-full);
-    transition: all var(--transition-base);
+	.footer__address {
+		font-weight: 400;
+		font-size: 14px;
+		line-height: 1.6;
+		letter-spacing: 0.42px;
+		margin: 0;
 
-    &:hover {
-      color: var(--color-primary);
-      background-color: var(--color-bg-overlay);
-      transform: translateY(-2px);
-    }
-  }
+		@include sp {
+			font-size: px-to-vw(14);
+			letter-spacing: px-to-vw(0.42);
+			width: 100%;
+		}
+	}
 
-  .footer-bottom {
-    padding-top: var(--spacing-lg);
-    border-top: 1px solid var(--color-border);
-    text-align: center;
+	.footer__links {
+		margin-top: 0; /* Reset margin */
 
-    @media (min-width: 768px) {
-      text-align: left;
-    }
-  }
+		@include sp {
+			margin-top: 0;
+		}
+	}
 
-  .footer-copyright {
-    font-size: var(--font-size-sm);
-    color: var(--color-text-light);
-    margin: 0;
-  }
+	.footer__link {
+		font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+		font-weight: 400;
+		font-size: 14px;
+		line-height: 1.6;
+		letter-spacing: 0.42px;
+		color: var(--cococo-black, #0c0c0c);
+		text-decoration: underline;
+		text-underline-position: from-font;
+
+		@include sp {
+			font-size: px-to-vw(14);
+			letter-spacing: px-to-vw(0.42);
+		}
+	}
+
+	.footer__copyright {
+		width: 100%;
+		height: 60px;
+		background-color: #089f6a; /* cococo green */
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin-top: auto;
+
+		@include sp {
+			height: px-to-vw(60);
+		}
+
+		small {
+			font-family: 'Helvetica Neue', Arial, sans-serif;
+			font-size: 12px;
+			color: #ffffff;
+			letter-spacing: 0.05em;
+
+			@include sp {
+				font-size: px-to-vw(12);
+			}
+		}
+	}
+
+	.u-sp-only {
+		display: none;
+		@include sp {
+			display: block;
+		}
+	}
 </style>
-

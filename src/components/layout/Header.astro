@@ -6,7 +6,7 @@ interface Props {
 }
 
 const { 
-  siteName = 'COCOCO',
+  siteName = 'cococo',
   logoUrl = '/logo.svg'
 } = Astro.props;
 ---
@@ -28,50 +28,84 @@ const {
           <a href="/contact" class="nav-link">お問い合わせ</a>
         </li>
       </ul>
+      
+      <!-- SP Menu content wrapper -->
+      <div class="sp-menu-actions">
+        <a href="/download" class="btn btn-outline">資料請求</a>
+        <a href="/contact" class="btn btn-primary">無料相談する</a>
+      </div>
     </nav>
 
     <div class="header-actions" data-header-actions>
-      <a href="/download" class="btn btn-outline">資料ダウンロード</a>
+      <a href="/download" class="btn btn-outline">資料請求</a>
       <a href="/contact" class="btn btn-primary">無料相談する</a>
     </div>
 
     <button class="header-toggle" aria-label="メニューを開く" aria-expanded="false" id="menu-toggle">
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
-      <span class="hamburger-line"></span>
+      <span class="hamburger-box">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </span>
     </button>
   </div>
 </header>
 
-<style>
+<style lang="scss">
+  @use '../../styles/mixins' as *;
+
   .header {
     position: fixed;
     top: 0;
-    z-index: 100;
-    background-color: transparent;
-    height: 105px;
+    left: 0;
     width: 100%;
-    transition: background-color var(--transition-base);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    pointer-events: none; // ヘッダー周りのクリックを阻害しないように
+    padding-top: 20px;
 
-    &.scrolled {
-      background-color: #ffffff !important;
-      box-shadow: var(--shadow-sm);
+    @include sp {
+      padding-top: px-to-vw(10);
     }
   }
 
   .header-container {
+    pointer-events: auto;
     position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 0 60px;
-    height: 100%;
+    
+    // Capsule Style
+    background-color: rgba(241, 241, 241, 0.24);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    
+    // Dimensions PC
+    width: 96%; // Fallback for smaller screens
+    max-width: 1380px;
+    height: 80px;
+    padding: 0 40px; // Adjust based on design spacing
+
+    @include sp {
+      width: px-to-vw(355);
+      height: px-to-vw(68);
+      padding: 0 px-to-vw(20); // Logo left margin approx
+      border-radius: px-to-vw(20);
+    }
+
+    &.scrolled {
+      // スクロール時の変化（必要であれば背景色を濃くするなど）
+      // background-color: rgba(241, 241, 241, 0.8);
+    }
   }
 
   .header-logo {
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
   }
 
   .logo-link {
@@ -81,21 +115,23 @@ const {
   }
 
   .logo-image {
-    width: 146.143px;
-    height: 31.969px;
+    width: 146px; // PC Size from Figma
+    height: auto;
     display: block;
+
+    @include sp {
+      width: px-to-vw(120); // SP Size from Figma
+    }
   }
 
   .header-nav {
-    flex: 1;
-    display: none;
-    justify-content: right;
+    display: flex;
+    align-items: center;
     margin-left: auto;
-    margin-right: 40px;
-    margin-bottom: 0;
+    margin-right: 32px; // Gap to actions
 
-    @media (min-width: 768px) {
-      display: flex;
+    @include sp {
+      display: none; // SP Default hidden (moved to mobile menu)
     }
   }
 
@@ -106,6 +142,10 @@ const {
     margin: 0;
     padding: 0;
     list-style: none;
+
+    @include sp {
+      gap: px-to-vw(32);
+    }
   }
 
   .nav-item {
@@ -123,19 +163,34 @@ const {
     line-height: 1.8;
     transition: color var(--transition-base);
 
+    @include sp {
+      font-size: px-to-vw(16);
+      letter-spacing: px-to-vw(0.48);
+    }
+
     &:hover {
       color: var(--color-primary);
     }
   }
 
-  .header-actions {
+  .sp-menu-actions {
     display: none;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-
-    @media (min-width: 768px) {
+    @include sp {
       display: flex;
+      flex-direction: column;
+      gap: px-to-vw(10);
+      margin-top: px-to-vw(20);
+      width: 100%;
+    }
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px; // Figma gap
+
+    @include sp {
+      display: none; // SP Hidden
     }
   }
 
@@ -153,192 +208,144 @@ const {
     border-radius: 23px;
     transition: all var(--transition-base);
     white-space: nowrap;
-    width: 160px;
+    width: 160px; // Figma width
+
+    @include sp {
+      height: px-to-vw(40);
+      padding: px-to-vw(6) px-to-vw(12);
+      font-size: px-to-vw(15);
+      border-radius: px-to-vw(23);
+      width: 100%; // SP full width
+    }
   }
 
   .btn-outline {
-    color: var(--cococo-black, #0c0c0c);
+    color: #000;
     background-color: transparent;
-    border: 1px solid var(--cococo-black, #0c0c0c);
+    border: 1px solid #000;
 
     &:hover {
-      background-color: var(--color-bg-secondary);
+      background-color: rgba(0,0,0,0.05);
     }
   }
 
   .btn-primary {
-    color: #ffffff !important;
-    background-color: #0c0c0c !important;
-    background: #0c0c0c !important; // グラデーションを上書き
-    border: none;
+    color: #ffffff;
+    background-color: #0c0c0c;
+    border: 1px solid #0c0c0c;
     letter-spacing: 0.75px;
-    box-shadow: none !important; // グローバルスタイルのbox-shadowを削除
 
     &:hover {
-      background-color: #000000 !important;
-      background: #000000 !important; // ホバー時もグラデーションを上書き
+      background-color: #000000;
       transform: translateY(-1px);
-      box-shadow: var(--shadow-md);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
     }
   }
 
   .header-toggle {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    flex-shrink: 0;
-
-    @media (min-width: 768px) {
-      display: none;
+    display: none;
+    
+    @include sp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: px-to-vw(44); // Touch target size
+      height: px-to-vw(44);
+      padding: 0;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 101;
     }
+  }
+
+  .hamburger-box {
+    position: relative;
+    width: px-to-vw(40); // Icon width from Figma roughly
+    height: px-to-vw(20);
   }
 
   .hamburger-line {
+    position: absolute;
+    left: 0;
     width: 100%;
     height: 2px;
-    background-color: var(--cococo-black, #0c0c0c);
+    background-color: #000;
     border-radius: 2px;
-    transition: all var(--transition-base);
+    transition: all 0.3s ease;
+
+    &:nth-child(1) { top: 0; }
+    &:nth-child(2) { top: 50%; transform: translateY(-50%); }
+    &:nth-child(3) { bottom: 0; }
   }
 
-  /* モバイルメニュー */
-  .header-toggle[aria-expanded="true"] {
+  /* モバイルメニュー展開時 */
+  :global(.nav-open) {
+    .header-nav {
+      @include sp {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: px-to-vw(80); // Header height + margin
+        left: 50%;
+        transform: translateX(-50%);
+        width: px-to-vw(355);
+        background-color: #fff;
+        border-radius: px-to-vw(20);
+        padding: px-to-vw(20);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        pointer-events: auto;
+      }
+    }
+
     .hamburger-line {
       &:nth-child(1) {
-        transform: rotate(45deg) translate(8px, 8px);
+        top: 50%;
+        transform: translateY(-50%) rotate(45deg);
       }
-
       &:nth-child(2) {
         opacity: 0;
       }
-
       &:nth-child(3) {
-        transform: rotate(-45deg) translate(8px, -8px);
+        bottom: 50%;
+        transform: translateY(50%) rotate(-45deg);
       }
-    }
-  }
-
-  /* タブレット・モバイル表示時の調整 */
-  @media (max-width: 767px) {
-    .header-container {
-      padding: 0 20px;
-    }
-
-    .header-nav {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      background-color: var(--color-bg);
-      border-top: 1px solid var(--color-border);
-      box-shadow: var(--shadow-md);
-      padding: var(--spacing-md);
-      margin: 0;
-      flex: none;
-
-      &:global(.nav-open) {
-        display: block;
-      }
-    }
-
-    .nav-list {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0;
-    }
-
-    .nav-link {
-      padding: var(--spacing-sm) var(--spacing-md);
-      border-radius: var(--radius-md);
-
-      &:hover {
-        background-color: var(--color-bg-secondary);
-      }
-    }
-
-    .header-actions {
-      position: static;
-      flex-direction: column;
-      width: 100%;
-      padding: var(--spacing-md);
-      transform: none;
-      gap: var(--spacing-sm);
-      border-top: 1px solid var(--color-border);
-      background-color: var(--color-bg);
-
-      &:global(.nav-open) {
-        display: flex;
-      }
-    }
-
-    .btn {
-      width: 100%;
     }
   }
 </style>
 
 <script is:inline>
-  // スクロール位置に応じてHeaderの背景を変更
-  (function() {
-    const SCROLL_THRESHOLD = 10; // このpx数以上スクロールしたら白背景になる
-    
-    function initHeaderScroll() {
-      const header = document.querySelector('[data-header]');
-      if (!header) {
-        // DOMが読み込まれるまで待つ
-        setTimeout(initHeaderScroll, 100);
-        return;
-      }
-      
-      function handleScroll() {
-        const scrollY = window.scrollY || window.pageYOffset;
-        
-        if (scrollY > SCROLL_THRESHOLD) {
-          header.classList.add('scrolled');
-        } else {
-          header.classList.remove('scrolled');
-        }
-      }
-
-      // 初回読み込み時とスクロール時に実行
-      handleScroll();
-      window.addEventListener('scroll', handleScroll, { passive: true });
-    }
-
-    // DOMContentLoadedまたは即座に実行
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initHeaderScroll);
-    } else {
-      initHeaderScroll();
-    }
-  })();
-
   // モバイルメニューのトグル機能
   function initMobileMenu() {
     const menuToggle = document.getElementById('menu-toggle');
     const headerNav = document.querySelector('[data-header-nav]');
-    const headerActions = document.querySelector('[data-header-actions]');
+    // bodyへのクラス付与用
+    const body = document.body;
 
     if (menuToggle && headerNav) {
       menuToggle.addEventListener('click', () => {
         const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
         menuToggle.setAttribute('aria-expanded', String(!isExpanded));
-        headerNav.classList.toggle('nav-open');
         
-        if (headerActions) {
-          headerActions.classList.toggle('nav-open');
-        }
+        // メニュー開閉
+        headerNav.classList.toggle('nav-open');
+        menuToggle.classList.toggle('nav-open');
+        
+        // 背景スクロール固定などの制御が必要な場合はここに追記
+      });
+      
+      // リンククリック時に閉じる
+      const links = headerNav.querySelectorAll('a');
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          menuToggle.setAttribute('aria-expanded', 'false');
+          headerNav.classList.remove('nav-open');
+          menuToggle.classList.remove('nav-open');
+        });
       });
     }
   }
 
-  // DOMContentLoadedまたは即座に実行
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initMobileMenu);
   } else {

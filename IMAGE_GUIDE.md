@@ -222,7 +222,7 @@ const optimizedImage = await getImage({
 
 ```astro
 <!-- src/components/Header.astro -->
-<img src="/logo.svg" alt="COCOCO" class="logo-image" />
+<img src="/logo.svg" alt="cococo" class="logo-image" />
 ```
 
 **ファイル名**: `public/logo.svg`
