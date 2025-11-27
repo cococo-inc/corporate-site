@@ -107,6 +107,8 @@ const {
     
     // Capsule Style
     background-color: rgba(241, 241, 241, 0.24);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-radius: 20px;
 
     @include sp {
@@ -155,6 +157,8 @@ const {
     align-items: center;
     margin-left: auto;
     margin-right: 32px; // Gap to actions
+    position: relative;
+    z-index: 1;
 
     @include sp {
       // SP Default hidden (moved to mobile menu)
