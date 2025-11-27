@@ -2,125 +2,34 @@
    メディアクエリ Mixin
    ============================================ */
 
-@use "sass:map";
 @use './variables' as var;
 @forward './functions';
 
-/* ============================================
-   基本的なメディアクエリ Mixin
-   ============================================ */
-
 /**
- * モバイルファースト: 指定したブレイクポイント以上で適用
- * @param {String} $breakpoint - ブレイクポイント名 (sm, md, lg, xl, 2xl)
+ * SP用メディアクエリ（767px以下）
+ * スマホ用スタイルを上書きする場合に使用します
  * 
  * @example
- *   @include respond-to('md') {
- *     font-size: 18px;
+ *   .container {
+ *     width: 1000px;
+ *     @include sp {
+ *       width: 100%;
+ *     }
  *   }
  */
-@mixin respond-to($breakpoint) {
-  @if map.has-key(var.$breakpoints, $breakpoint) {
-    $value: map.get(var.$breakpoints, $breakpoint);
-    @media (min-width: $value) {
-      @content;
-    }
-  } @else {
-    @warn "Unknown breakpoint: #{$breakpoint}. Available breakpoints: #{map.keys(var.$breakpoints)}";
-  }
-}
-
-/**
- * デスクトップファースト: 指定したブレイクポイント未満で適用
- * @param {String} $breakpoint - ブレイクポイント名 (sm, md, lg, xl, 2xl)
- * 
- * @example
- *   @include respond-below('md') {
- *     font-size: 14px;
- *   }
- */
-@mixin respond-below($breakpoint) {
-  @if map.has-key(var.$breakpoints, $breakpoint) {
-    $value: map.get(var.$breakpoints, $breakpoint);
-    @media (max-width: $value - 1px) {
-      @content;
-    }
-  } @else {
-    @warn "Unknown breakpoint: #{$breakpoint}. Available breakpoints: #{map.keys(var.$breakpoints)}";
-  }
-}
-
-/**
- * 範囲指定: 指定した2つのブレイクポイントの間で適用
- * @param {String} $min - 最小ブレイクポイント名
- * @param {String} $max - 最大ブレイクポイント名
- * 
- * @example
- *   @include respond-between('sm', 'lg') {
- *     font-size: 16px;
- *   }
- */
-@mixin respond-between($min, $max) {
-  @if map.has-key(var.$breakpoints, $min) and map.has-key(var.$breakpoints, $max) {
-    $min-value: map.get(var.$breakpoints, $min);
-    $max-value: map.get(var.$breakpoints, $max);
-    @media (min-width: $min-value) and (max-width: $max-value - 1px) {
-      @content;
-    }
-  } @else {
-    @warn "Unknown breakpoint. Available breakpoints: #{map.keys(var.$breakpoints)}";
-  }
-}
-
-/* ============================================
-   短縮版 Mixin（推奨）
-   ============================================ */
-
-/**
- * 短縮版mixin（推奨）
- * 最もシンプルで直感的に記述できます
- * 
- * @example
- *   // SP用（767px以下）
- *   @include sp {
- *     font-size: 14px;
- *   }
- * 
- *   // PC用（768px以上）
- *   @include pc {
- *     font-size: 18px;
- *   }
- */
-
-// SP用（767px以下）
 @mixin sp {
-  @include respond-below('md') {
+  @media (max-width: var.$breakpoint-sp) {
     @content;
   }
 }
 
-// PC用（768px以上）
+/**
+ * PC用メディアクエリ（768px以上）
+ * ※基本はPCファースト（メディアクエリなし）で記述するため、
+ *   明示的にPCのみにスタイルを当てたい場合に使用します
+ */
 @mixin pc {
-  @include respond-to('md') {
-    @content;
-  }
-}
-
-// より大きな画面サイズ用（必要に応じて使用）
-@mixin lg {
-  @include respond-to('lg') {
-    @content;
-  }
-}
-
-@mixin xl {
-  @include respond-to('xl') {
-    @content;
-  }
-}
-
-@mixin xxl {
-  @include respond-to('2xl') {
+  @media (min-width: var.$breakpoint-sp + 1px) {
     @content;
   }
 }
