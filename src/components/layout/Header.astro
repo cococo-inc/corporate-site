@@ -5,6 +5,8 @@ interface Props {
   logoUrl?: string;
 }
 
+import bgSpMenu from '../../assets/common/bg_spmenu.png';
+
 const { 
   siteName = 'cococo',
   logoUrl = '/logo.svg'
@@ -13,13 +15,14 @@ const {
 
 <header class="header" data-header>
   <div class="header-container">
+    <div class="header-bg"></div>
     <div class="header-logo">
       <a href="/" class="logo-link">
         <img src={logoUrl} alt={siteName} class="logo-image" />
       </a>
     </div>
 
-    <nav class="header-nav" data-header-nav aria-label="メインナビゲーション">
+    <nav class="header-nav" data-header-nav aria-label="メインナビゲーション" style={{ '--bg-sp-menu': `url(${bgSpMenu.src})` }}>
       <ul class="nav-list">
         <li class="nav-item">
           <a href="/about" class="nav-link">会社概要</a>
@@ -31,8 +34,8 @@ const {
       
       <!-- SP Menu content wrapper -->
       <div class="sp-menu-actions">
-        <a href="/download" class="btn btn-outline">資料請求</a>
         <a href="/contact" class="btn btn-primary">無料相談する</a>
+        <a href="/download" class="btn btn-outline">資料請求</a>
       </div>
     </nav>
 
@@ -77,12 +80,6 @@ const {
     align-items: center;
     justify-content: space-between;
     
-    // Capsule Style
-    background-color: rgba(241, 241, 241, 0.24);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-radius: 20px;
-    
     // Dimensions PC
     width: 96%; // Fallback for smaller screens
     max-width: 1380px;
@@ -93,12 +90,29 @@ const {
       width: px-to-vw(355);
       height: px-to-vw(68);
       padding: 0 px-to-vw(20); // Logo left margin approx
-      border-radius: px-to-vw(20);
     }
 
     &.scrolled {
-      // スクロール時の変化（必要であれば背景色を濃くするなど）
-      // background-color: rgba(241, 241, 241, 0.8);
+      // スクロール時の変化
+    }
+  }
+
+  .header-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    
+    // Capsule Style
+    background-color: rgba(241, 241, 241, 0.24);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+
+    @include sp {
+      border-radius: px-to-vw(20);
     }
   }
 
@@ -106,6 +120,20 @@ const {
     flex-shrink: 0;
     display: flex;
     align-items: center;
+    position: relative;
+    z-index: 101; // メニューより上に表示
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px; // Figma gap
+    position: relative;
+    z-index: 1;
+
+    @include sp {
+      display: none; // SP Hidden
+    }
   }
 
   .logo-link {
@@ -131,7 +159,32 @@ const {
     margin-right: 32px; // Gap to actions
 
     @include sp {
-      display: none; // SP Default hidden (moved to mobile menu)
+      // SP Default hidden (moved to mobile menu)
+      // display: none; -> アニメーションのために変更
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      
+      // Background Image
+      background-image: var(--bg-sp-menu);
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center bottom;
+      
+      padding: px-to-vw(160) 0 px-to-vw(40);
+      z-index: 100;
+      
+      // Hidden State
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
     }
   }
 
@@ -144,7 +197,8 @@ const {
     list-style: none;
 
     @include sp {
-      gap: px-to-vw(32);
+      gap: px-to-vw(24);
+      flex-direction: column;
     }
   }
 
@@ -164,7 +218,7 @@ const {
     transition: color var(--transition-base);
 
     @include sp {
-      font-size: px-to-vw(16);
+      font-size: px-to-vw(30);
       letter-spacing: px-to-vw(0.48);
     }
 
@@ -179,8 +233,8 @@ const {
       display: flex;
       flex-direction: column;
       gap: px-to-vw(10);
-      margin-top: px-to-vw(20);
-      width: 100%;
+      margin-top: px-to-vw(32);
+      width: px-to-vw(280);
     }
   }
 
@@ -188,6 +242,8 @@ const {
     display: flex;
     align-items: center;
     gap: 8px; // Figma gap
+    position: relative;
+    z-index: 1;
 
     @include sp {
       display: none; // SP Hidden
@@ -211,10 +267,10 @@ const {
     width: 160px; // Figma width
 
     @include sp {
-      height: px-to-vw(40);
+      height: px-to-vw(52);
       padding: px-to-vw(6) px-to-vw(12);
-      font-size: px-to-vw(15);
-      border-radius: px-to-vw(23);
+      font-size: px-to-vw(18);
+      border-radius: px-to-vw(30);
       width: 100%; // SP full width
     }
   }
@@ -255,7 +311,7 @@ const {
       background: transparent;
       border: none;
       cursor: pointer;
-      z-index: 101;
+      z-index: 101; // メニューより上に表示
     }
   }
 
@@ -280,20 +336,13 @@ const {
   }
 
   /* モバイルメニュー展開時 */
-  :global(.nav-open) {
+  :global(body.nav-open) {
+    overflow: hidden; // 背景スクロール固定
+
     .header-nav {
       @include sp {
-        display: flex;
-        flex-direction: column;
-        position: fixed;
-        top: px-to-vw(80); // Header height + margin
-        left: 50%;
-        transform: translateX(-50%);
-        width: px-to-vw(355);
-        background-color: #fff;
-        border-radius: px-to-vw(20);
-        padding: px-to-vw(20);
-        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        opacity: 1;
+        visibility: visible;
         pointer-events: auto;
       }
     }
@@ -318,20 +367,16 @@ const {
   // モバイルメニューのトグル機能
   function initMobileMenu() {
     const menuToggle = document.getElementById('menu-toggle');
-    const headerNav = document.querySelector('[data-header-nav]');
-    // bodyへのクラス付与用
     const body = document.body;
+    const headerNav = document.querySelector('[data-header-nav]');
 
     if (menuToggle && headerNav) {
       menuToggle.addEventListener('click', () => {
         const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
         menuToggle.setAttribute('aria-expanded', String(!isExpanded));
         
-        // メニュー開閉
-        headerNav.classList.toggle('nav-open');
-        menuToggle.classList.toggle('nav-open');
-        
-        // 背景スクロール固定などの制御が必要な場合はここに追記
+        // bodyにクラスを付与して制御
+        body.classList.toggle('nav-open');
       });
       
       // リンククリック時に閉じる
@@ -339,8 +384,7 @@ const {
       links.forEach(link => {
         link.addEventListener('click', () => {
           menuToggle.setAttribute('aria-expanded', 'false');
-          headerNav.classList.remove('nav-open');
-          menuToggle.classList.remove('nav-open');
+          body.classList.remove('nav-open');
         });
       });
     }
