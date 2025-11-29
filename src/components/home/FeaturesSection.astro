@@ -1,5 +1,14 @@
 ---
 import SectionHeader from './SectionHeader.astro';
+import { getImage } from 'astro:assets';
+import feature01Image from '../../assets/top/img_feature_01.png';
+
+// Feature 01の画像を最適化
+const optimizedFeature01Image = await getImage({
+  src: feature01Image,
+  format: 'webp',
+  quality: 80,
+});
 ---
 
 <!-- Features Section -->
@@ -30,9 +39,11 @@ import SectionHeader from './SectionHeader.astro';
 					事業の​本質を​見極め、​成果を​共に​生み出すチームです。​
 				</p>
 				<div class="features-section__feature-image-wrapper">
-					<div class="features-section__feature-image">
-						<!-- 画像は後で追加 -->
-					</div>
+					<div 
+						class="features-section__feature-image"
+						style={`background-image: url(${optimizedFeature01Image.src}); background-size: contain; background-position: center; background-repeat: no-repeat;`}
+					></div>
+					<!-- アノテーションの表示について
 					<div class="features-section__feature-annotations">
 						<p class="features-section__annotation features-section__annotation--01">本質を見極める</p>
 						<p class="features-section__annotation features-section__annotation--02">IT / UX の専門家</p>
@@ -42,6 +53,7 @@ import SectionHeader from './SectionHeader.astro';
 						<p class="features-section__annotation features-section__annotation--06">事業に伴走する形での</p>
 						<p class="features-section__annotation features-section__annotation--07">共創型支援</p>
 					</div>
+					 -->
 				</div>
 			</div>
 		</div>
@@ -55,20 +67,27 @@ import SectionHeader from './SectionHeader.astro';
 			</div>
 			<div class="features-section__feature-cards">
 				<div class="features-section__card">
-					<div class="features-section__card-icon"></div>
+					<div class="features-section__card-icon">
+						<img src="/icon_feature_01.svg" alt="" class="features-section__card-icon-img" />
+					</div>
 					<h4 class="features-section__card-title">課題の​根本を<br>​丁寧に​見極める​</h4>
 					<p class="features-section__card-description">流行や​手段に​流されず、​何を​解くべきかを​言葉に​して、​進め方の​土台を​整えます。​</p>
 				</div>
 				<div class="features-section__card">
-					<div class="features-section__card-icon"></div>
+					<div class="features-section__card-icon">
+						<img src="/icon_feature_02.svg" alt="" class="features-section__card-icon-img" />
+					</div>
 					<h4 class="features-section__card-title">事業を​動か​す​進め方<br>を​設計する​</h4>
 					<p class="features-section__card-description">正しく​進める​ための​構造を​設計する。​意思決定の​基準を​整え、​チーム全体で​事業を​確かに​前へ​進めます。​</p>
 				</div>
 				<div class="features-section__card">
-					<div class="features-section__card-icon"></div>
+					<div class="features-section__card-icon">
+						<img src="/icon_feature_03.svg" alt="" class="features-section__card-icon-img" />
+					</div>
 					<h4 class="features-section__card-title">共に​進め、​成果を​つくる​（育てる）​</h4>
 					<p class="features-section__card-description">チームの​境界を​越えて​プロセスを​開き、​対話を​重ねながら、​成果を​再現できる​形に​育てていきます。​</p>
 				</div>
+				<!-- 後半2枚の繰り返し表示について
 				<div class="features-section__card features-section__card--secondary">
 					<div class="features-section__card-icon"></div>
 					<h4 class="features-section__card-title">事業を​動か​す​<br>進め方を​設計する​</h4>
@@ -79,6 +98,7 @@ import SectionHeader from './SectionHeader.astro';
 					<h4 class="features-section__card-title">共に​進め、​<br>成果を​つくる​（育てる）​</h4>
 					<p class="features-section__card-description">チームの​境界を​越えて​プロセスを​開き、​対話を​重ねながら、​成果を​再現できる​形に​育てていきます。</p>
 				</div>
+				 -->
 			</div>
 		</div>
 
@@ -87,7 +107,7 @@ import SectionHeader from './SectionHeader.astro';
 			<div class="features-section__feature-header">
 				<p class="features-section__feature-label">Feature / 03</p>
 				<h3 class="features-section__feature-title">進め方</h3>
-				<p class="features-section__feature-subtitle">成果を​導く、​3つの​視点</p>
+				<p class="features-section__feature-subtitle">成果を育て続ける進め方</p>
 			</div>
 			<div class="features-section__feature-content">
 				<div class="features-section__feature-text">
@@ -120,6 +140,24 @@ import SectionHeader from './SectionHeader.astro';
 		z-index: 10;
 	}
 
+	/* タブレット */
+	@media (min-width: 768px) and (max-width: 1023px) {
+		.features-section {
+			min-height: auto;
+			padding-top: var(--spacing-3xl);
+			padding-bottom: var(--spacing-2xl);
+		}
+	}
+
+	/* モバイル */
+	@media (max-width: 767px) {
+		.features-section {
+			min-height: auto;
+			padding-top: var(--spacing-2xl);
+			padding-bottom: var(--spacing-xl);
+		}
+	}
+
 	.features-section__bg {
 		position: absolute;
 		top: 0;
@@ -136,6 +174,27 @@ import SectionHeader from './SectionHeader.astro';
 		margin: 0 auto;
 		padding: 0 214px;
 		z-index: 1;
+	}
+
+	/* タブレット（768px以上） */
+	@media (min-width: 768px) {
+		.features-section__container {
+			padding: 0 40px;
+		}
+	}
+
+	/* デスクトップ（1024px以上） */
+	@media (min-width: 1024px) {
+		.features-section__container {
+			padding: 0 214px;
+		}
+	}
+
+	/* モバイル（768px未満） */
+	@media (max-width: 767px) {
+		.features-section__container {
+			padding: 0 20px;
+		}
 	}
 
 	/* SectionHeaderのmargin-bottomを設定 */
@@ -157,6 +216,20 @@ import SectionHeader from './SectionHeader.astro';
 		line-height: 1;
 		color: var(--cococo-black, #0c0c0c);
 		margin: 0;
+	}
+
+	/* タブレット */
+	@media (min-width: 768px) and (max-width: 1023px) {
+		.features-section__title-main {
+			font-size: 60px;
+		}
+	}
+
+	/* モバイル */
+	@media (max-width: 767px) {
+		.features-section__title-main {
+			font-size: 40px;
+		}
 	}
 
 	.features-section__title-sub {
@@ -187,6 +260,25 @@ import SectionHeader from './SectionHeader.astro';
 		top: 153px;
 		width: 494px;
 	}
+
+	/* タブレット */
+	@media (min-width: 768px) and (max-width: 1023px) {
+		.features-section__intro {
+			position: static;
+			margin-top: var(--spacing-lg);
+			width: 100%;
+		}
+	}
+
+	/* モバイル */
+	@media (max-width: 767px) {
+		.features-section__intro {
+			position: static;
+			margin-top: var(--spacing-md);
+			width: 100%;
+		}
+	}
+
 
 	.features-section__intro p {
 		font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
@@ -257,6 +349,13 @@ import SectionHeader from './SectionHeader.astro';
 		letter-spacing: 0.6px;
 	}
 
+	/* モバイル */
+	@media (max-width: 767px) {
+		.features-section__feature-description {
+			width: 339px;
+		}
+	}
+
 	.features-section__feature-image-wrapper {
 		position: relative;
 		width: 100%;
@@ -266,7 +365,7 @@ import SectionHeader from './SectionHeader.astro';
 		position: relative;
 		width: 100%;
 		height: 400px;
-		background-color: #e0e0e0;
+		/* background-color: #e0e0e0; */ 
 		border-radius: 8px;
 	}
 
@@ -346,6 +445,22 @@ import SectionHeader from './SectionHeader.astro';
 		margin: 0 auto;
 	}
 
+	/* タブレット */
+	@media (min-width: 768px) and (max-width: 1023px) {
+		.features-section__feature-cards {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 20px;
+		}
+	}
+
+	/* モバイル */
+	@media (max-width: 767px) {
+		.features-section__feature-cards {
+			grid-template-columns: 1fr;
+			gap: var(--spacing-lg);
+		}
+	}
+
 	.features-section__card:nth-child(4),
 	.features-section__card:nth-child(5) {
 		grid-column: span 1;
@@ -378,10 +493,16 @@ import SectionHeader from './SectionHeader.astro';
 	.features-section__card-icon {
 		width: 100px;
 		height: 100px;
-		background-color: #e0e0e0;
+		/* background-color: #e0e0e0; */
 		border-radius: 50%;
 		margin-bottom: 17px;
 		flex-shrink: 0;
+	}
+
+	.features-section__card-icon-img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
 	}
 
 	.features-section__card-title {
