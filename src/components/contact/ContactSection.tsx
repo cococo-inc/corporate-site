@@ -85,9 +85,14 @@ export default function ContactSection({ children }: ContactSectionProps) {
       <section id="contact-section" className={styles.contactSection}>
         <div className={styles.completedWrapper}>
           <div className={styles.completedContent}>
-            <h3 className={styles.completedTitle}>お問い合わせいただき誠にありがとうございます。</h3>
+            <h3 className={styles.completedTitle}>
+              お問い合わせいただき
+              <br className={styles.uSpOnly}/>
+              誠にありがとうございます。
+            </h3>
             <p className={styles.completedText}>
-              2〜3営業日以内に、担当者よりメールでご連絡いたします。<br />
+              2〜3営業日以内に、担当者よりメールでご連絡いたします。
+              <br className={styles.uPcOnly}/>
               しばらくお待ちください。
             </p>
           </div>
@@ -98,15 +103,13 @@ export default function ContactSection({ children }: ContactSectionProps) {
                 <img src={bgMaterials.src} alt="" />
               </div>
               <div className={styles.materialsContent}>
-
                 <div className={styles.materialsImage}>
                   <img src={materialsImg.src} alt="会社紹介資料" />
                 </div>
                 <p className={styles.materialsText}>
-                  ご案内に先立ち、サービス内容をまとめた資料を<br />
-                  ご確認いただけます。ぜひご覧ください。
+                  ご案内に先立ち、サービス内容をまとめた資料を<br className={styles.uPcOnly}/>
+                  ご確認いただけます。<br className={styles.uSpOnly}/>ぜひご覧ください。
                 </p>
-                {/* Download functionality would go here - placeholder link */}
                 <a href="/dummy-pdf.pdf" className={styles.downloadButton} target="_blank" rel="noopener noreferrer">
                   ダウンロード
                 </a>

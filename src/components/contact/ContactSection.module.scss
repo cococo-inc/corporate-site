@@ -8,7 +8,7 @@
   box-sizing: border-box;
 
   @include sp {
-    padding: px-to-vw(80) px-to-vw(20) px-to-vw(60);
+    padding: px-to-vw(120) 0 px-to-vw(20);
   }
 }
 
@@ -31,52 +31,13 @@
   flex: 1;
 
   @include sp {
-    gap: px-to-vw(40);
+    gap: px-to-vw(56);
     width: 100%;
+    padding: 0 px-to-vw(18);
   }
 }
 
-.header {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-
-  @include sp {
-    gap: px-to-vw(20);
-  }
-}
-
-.title {
-  font-family: var(--font-family-serif);
-  font-size: 48px;
-  line-height: 1;
-  color: var(--cococo-black);
-  margin-bottom: 8px;
-
-  @include sp {
-    font-size: px-to-vw(36);
-  }
-}
-
-.subTitleWrapper {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.subTitleLine {
-  width: 29px;
-  height: 1px; /* Simplified from image */
-  background-color: var(--cococo-black);
-}
-
-.subTitle {
-  font-family: var(--font-family-base);
-  font-weight: 700;
-  font-size: 15px;
-  line-height: 1.8;
-  color: var(--cococo-black);
-}
+/* Dead code removed: header, title, subTitle were replaced by SectionHeader */
 
 .description {
   font-size: 16px;
@@ -85,6 +46,11 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+
+  @include sp {
+    font-size: px-to-vw(16);
+    gap: px-to-vw(16);
+  }
 
   p {
     margin: 0;
@@ -98,6 +64,12 @@
   gap: 8px;
   align-items: flex-start;
 
+  @include sp {
+    font-size: px-to-vw(14);
+    gap: px-to-vw(8);
+    width: px-to-vw(339);
+  }
+
   span {
     // "※" symbol color
     color: var(--cococo-black);
@@ -108,6 +80,11 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
+
+  @include sp {
+    display: none;
+    gap: px-to-vw(20);
+  }
 }
 
 .supportTitle {
@@ -115,6 +92,10 @@
   font-size: 20px;
   line-height: 1.5;
   color: var(--cococo-black);
+
+  @include sp {
+    font-size: px-to-vw(20);
+  }
 }
 
 .supportImages {
@@ -126,6 +107,10 @@
   height: auto;
   max-width: 384px; // Assuming width for the image based on 3 circles
   display: block;
+
+  @include sp {
+    max-width: 100%;
+  }
 }
 
 /* Right Column (Form) */
@@ -138,8 +123,8 @@
 
   @include sp {
     width: 100%;
-    padding: px-to-vw(40) px-to-vw(20);
-    border-radius: px-to-vw(20);
+    padding: px-to-vw(40) px-to-vw(18);
+    border-radius: 0;
   }
 }
 
@@ -152,7 +137,8 @@
   margin: 0 auto;
 
   @include sp {
-    gap: px-to-vw(30);
+    gap: px-to-vw(40);
+    max-width: 100%;
   }
 }
 
@@ -162,6 +148,10 @@
   flex-direction: column;
   gap: 8px;
   width: 100%;
+
+  @include sp {
+    gap: px-to-vw(8);
+  }
 
   &.error {
     .inputWrapper {
@@ -177,6 +167,10 @@
   line-height: 1;
   color: var(--cococo-black);
   
+  @include sp {
+    font-size: px-to-vw(16);
+  }
+  
   .required {
     color: var(--cococo-pink);
     margin-left: 4px;
@@ -187,6 +181,11 @@
   font-size: 12px;
   font-weight: 400;
   margin-top: 4px;
+
+  @include sp {
+    font-size: px-to-vw(12);
+    margin-top: px-to-vw(4);
+  }
 }
 
 .inputWrapper {
@@ -198,6 +197,12 @@
   align-items: center;
   height: 46px;
   transition: all 0.3s;
+
+  @include sp {
+    padding: 0 px-to-vw(16);
+    height: px-to-vw(46);
+    border-radius: px-to-vw(6);
+  }
 
   &:focus-within {
     border-color: var(--cococo-green);
@@ -213,6 +218,10 @@
   color: var(--cococo-black);
   outline: none;
 
+  @include sp {
+    font-size: px-to-vw(16);
+  }
+
   &::placeholder {
     color: var(--cococo-gray);
   }
@@ -223,12 +232,22 @@
   height: auto;
   padding: 16px;
   align-items: flex-start;
+
+  @include sp {
+    padding: px-to-vw(16);
+    border-radius: px-to-vw(6);
+  }
 }
 
 .textarea {
   @extend .input;
   resize: vertical;
   min-height: 120px;
+
+  @include sp {
+    min-height: px-to-vw(120);
+    line-height: 1.25;
+  }
 }
 
 .errorMessage {
@@ -236,6 +255,11 @@
   color: var(--cococo-pink);
   font-weight: 700;
   margin-top: 4px;
+
+  @include sp {
+    font-size: px-to-vw(12);
+    margin-top: px-to-vw(4);
+  }
 }
 
 .globalError {
@@ -247,6 +271,12 @@
   color: var(--cococo-black);
   font-weight: 700;
   font-size: 16px;
+
+  @include sp {
+    padding: px-to-vw(24) px-to-vw(16);
+    border-radius: px-to-vw(8);
+    font-size: px-to-vw(16);
+  }
 }
 
 .row {
@@ -255,7 +285,7 @@
   
   @include sp {
     flex-direction: column;
-    gap: 16px;
+    gap: px-to-vw(24);
   }
   
   .formGroup {
@@ -269,6 +299,10 @@
   align-items: flex-start;
   gap: 10px;
   
+  @include sp {
+    gap: px-to-vw(8);
+  }
+  
   input[type="checkbox"] {
     width: 24px;
     height: 24px;
@@ -278,6 +312,12 @@
     cursor: pointer;
     position: relative;
     flex-shrink: 0;
+
+    @include sp {
+      width: px-to-vw(24);
+      height: px-to-vw(24);
+      border-radius: px-to-vw(6);
+    }
 
     &:checked {
       background-color: var(--cococo-green);
@@ -293,6 +333,11 @@
         height: 6px;
         border-left: 2px solid white;
         border-bottom: 2px solid white;
+
+        @include sp {
+          width: px-to-vw(12);
+          height: px-to-vw(6);
+        }
       }
     }
   }
@@ -308,6 +353,10 @@
 .checkboxLabel {
   font-size: 16px;
   line-height: 1.5;
+  
+  @include sp {
+    font-size: px-to-vw(16);
+  }
   
   a {
     text-decoration: underline;
@@ -341,6 +390,14 @@
   overflow: hidden;
   transition: all 0.3s;
   
+  @include sp {
+    width: px-to-vw(220);
+    height: px-to-vw(46);
+    border-radius: px-to-vw(23);
+    font-size: px-to-vw(16);
+    letter-spacing: px-to-vw(0.8);
+  }
+  
   &:hover:not(:disabled) {
     background: var(--cococo-green);
     opacity: 0.8;
@@ -361,18 +418,46 @@
   text-align: center;
   padding: 0px 0 0;
   width: 100%;
+
+  @include sp {
+    gap: px-to-vw(56);
+    padding: px-to-vw(0) px-to-vw(18) px-to-vw(20);
+  }
+}
+
+.completedContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+
+  @include sp {
+    gap: px-to-vw(16);
+  }
 }
 
 .completedTitle {
   font-weight: 700;
   font-size: 20px;
   margin-bottom: 16px;
+  line-height: 1.8;
+  text-align: center;
+
+  @include sp {
+    font-size: px-to-vw(20);
+    line-height: 1.8;
+  }
 }
 
 .completedText {
   font-size: 16px;
   line-height: 1.8;
   text-align: left;
+
+  @include sp {
+    font-size: px-to-vw(16);
+    text-align: center;
+  }
 }
 
 .downloadSection {
@@ -381,6 +466,11 @@
   flex-direction: column;
   align-items: center;
   gap: 40px;
+
+  @include sp {
+    margin-top: 0;
+    gap: px-to-vw(32);
+  }
 }
 
 .materialsWrapper {
@@ -395,7 +485,8 @@
   grid-template-rows: 1fr;
   
   @include sp {
-    width: px-to-vw(335);
+    width: px-to-vw(339);
+    border-radius: px-to-vw(20);
   }
 }
 
@@ -425,7 +516,8 @@
   padding: 30px 20px 30px; /* Adjust padding as needed to match design spacing */
   
   @include sp {
-    padding: px-to-vw(30) px-to-vw(20) px-to-vw(24);
+    padding: px-to-vw(30) px-to-vw(20) px-to-vw(30);
+    justify-content: flex-start;
   }
 }
 
@@ -437,8 +529,12 @@
   margin-bottom: 20px;
   
   @include sp {
-    font-size: px-to-vw(14);
-    margin-bottom: px-to-vw(16);
+    font-size: px-to-vw(16);
+    line-height: 1.5;
+    margin-bottom: px-to-vw(20);
+    margin-top: px-to-vw(20);
+    width: px-to-vw(277);
+    text-align: center;
   }
 }
 
@@ -447,15 +543,15 @@
   margin-bottom: 10px; // Gap to button
   
   @include sp {
-    width: px-to-vw(160);
-    margin-bottom: px-to-vw(24);
+    width: px-to-vw(191);
+    margin-bottom: px-to-vw(20);
+    margin-top: px-to-vw(30);
   }
   
   img {
     width: 100%;
     height: auto;
     display: block;
-    /* Optional: Add shadow directly to image if needed, or keep wrapper cleaner */
   }
 }
 
@@ -473,9 +569,10 @@
   transition: all 0.3s;
   
   @include sp {
-    width: px-to-vw(200);
-    height: px-to-vw(42);
-    font-size: px-to-vw(14);
+    width: px-to-vw(220);
+    height: px-to-vw(46);
+    border-radius: px-to-vw(23);
+    font-size: px-to-vw(16);
   }
   
   &:hover {
@@ -486,4 +583,22 @@
 .backButton {
   @extend .submitButton;
   margin-top: 40px;
+
+  @include sp {
+    margin-top: 0;
+  }
+}
+
+.uSpOnly {
+  display: none;
+  @include sp {
+    display: block;
+  }
+}
+
+.uPcOnly {
+  display: block;
+  @include sp {
+    display: none;
+  }
 }
