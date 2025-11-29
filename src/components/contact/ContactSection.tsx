@@ -33,7 +33,7 @@ interface ContactSectionProps {
 
 export default function ContactSection({ children }: ContactSectionProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isComplete, setIsComplete] = useState(true); // Debug: Set to true for development
+  const [isComplete, setIsComplete] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {

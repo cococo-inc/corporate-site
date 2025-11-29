@@ -8,5 +8,8 @@ import react from '@astrojs/react';
 // https://astro.build/config
 export default defineConfig({
   adapter: netlify(),
-  integrations: [react()]
+  integrations: [react()],
+  build: {
+    inlineStylesheets: 'always',
+  }
 });

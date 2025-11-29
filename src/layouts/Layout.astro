@@ -1,4 +1,10 @@
 ---
+import '@fontsource/libre-baskerville/400.css';
+import '@fontsource/libre-baskerville/700.css';
+// 日本語フォントはCSSのみ読み込み（全ファイルのダウンロードを防ぐため）
+import '@fontsource/noto-sans-jp/japanese-400.css';
+import '@fontsource/noto-sans-jp/japanese-700.css';
+
 // グローバルSCSSをインポート
 import '../styles/_global.scss';
 // コンポーネントをインポート
@@ -30,13 +36,19 @@ const {
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+		{/* Noto Sans JPのプリロード (よく使われるサブセットのみ) */}
+		<link rel="preload" href="/fonts/noto-sans-jp-400.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/noto-sans-jp-700.woff2" as="font" type="font/woff2" crossorigin />
 	</head>
 	<body>
 		{backgroundPc && backgroundSp && (
-			<div class="global-bg" style={`--bg-pc: url(${backgroundPc}); --bg-sp: url(${backgroundSp});`}></div>
+			<div class="global-bg">
+				<picture>
+					<source media="(max-width: 767px)" srcset={backgroundSp} />
+					<img src={backgroundPc} alt="" />
+				</picture>
+			</div>
 		)}
 		<Header 
 			siteName="サイト名" 
@@ -120,16 +132,23 @@ const {
 		left: 0;
 		width: 100%;
 		height: 100vh;
-		background-image: var(--bg-pc);
-		background-size: cover;
-		background-position: center;
-		background-repeat: no-repeat;
 		z-index: -1;
 		will-change: transform;
 
+		picture,
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			object-position: center;
+		}
+
 		@include sp {
-			background-image: var(--bg-sp);
-			background-position: center top;
+			picture,
+			img {
+				object-position: center top;
+			}
 		}
 	}
 
