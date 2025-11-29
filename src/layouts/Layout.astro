@@ -135,7 +135,9 @@ const {
 		z-index: -1;
 		will-change: transform;
 
+		picture,
 		img {
+			display: block;
 			width: 100%;
 			height: 100%;
 			object-fit: cover;
@@ -143,6 +145,7 @@ const {
 		}
 
 		@include sp {
+			picture,
 			img {
 				object-position: center top;
 			}
