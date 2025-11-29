@@ -1,8 +1,9 @@
 ---
 import '@fontsource/libre-baskerville/400.css';
 import '@fontsource/libre-baskerville/700.css';
-import '@fontsource/noto-sans-jp/400.css';
-import '@fontsource/noto-sans-jp/700.css';
+// 日本語フォントはCSSのみ読み込み（全ファイルのダウンロードを防ぐため）
+import '@fontsource/noto-sans-jp/japanese-400.css';
+import '@fontsource/noto-sans-jp/japanese-700.css';
 
 // グローバルSCSSをインポート
 import '../styles/_global.scss';
@@ -35,6 +36,10 @@ const {
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+
+		{/* Noto Sans JPのプリロード (よく使われるサブセットのみ) */}
+		<link rel="preload" href="/fonts/noto-sans-jp-400.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/noto-sans-jp-700.woff2" as="font" type="font/woff2" crossorigin />
 	</head>
 	<body>
 		{backgroundPc && backgroundSp && (
