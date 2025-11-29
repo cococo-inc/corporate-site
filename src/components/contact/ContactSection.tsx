@@ -159,10 +159,17 @@ export default function ContactSection({ children }: ContactSectionProps) {
             name="contact" 
             method="POST" 
             data-netlify="true"
+            data-netlify-honeypot="bot-field"
             noValidate
           >
             {/* Hidden Input for Netlify Forms */}
             <input type="hidden" name="form-name" value="contact" />
+            {/* Honey Pot Field for Spam Protection */}
+            <p style={{ display: 'none' }}>
+              <label>
+                Don’t fill this out if you’re human: <input name="bot-field" />
+              </label>
+            </p>
 
             {/* Global Error Message */}
             {(Object.keys(errors).length > 0 || submitError) && (
@@ -261,11 +268,11 @@ export default function ContactSection({ children }: ContactSectionProps) {
               <div className={styles.inputWrapper}>
                 <select {...register('purpose')} className={styles.input} defaultValue="">
                   <option value="" disabled>選択してください</option>
-                  <option value="hearing">まずは話を聞いてほしい（無料ヒアリング）</option>
-                  <option value="quote">見積りや提案を相談したい</option>
-                  <option value="document">資料を見て検討したい</option>
-                  <option value="collaboration">協業や取材を相談したい</option>
-                  <option value="other">その他</option>
+                  <option value="まずは話を聞いてほしい（無料ヒアリング）">まずは話を聞いてほしい（無料ヒアリング）</option>
+                  <option value="見積りや提案を相談したい">見積りや提案を相談したい</option>
+                  <option value="資料を見て検討したい">資料を見て検討したい</option>
+                  <option value="協業や取材を相談したい">協業や取材を相談したい</option>
+                  <option value="その他">その他</option>
                 </select>
               </div>
               {errors.purpose && <p className={styles.errorMessage}>{errors.purpose.message}</p>}
