@@ -1,0 +1,23 @@
+/* ============================================
+   SCSS関数
+   ============================================ */
+
+@use "sass:math";
+
+/**
+ * px値をvwに変換する関数
+ * デザイン基準幅375pxを使用
+ * 
+ * @param {Number} $px - 変換するpx値
+ * @return {String} vw値
+ * 
+ * @example
+ *   padding: px-to-vw(20); // 5.333vw
+ *   font-size: px-to-vw(16); // 4.267vw
+ */
+@function px-to-vw($px) {
+  @if $px == 0 {
+    @return 0;
+  }
+  @return math.div($px, 375) * 100vw;
+}

@@ -1,0 +1,604 @@
+@use '../../styles/mixins' as *;
+
+.contactSection {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 140px 110px 60px;
+  box-sizing: border-box;
+
+  @include sp {
+    padding: px-to-vw(120) 0 px-to-vw(20);
+  }
+}
+
+.container {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+
+  @include sp {
+    flex-direction: column;
+    gap: px-to-vw(40);
+  }
+}
+
+/* Left Column (Info) */
+.infoColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  flex: 1;
+
+  @include sp {
+    gap: px-to-vw(56);
+    width: 100%;
+    padding: 0 px-to-vw(18);
+  }
+}
+
+/* Dead code removed: header, title, subTitle were replaced by SectionHeader */
+
+.description {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--cococo-black);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  @include sp {
+    font-size: px-to-vw(16);
+    gap: px-to-vw(16);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.note {
+  font-size: 14px;
+  line-height: 1.5;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+
+  @include sp {
+    font-size: px-to-vw(14);
+    gap: px-to-vw(8);
+    width: px-to-vw(339);
+  }
+
+  span {
+    // "※" symbol color
+    color: var(--cococo-black);
+  }
+}
+
+.supportInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  @include sp {
+    display: none;
+    gap: px-to-vw(20);
+  }
+}
+
+.supportTitle {
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--cococo-black);
+
+  @include sp {
+    font-size: px-to-vw(20);
+  }
+}
+
+.supportImages {
+  display: block;
+}
+
+.supportImage {
+  width: 100%;
+  height: auto;
+  max-width: 384px; // Assuming width for the image based on 3 circles
+  display: block;
+
+  @include sp {
+    max-width: 100%;
+  }
+}
+
+/* Right Column (Form) */
+.formColumn {
+  width: 702px;
+  background: var(--color-white);
+  border-radius: 24px;
+  padding: 60px 104px;
+  box-sizing: border-box;
+
+  @include sp {
+    width: 100%;
+    padding: px-to-vw(40) px-to-vw(18);
+    border-radius: 0;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+  max-width: 494px;
+  margin: 0 auto;
+
+  @include sp {
+    gap: px-to-vw(40);
+    max-width: 100%;
+  }
+}
+
+/* Form Fields */
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+
+  @include sp {
+    gap: px-to-vw(8);
+  }
+
+  &.error {
+    .inputWrapper {
+      border-color: var(--cococo-pink);
+      background-color: var(--color-bg-error);
+    }
+  }
+}
+
+.label {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--cococo-black);
+  
+  @include sp {
+    font-size: px-to-vw(16);
+  }
+  
+  .required {
+    color: var(--cococo-pink);
+    margin-left: 4px;
+  }
+}
+
+.labelNote {
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 4px;
+
+  @include sp {
+    font-size: px-to-vw(12);
+    margin-top: px-to-vw(4);
+  }
+}
+
+.inputWrapper {
+  border: 1px solid var(--cococo-black);
+  border-radius: 6px;
+  background: transparent;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  height: 46px;
+  transition: all 0.3s;
+
+  @include sp {
+    padding: 0 px-to-vw(16);
+    height: px-to-vw(46);
+    border-radius: px-to-vw(6);
+  }
+
+  &:focus-within {
+    border-color: var(--cococo-green);
+  }
+}
+
+.input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  color: var(--cococo-black);
+  outline: none;
+
+  @include sp {
+    font-size: px-to-vw(16);
+  }
+
+  &::placeholder {
+    color: var(--cococo-gray);
+  }
+}
+
+.textareaWrapper {
+  @extend .inputWrapper;
+  height: auto;
+  padding: 16px;
+  align-items: flex-start;
+
+  @include sp {
+    padding: px-to-vw(16);
+    border-radius: px-to-vw(6);
+  }
+}
+
+.textarea {
+  @extend .input;
+  resize: vertical;
+  min-height: 120px;
+
+  @include sp {
+    min-height: px-to-vw(120);
+    line-height: 1.25;
+  }
+}
+
+.errorMessage {
+  font-size: 12px;
+  color: var(--cococo-pink);
+  font-weight: 700;
+  margin-top: 4px;
+
+  @include sp {
+    font-size: px-to-vw(12);
+    margin-top: px-to-vw(4);
+  }
+}
+
+.globalError {
+  background: var(--color-bg-error);
+  border: 1px solid var(--cococo-pink);
+  border-radius: 8px;
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--cococo-black);
+  font-weight: 700;
+  font-size: 16px;
+
+  @include sp {
+    padding: px-to-vw(24) px-to-vw(16);
+    border-radius: px-to-vw(8);
+    font-size: px-to-vw(16);
+  }
+}
+
+.row {
+  display: flex;
+  gap: 24px;
+  
+  @include sp {
+    flex-direction: column;
+    gap: px-to-vw(24);
+  }
+  
+  .formGroup {
+    flex: 1;
+  }
+}
+
+/* Privacy Policy Checkbox */
+.checkboxGroup {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  
+  @include sp {
+    gap: px-to-vw(8);
+  }
+  
+  input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--cococo-black);
+    border-radius: 6px;
+    appearance: none;
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+
+    @include sp {
+      width: px-to-vw(24);
+      height: px-to-vw(24);
+      border-radius: px-to-vw(6);
+    }
+
+    &:checked {
+      background-color: var(--cococo-green);
+      border-color: var(--cococo-green);
+      
+      &::after {
+        content: '';
+        position: absolute;
+        top: 45%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-45deg);
+        width: 12px;
+        height: 6px;
+        border-left: 2px solid white;
+        border-bottom: 2px solid white;
+
+        @include sp {
+          width: px-to-vw(12);
+          height: px-to-vw(6);
+        }
+      }
+    }
+  }
+
+  &.error {
+    input[type="checkbox"] {
+      border-color: var(--cococo-pink);
+      background-color: var(--color-bg-error);
+    }
+  }
+}
+
+.checkboxLabel {
+  font-size: 16px;
+  line-height: 1.5;
+  
+  @include sp {
+    font-size: px-to-vw(16);
+  }
+  
+  a {
+    text-decoration: underline;
+    cursor: pointer;
+    
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  .required {
+    color: var(--cococo-pink);
+  }
+}
+
+/* Submit Button */
+.submitButton {
+  width: 220px;
+  height: 46px;
+  margin: 0 auto;
+  border-radius: 23px;
+  background: var(--cococo-black);
+  color: var(--color-white);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+  
+  @include sp {
+    width: px-to-vw(220);
+    height: px-to-vw(46);
+    border-radius: px-to-vw(23);
+    font-size: px-to-vw(16);
+    letter-spacing: px-to-vw(0.8);
+  }
+  
+  &:hover:not(:disabled) {
+    background: var(--cococo-green);
+    opacity: 0.8;
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+/* Completed State */
+.completedWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  text-align: center;
+  padding: 0px 0 0;
+  width: 100%;
+
+  @include sp {
+    gap: px-to-vw(56);
+    padding: px-to-vw(0) px-to-vw(18) px-to-vw(20);
+  }
+}
+
+.completedContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+
+  @include sp {
+    gap: px-to-vw(16);
+  }
+}
+
+.completedTitle {
+  font-weight: 700;
+  font-size: 20px;
+  margin-bottom: 16px;
+  line-height: 1.8;
+  text-align: center;
+
+  @include sp {
+    font-size: px-to-vw(20);
+    line-height: 1.8;
+  }
+}
+
+.completedText {
+  font-size: 16px;
+  line-height: 1.8;
+  text-align: left;
+
+  @include sp {
+    font-size: px-to-vw(16);
+    text-align: center;
+  }
+}
+
+.downloadSection {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+
+  @include sp {
+    margin-top: 0;
+    gap: px-to-vw(32);
+  }
+}
+
+.materialsWrapper {
+  position: relative;
+  width: 490px;
+  border-radius: 20px;
+  overflow: hidden;
+  
+  /* Use CSS Grid for stacking layers */
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  
+  @include sp {
+    width: px-to-vw(339);
+    border-radius: px-to-vw(20);
+  }
+}
+
+.materialsBg {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.materialsContent {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px 30px; /* Adjust padding as needed to match design spacing */
+  
+  @include sp {
+    padding: px-to-vw(30) px-to-vw(20) px-to-vw(30);
+    justify-content: flex-start;
+  }
+}
+
+.materialsText {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--cococo-black);
+  text-align: center;
+  margin-bottom: 20px;
+  
+  @include sp {
+    font-size: px-to-vw(16);
+    line-height: 1.5;
+    margin-bottom: px-to-vw(20);
+    margin-top: px-to-vw(20);
+    width: px-to-vw(277);
+    text-align: center;
+  }
+}
+
+.materialsImage {
+  width: 230px;
+  margin-bottom: 10px; // Gap to button
+  
+  @include sp {
+    width: px-to-vw(191);
+    margin-bottom: px-to-vw(20);
+    margin-top: px-to-vw(30);
+  }
+  
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+.downloadButton {
+  width: 220px;
+  height: 46px;
+  border-radius: 23px;
+  border: 1px solid var(--cococo-black);
+  background: var(--color-white);
+  color: var(--cococo-black);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  
+  @include sp {
+    width: px-to-vw(220);
+    height: px-to-vw(46);
+    border-radius: px-to-vw(23);
+    font-size: px-to-vw(16);
+  }
+  
+  &:hover {
+    background: #d2f4e8;
+  }
+}
+
+.backButton {
+  @extend .submitButton;
+  margin-top: 40px;
+
+  @include sp {
+    margin-top: 0;
+  }
+}
+
+.uSpOnly {
+  display: none;
+  @include sp {
+    display: block;
+  }
+}
+
+.uPcOnly {
+  display: block;
+  @include sp {
+    display: none;
+  }
+}

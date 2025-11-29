@@ -1,22 +1,181 @@
 ---
+import { Image } from 'astro:assets';
+import imgTopSymbol from '../../assets/top/img_top_symbol.png';
 ---
 
 <section class="hero-content">
-	<h1 class="hero-content__title">顧客と​共に​考え、​<br>
-		体験と​成果を​つくる​<br>
-		デジタルエージェンシー</h1>
-	<p class="hero-content__description">テクノロジーを​軸に、​体験と​ビジネスの​両面から​事業に​伴走します。​</p>
-	<div class="hero-content__buttons">
-		<a href="/contact" class="btn btn-primary">無料相談する​</a>
-		<a href="/contact" class="btn btn-secondary">資料ダウンロード</a>
+	<div class="hero-content__text">
+		<h1 class="hero-content__title">顧客と​共に​考え、​<br>
+			体験と​成果を​つくる​<br>
+			デジタルエージェンシー</h1>
+		<p class="hero-content__description">テクノロジーを​軸に、​<br class="sp-only">体験と​ビジネスの​両面から​事業に​伴走します。​</p>
+		<div class="hero-content__buttons">
+			<a href="/contact" class="btn btn-primary">無料相談する​</a>
+			<a href="/contact" class="btn btn-secondary">資料請求</a>
+		</div>
+	</div>
+	<div class="hero-content__bg">
+		<div class="hero-content__bg-circle">
+			<Image src={imgTopSymbol} alt="" />
+		</div>
+	</div>
+	<div class="hero-content__scroll">
+		<div class="hero-content__scroll-dots">
+			<span></span>
+			<span></span>
+			<span></span>
+		</div>
+		<p class="hero-content__scroll-text">Scroll</p>
 	</div>
 </section>
 
-<style>
+<style lang="scss">
+	@use '../../styles/mixins' as *;
+
 	.hero-content {
 		position: relative;
-		padding-left: 211px;
-		padding-top: 175px;
+		width: calc(100% - 40px);
+		max-width: 1018px;
+		margin: 0 auto;
+		padding-left: 0;
+		padding-top: 0;
+		// Flexbox for PC layout
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		height: calc(100vh); // Adjust for header/padding
+		min-height: 650px; // Ensure content fits
+
+		@include sp {
+			width: 100%;
+			max-width: none;
+			margin: 0;
+			padding-left: px-to-vw(18);
+			padding-top: px-to-vw(75); // 180px (title top) - 105px (section padding) = 75px
+			display: block;
+			height: auto;
+			min-height: auto;
+			height: calc(100vh - 78px);
+			min-height: 600px;
+		}
+	}
+
+	// Scroll Indicator
+	.hero-content__scroll {
+		position: absolute;
+		bottom: 50px; // Adjust relative to bottom of hero area
+		left: 50%;
+		transform: translateX(-50%);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 10px;
+		z-index: 2;
+		
+		@include sp {
+			bottom: px-to-vw(50); // Adjust for SP
+			gap: px-to-vw(10);
+		}
+	}
+
+	.hero-content__scroll-dots {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+
+		span {
+			display: block;
+			width: 3px;
+			height: 3px;
+			background-color: var(--cococo-black, #0c0c0c);
+			border-radius: 50%;
+
+			@include sp {
+				width: px-to-vw(3);
+				height: px-to-vw(3);
+			}
+		}
+
+		@include sp {
+			gap: px-to-vw(4); // Gap between dots
+		}
+	}
+
+	.hero-content__scroll-text {
+		font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+		font-weight: 400;
+		font-size: 14px;
+		line-height: 1;
+		color: var(--cococo-black, #0c0c0c);
+		margin: 0;
+
+		@include sp {
+			font-size: px-to-vw(14);
+		}
+	}
+
+	// Text container for PC layout
+	.hero-content__text {
+		position: relative;
+		z-index: 1;
+		flex: 1;
+		// Ensure text doesn't overlap image excessively if needed
+		max-width: 500px; // Adjust based on design if needed
+
+		@include sp {
+			flex: none;
+			max-width: none;
+		}
+	}
+
+	.hero-content__bg {
+		position: static;
+		width: auto;
+		height: auto;
+		z-index: auto;
+		margin-right: -160px; // Stick out to the right
+		overflow: visible;
+
+		@include sp {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			z-index: -1;
+			pointer-events: none;
+			overflow: hidden; // Changed to hidden for SP to match design clipping
+			margin-right: 0;
+		}
+	}
+
+	.hero-content__bg-circle {
+		position: static;
+		width: 592px;
+		height: auto;
+		margin-top: 8px;
+		
+		img {
+			width: 100%;
+			height: auto;
+			object-fit: contain;
+			display: block;
+		}
+
+		@include sp {
+			position: absolute;
+			width: px-to-vw(441);
+			height: px-to-vw(441);
+			top: px-to-vw(97);
+			left: px-to-vw(50);
+			margin-top: 0;
+
+			img {
+				height: 100%;
+				object-fit: cover;
+				object-position: center; // Adjust as needed
+			}
+		}
 	}
 
 	.hero-content__title {
@@ -27,6 +186,10 @@
 		color: var(--cococo-black, #0c0c0c);
 		margin: 0;
 		margin-bottom: 0;
+
+		@include sp {
+			font-size: px-to-vw(28);
+		}
 	}
 
 	.hero-content__title p {
@@ -40,15 +203,36 @@
 		line-height: 1.8;
 		color: var(--cococo-black, #0c0c0c);
 		margin: 0;
-		margin-top: 25px;
+		margin-top: 20px;
 		margin-bottom: 0;
+
+		@include sp {
+			font-size: px-to-vw(15);
+			margin-top: px-to-vw(16);
+		}
+	}
+
+	.sp-only {
+		display: none;
+
+		@include sp {
+			display: inline;
+		}
 	}
 
 	.hero-content__buttons {
 		display: flex;
+		flex-direction: row;
 		align-items: center;
 		gap: 8px;
-		margin-top: 29px;
+		margin-top: 40px;
+
+		@include sp {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: px-to-vw(10);
+			margin-top: px-to-vw(20);
+		}
 	}
 
 	.hero-content__buttons .btn {
@@ -65,6 +249,15 @@
 		text-decoration: none;
 		transition: all var(--transition-base);
 		padding: 6px 12px;
+
+		@include sp {
+			width: px-to-vw(280);
+			height: px-to-vw(52);
+			border-radius: px-to-vw(30);
+			font-size: px-to-vw(18);
+			line-height: 1.0;
+			padding: 0;
+		}
 	}
 
 	.hero-content__buttons .btn-primary {
@@ -72,6 +265,10 @@
 		color: white;
 		letter-spacing: 0.8px;
 		border: none;
+
+		@include sp {
+			letter-spacing: px-to-vw(0.9);
+		}
 	}
 
 	.hero-content__buttons .btn-primary:hover {
@@ -89,4 +286,3 @@
 		color: white;
 	}
 </style>
-

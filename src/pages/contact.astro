@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactSection from '../components/contact/ContactSection';
+import SectionHeader from '../components/home/SectionHeader.astro';
+---
+
+<Layout 
+  title="Contact | 株式会社cococo"
+  isHeaderFixed={false}
+  isHeaderSimple={true}
+>
+  <ContactSection client:load>
+    <SectionHeader
+      titleMain="Contact"
+      titleSub="お問い合わせ / 資料請求もこちらから"
+      description={[
+        "cococoへのご相談や、お見積りをご希望の際はこちらからお問い合わせください。",
+        "ご依頼範囲が固まっていない段階でも、料金や納期など、まずは、お気軽にお問い合わせください。",
+        "翌営業日中に折り返しご連絡いたします。"
+      ]}
+      level="h1"
+      layout="column"
+      size="small"
+    />
+  </ContactSection>
+</Layout>

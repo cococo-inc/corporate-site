@@ -1,0 +1,233 @@
+---
+import { getImage } from 'astro:assets';
+import bgPc from '../../assets/top/bg_top_contact.jpg';
+import bgSp from '../../assets/top/bg_top_contact_sp.jpg';
+
+const optimizedBgPc = await getImage({ src: bgPc, format: 'webp' });
+const optimizedBgSp = await getImage({ src: bgSp, format: 'webp' });
+---
+
+<section class="contact-section" style={`--bg-pc: url(${optimizedBgPc.src}); --bg-sp: url(${optimizedBgSp.src});`}>
+	<div class="contact-section__container">
+		<div class="contact-section__content">
+			<div class="contact-section__header">
+				<h2 class="contact-section__title">Contact</h2>
+				<p class="contact-section__header-sub">ご相談・資料の<br class="u-sp-only">ダウンロードはこちらから</p>
+				<div class="contact-section__illust">
+					<img src="/illust_top_contact.svg" alt="" width="103" height="69" loading="lazy" />
+				</div>
+			</div>
+			<div class="contact-section__body">
+				<div class="contact-section__description">
+					<p>どんなお悩みでも、まずは​お気軽に。<br>一緒に​整理しながら、​最適な​進め方を​考えます。​</p>
+					<p>サービス内容や​支援プロセスを​まとめた​資料も​ご覧いただけます。​</p>
+				</div>
+				<div class="contact-section__buttons">
+					<a href="#" class="contact-section__button contact-section__button--primary">
+						無料相談する
+					</a>
+					<a href="#" class="contact-section__button contact-section__button--secondary">
+						資料請求
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style lang="scss">
+	@use '../../styles/mixins' as *;
+
+	.contact-section {
+		position: relative;
+		width: calc(100% - 40px);
+		max-width: 1314px;
+		margin: 120px auto 0;
+		overflow: hidden;
+		padding: 120px 0;
+		background-image: var(--bg-pc);
+		background-size: cover;
+		background-position: center;
+		background-repeat: no-repeat;
+		border-radius: 20px; /* デザインに応じて調整 */
+
+		@include sp {
+			width: px-to-vw(339);
+			padding: px-to-vw(70) 0 px-to-vw(50);
+			background-image: var(--bg-sp);
+			background-position: center top;
+			border-radius: px-to-vw(40);
+			margin-top: px-to-vw(70);
+		}
+	}
+
+	.contact-section__container {
+		max-width: 1024px; /* デザインに合わせて調整 */
+		margin: 0 auto;
+		padding: 0 20px;
+		position: relative;
+
+		@include sp {
+			padding: 0 px-to-vw(29);
+		}
+	}
+
+	.contact-section__content {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 80px;
+
+		@include sp {
+			flex-direction: column;
+			gap: px-to-vw(30);
+			align-items: flex-start;
+		}
+	}
+
+	/* Header (Left side on PC) */
+	.contact-section__header {
+		position: relative;
+
+		@include sp {
+			display: flex;
+			flex-direction: column;
+		}
+	}
+
+	.contact-section__title {
+		font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+		font-weight: 400;
+		font-size: 80px;
+		line-height: 1;
+		color: var(--cococo-black, #0c0c0c);
+		margin: 0 0 20px;
+
+		@include sp {
+			font-size: px-to-vw(64);
+			margin: 0 0 px-to-vw(16);
+		}
+	}
+
+	.contact-section__header-sub {
+		font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+		font-weight: 700;
+		font-size: 16px;
+		line-height: 1.8;
+		color: var(--cococo-black, #0c0c0c);
+		margin: 0;
+		white-space: nowrap;
+
+		@include sp {
+			font-size: px-to-vw(18);
+			white-space: normal;
+		}
+	}
+
+	.contact-section__illust {
+		position: absolute;
+		top: -50px;
+		right: -30px;
+		width: 103px;
+		height: 69px;
+
+		@include sp {
+			position: absolute;
+			top: px-to-vw(-40);
+			right: px-to-vw(-40);
+			width: px-to-vw(76);
+			height: px-to-vw(50);
+		}
+
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: contain;
+		}
+	}
+
+	/* Body (Right side on PC) */
+	.contact-section__body {
+		display: flex;
+		flex-direction: column;
+		gap: 40px;
+
+		@include sp {
+			align-items: center;
+			gap: px-to-vw(32);
+			margin-top: px-to-vw(10); /* SPでの位置調整 */
+		}
+	}
+
+	.contact-section__description {
+		font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+		font-weight: 600;
+		font-size: 16px;
+		line-height: 1.8;
+		color: var(--cococo-black, #0c0c0c);
+
+		p {
+			margin: 0;
+		}
+
+		@include sp {
+			text-align: left;
+			width: px-to-vw(280);
+		}
+	}
+
+	.contact-section__buttons {
+		display: flex;
+		gap: 8px;
+
+		@include sp {
+			flex-wrap: wrap;
+			justify-content: center;
+			width: px-to-vw(280);
+		}
+	}
+
+	.contact-section__button {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 220px;
+		height: 46px;
+		border-radius: 23px;
+		text-decoration: none;
+		font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+		font-weight: 700;
+		font-size: 16px;
+		letter-spacing: 0.8px;
+		transition: opacity 0.3s ease;
+
+		&:hover {
+			opacity: 0.8;
+		}
+
+		@include sp {
+			width: 100%;
+			height: px-to-vw(52);
+			border-radius: px-to-vw(30);
+			font-size: px-to-vw(18);
+		}
+	}
+
+	.contact-section__button--primary {
+		background-color: var(--cococo-black, #0c0c0c);
+		color: #ffffff;
+	}
+
+	.contact-section__button--secondary {
+		background-color: #ffffff;
+		color: var(--cococo-black, #0c0c0c);
+		border: 1px solid var(--cococo-black, #0c0c0c);
+	}
+
+	.u-sp-only {
+		display: none;
+		@include sp {
+			display: block;
+		}
+	}
+</style>

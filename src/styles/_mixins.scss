@@ -1,0 +1,66 @@
+/* ============================================
+   メディアクエリ Mixin
+   ============================================ */
+
+@use './variables' as var;
+@forward './functions';
+
+/**
+ * SP用メディアクエリ（767px以下）
+ * スマホ用スタイルを上書きする場合に使用します
+ * 
+ * @example
+ *   .container {
+ *     width: 1000px;
+ *     @include sp {
+ *       width: 100%;
+ *     }
+ *   }
+ */
+@mixin sp {
+  @media (max-width: var.$breakpoint-sp) {
+    @content;
+  }
+}
+
+/**
+ * PC用メディアクエリ（768px以上）
+ * ※基本はPCファースト（メディアクエリなし）で記述するため、
+ *   明示的にPCのみにスタイルを当てたい場合に使用します
+ */
+@mixin pc {
+  @media (min-width: var.$breakpoint-sp + 1px) {
+    @content;
+  }
+}
+
+/* ============================================
+   その他の便利な Mixin
+   ============================================ */
+
+/**
+ * 横向き（ランドスケープ）で適用
+ */
+@mixin respond-landscape {
+  @media (orientation: landscape) {
+    @content;
+  }
+}
+
+/**
+ * 縦向き（ポートレート）で適用
+ */
+@mixin respond-portrait {
+  @media (orientation: portrait) {
+    @content;
+  }
+}
+
+/**
+ * 高解像度ディスプレイ（Retina）で適用
+ */
+@mixin respond-retina {
+  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    @content;
+  }
+}

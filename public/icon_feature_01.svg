@@ -1,0 +1,12 @@
+<svg width="180" height="104" viewBox="0 0 180 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="42.5" cy="37" rx="32.5" ry="32" fill="#D2F4E8" style="mix-blend-mode:darken"/>
+<ellipse cx="42.5" cy="37" rx="32.5" ry="32" stroke="black" stroke-width="2"/>
+<ellipse cx="66.5" cy="45" rx="32.5" ry="32" fill="#D2F4E8" style="mix-blend-mode:darken"/>
+<ellipse cx="66.5" cy="45" rx="32.5" ry="32" stroke="black" stroke-width="2"/>
+<ellipse cx="90" cy="52.5" rx="32" ry="32.5" fill="#D2F4E8" style="mix-blend-mode:darken"/>
+<ellipse cx="90" cy="52.5" rx="32" ry="32.5" stroke="black" stroke-width="2"/>
+<circle cx="113.5" cy="60.5" r="32.5" fill="#D2F4E8" style="mix-blend-mode:darken"/>
+<circle cx="113.5" cy="60.5" r="32.5" stroke="black" stroke-width="2"/>
+<ellipse cx="137.5" cy="68" rx="32.5" ry="32" fill="#D2F4E8" style="mix-blend-mode:darken"/>
+<ellipse cx="137.5" cy="68" rx="32.5" ry="32" stroke="black" stroke-width="2"/>
+</svg>

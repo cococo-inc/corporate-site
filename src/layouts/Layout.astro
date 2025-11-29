@@ -4,30 +4,60 @@ import '../styles/_global.scss';
 // コンポーネントをインポート
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+
+interface Props {
+	title?: string;
+	backgroundPc?: string;
+	backgroundSp?: string;
+	isHeaderFixed?: boolean;
+	isHeaderSimple?: boolean;
+}
+
+const { 
+	title = "株式会社cococo", 
+	backgroundPc, 
+	backgroundSp,
+	isHeaderFixed = true,
+	isHeaderSimple = false
+} = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="ja">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>{title}</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 	</head>
 	<body>
-		<Header siteName="サイト名" logoUrl="/logo.svg" />
+		{backgroundPc && backgroundSp && (
+			<div class="global-bg" style={`--bg-pc: url(${backgroundPc}); --bg-sp: url(${backgroundSp});`}></div>
+		)}
+		<Header 
+			siteName="サイト名" 
+			logoUrl="/logo.svg" 
+			isFixed={isHeaderFixed}
+			isSimple={isHeaderSimple}
+		/>
+		
 		<main>
 			<slot />
 		</main>
+		
 		<Footer 
 			siteName="サイト名"
 			links={[
-				{ title: 'プライバシーポリシー', url: '/privacy' },
+				{ title: 'プライバシーポリシー', url: '/privacy-policy' },
 				{ title: '利用規約', url: '/terms' },
 				{ title: 'お問い合わせ', url: '/contact' },
 			]}
 		/>
+
 		<script>
 			import Lenis from 'lenis';
 			
@@ -74,11 +104,39 @@ import Footer from '../components/layout/Footer.astro';
 	</body>
 </html>
 
-<style>
+<style lang="scss">
+	@use '../styles/mixins' as *;
+
 	html,
 	body {
 		margin: 0;
 		width: 100%;
-		height: 100%;
+		overflow-x: hidden;
+	}
+
+	.global-bg {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100vh;
+		background-image: var(--bg-pc);
+		background-size: cover;
+		background-position: center;
+		background-repeat: no-repeat;
+		z-index: -1;
+		will-change: transform;
+
+		@include sp {
+			background-image: var(--bg-sp);
+			background-position: center top;
+		}
+	}
+
+	main {
+		position: relative;
+		z-index: 1;
+		width: 100%;
+		background-color: transparent;
 	}
 </style>
