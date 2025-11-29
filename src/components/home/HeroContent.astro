@@ -16,7 +16,14 @@ import imgTopSymbol from '../../assets/top/img_top_symbol.png';
 	</div>
 	<div class="hero-content__bg">
 		<div class="hero-content__bg-circle">
-			<Image src={imgTopSymbol} alt="" />
+			<Image
+				src={imgTopSymbol}
+				alt=""
+				widths={[450, 592, 900, 1184]}
+				sizes="(max-width: 767px) 118vw, 592px"
+				loading="eager"
+				fetchpriority="high"
+			/>
 		</div>
 	</div>
 	<div class="hero-content__scroll">
