@@ -1,0 +1,312 @@
+import React, { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import styles from './ContactSection.module.scss';
+import memberImg from '../../assets/contact/img_member.png';
+import materialsImg from '../../assets/contact/img_materials.png';
+import bgMaterials from '../../assets/contact/bg_materials.png';
+
+// Zod Schema
+const schema = z.object({
+  lastName: z.string().min(1, { message: 'この必須項目を入力してください。' }),
+  firstName: z.string().min(1, { message: 'この必須項目を入力してください。' }),
+  company: z.string().min(1, { message: 'この必須項目を入力してください。' }),
+  email: z.string().min(1, { message: 'この必須項目を入力してください。' }).email({ message: '正しいメールアドレス形式で入力してください。' }),
+  phone: z.string().min(1, { message: 'この必須項目を入力してください。' }).regex(/^[0-9-]*$/, { message: '半角数字とハイフンのみ使用可能です。' }),
+  purpose: z.string().min(1, { message: 'この必須項目を入力してください。' }),
+  content: z.string().optional(),
+  privacy: z.boolean().refine((val) => val === true, { message: 'この必須項目を入力してください。' }),
+});
+
+type FormData = z.infer<typeof schema>;
+
+const encode = (data: { [key: string]: any }) => {
+  return Object.keys(data)
+    .map((key) => encodeURIComponent(key) + '=' + encodeURIComponent(data[key]))
+    .join('&');
+};
+
+interface ContactSectionProps {
+  children?: React.ReactNode;
+}
+
+export default function ContactSection({ children }: ContactSectionProps) {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isComplete, setIsComplete] = useState(true); // Debug: Set to true for development
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<FormData>({
+    resolver: zodResolver(schema),
+    defaultValues: {
+      content: '',
+      privacy: false,
+    },
+  });
+
+  const onSubmit = async (data: FormData) => {
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: encode({
+          'form-name': 'contact',
+          ...data,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Form submission failed');
+      }
+
+      setIsComplete(true);
+      // Scroll to top of section
+      const section = document.getElementById('contact-section');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
+      }
+    } catch (error) {
+      console.error(error);
+      setSubmitError('送信中にエラーが発生しました。時間をおいて再度お試しください。');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  if (isComplete) {
+    return (
+      <section id="contact-section" className={styles.contactSection}>
+        <div className={styles.completedWrapper}>
+          <div className={styles.completedContent}>
+            <h3 className={styles.completedTitle}>お問い合わせいただき誠にありがとうございます。</h3>
+            <p className={styles.completedText}>
+              2〜3営業日以内に、担当者よりメールでご連絡いたします。<br />
+              しばらくお待ちください。
+            </p>
+          </div>
+
+          <div className={styles.downloadSection}>
+            <div className={styles.materialsWrapper}>
+              <div className={styles.materialsBg}>
+                <img src={bgMaterials.src} alt="" />
+              </div>
+              <div className={styles.materialsContent}>
+
+                <div className={styles.materialsImage}>
+                  <img src={materialsImg.src} alt="会社紹介資料" />
+                </div>
+                <p className={styles.materialsText}>
+                  ご案内に先立ち、サービス内容をまとめた資料を<br />
+                  ご確認いただけます。ぜひご覧ください。
+                </p>
+                {/* Download functionality would go here - placeholder link */}
+                <a href="/dummy-pdf.pdf" className={styles.downloadButton} target="_blank" rel="noopener noreferrer">
+                  ダウンロード
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <a href="/" className={styles.backButton}>
+            TOPへ戻る
+          </a>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section id="contact-section" className={styles.contactSection}>
+      <div className={styles.container}>
+        {/* Left Column */}
+        <div className={styles.infoColumn}>
+          {children}
+
+          <div className={styles.description}>
+            <div className={styles.note}>
+              <span>※</span>
+              <p><span style={{ color: 'var(--cococo-pink)' }}>*</span> が付いている項目は必須です</p>
+            </div>
+            <div className={styles.note}>
+              <span>※</span>
+              <p>平日10時〜19時はお電話でのお問い合わせも承っています。<br/>03-6161-1637</p>
+            </div>
+          </div>
+
+          <div className={styles.supportInfo}>
+             <p className={styles.supportTitle}>専門性を掛け合わせたチームで、<br/>成果まで伴走します。</p>
+             <div className={styles.supportImages}>
+               <img src={memberImg.src} alt="専門性を掛け合わせたチーム" className={styles.supportImage} />
+             </div>
+          </div>
+        </div>
+
+        {/* Right Column */}
+        <div className={styles.formColumn}>
+          <form 
+            onSubmit={handleSubmit(onSubmit)} 
+            className={styles.form}
+            name="contact" 
+            method="POST" 
+            data-netlify="true"
+            noValidate
+          >
+            {/* Hidden Input for Netlify Forms */}
+            <input type="hidden" name="form-name" value="contact" />
+
+            {/* Global Error Message */}
+            {(Object.keys(errors).length > 0 || submitError) && (
+              <div className={styles.globalError}>
+                {submitError || '全ての必須項目を入力してください。'}
+              </div>
+            )}
+
+            {/* Name Fields */}
+            <div className={styles.row}>
+              <div className={`${styles.formGroup} ${errors.lastName ? styles.error : ''}`}>
+                <label className={styles.label}>
+                  姓<span className={styles.required}>*</span>
+                </label>
+                <div className={styles.inputWrapper}>
+                  <input
+                    type="text"
+                    {...register('lastName')}
+                    placeholder="田中"
+                    className={styles.input}
+                  />
+                </div>
+                {errors.lastName && <p className={styles.errorMessage}>{errors.lastName.message}</p>}
+              </div>
+
+              <div className={`${styles.formGroup} ${errors.firstName ? styles.error : ''}`}>
+                <label className={styles.label}>
+                  名<span className={styles.required}>*</span>
+                </label>
+                <div className={styles.inputWrapper}>
+                  <input
+                    type="text"
+                    {...register('firstName')}
+                    placeholder="太郎"
+                    className={styles.input}
+                  />
+                </div>
+                {errors.firstName && <p className={styles.errorMessage}>{errors.firstName.message}</p>}
+              </div>
+            </div>
+
+            {/* Company */}
+            <div className={`${styles.formGroup} ${errors.company ? styles.error : ''}`}>
+              <div className={styles.label}>
+                会社名<span className={styles.required}>*</span>
+                <p className={styles.labelNote}>※個人の 方は「個人」と ご入力ください</p>
+              </div>
+              <div className={styles.inputWrapper}>
+                <input
+                  type="text"
+                  {...register('company')}
+                  placeholder="株式会社cococo"
+                  className={styles.input}
+                />
+              </div>
+              {errors.company && <p className={styles.errorMessage}>{errors.company.message}</p>}
+            </div>
+
+            {/* Email */}
+            <div className={`${styles.formGroup} ${errors.email ? styles.error : ''}`}>
+              <label className={styles.label}>
+                Eメール<span className={styles.required}>*</span>
+              </label>
+              <div className={styles.inputWrapper}>
+                <input
+                  type="email"
+                  {...register('email')}
+                  placeholder="tanaka@cococo.inc"
+                  className={styles.input}
+                />
+              </div>
+              {errors.email && <p className={styles.errorMessage}>{errors.email.message}</p>}
+            </div>
+
+            {/* Phone */}
+            <div className={`${styles.formGroup} ${errors.phone ? styles.error : ''}`}>
+              <label className={styles.label}>
+                電話番号<span className={styles.required}>*</span>
+              </label>
+              <div className={styles.inputWrapper}>
+                <input
+                  type="tel"
+                  {...register('phone')}
+                  placeholder="09012345678"
+                  className={styles.input}
+                />
+              </div>
+              {errors.phone && <p className={styles.errorMessage}>{errors.phone.message}</p>}
+            </div>
+
+            {/* Purpose */}
+            <div className={`${styles.formGroup} ${errors.purpose ? styles.error : ''}`}>
+              <label className={styles.label}>
+                お問い合わせの目的<span className={styles.required}>*</span>
+              </label>
+              <div className={styles.inputWrapper}>
+                <select {...register('purpose')} className={styles.input} defaultValue="">
+                  <option value="" disabled>選択してください</option>
+                  <option value="hearing">まずは話を聞いてほしい（無料ヒアリング）</option>
+                  <option value="quote">見積りや提案を相談したい</option>
+                  <option value="document">資料を見て検討したい</option>
+                  <option value="collaboration">協業や取材を相談したい</option>
+                  <option value="other">その他</option>
+                </select>
+              </div>
+              {errors.purpose && <p className={styles.errorMessage}>{errors.purpose.message}</p>}
+            </div>
+
+            {/* Content (Optional) */}
+            <div className={styles.formGroup}>
+              <label className={styles.label}>
+                相談したい内容（任意）
+              </label>
+              <div className={styles.textareaWrapper}>
+                <textarea
+                  {...register('content')}
+                  className={styles.textarea}
+                  placeholder=""
+                />
+              </div>
+            </div>
+
+            {/* Privacy Policy */}
+            <div className={`${styles.checkboxGroup} ${errors.privacy ? styles.error : ''}`}>
+              <input
+                type="checkbox"
+                id="privacy"
+                {...register('privacy')}
+              />
+              <label htmlFor="privacy" className={styles.checkboxLabel}>
+                <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">個人情報保護方針</a>
+                に同意します。<span className={styles.required}>*</span>
+              </label>
+            </div>
+            {errors.privacy && <p className={styles.errorMessage}>{errors.privacy.message}</p>}
+
+            {/* Submit Button */}
+            <button 
+              type="submit" 
+              className={styles.submitButton}
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? '送信中...' : '送信'}
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}

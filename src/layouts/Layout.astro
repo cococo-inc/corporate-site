@@ -9,9 +9,17 @@ interface Props {
 	title?: string;
 	backgroundPc?: string;
 	backgroundSp?: string;
+	isHeaderFixed?: boolean;
+	isHeaderSimple?: boolean;
 }
 
-const { title = "株式会社cococo", backgroundPc, backgroundSp } = Astro.props;
+const { 
+	title = "株式会社cococo", 
+	backgroundPc, 
+	backgroundSp,
+	isHeaderFixed = true,
+	isHeaderSimple = false
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -22,12 +30,20 @@ const { title = "株式会社cococo", backgroundPc, backgroundSp } = Astro.props
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 	</head>
 	<body>
 		{backgroundPc && backgroundSp && (
 			<div class="global-bg" style={`--bg-pc: url(${backgroundPc}); --bg-sp: url(${backgroundSp});`}></div>
 		)}
-		<Header siteName="サイト名" logoUrl="/logo.svg" />
+		<Header 
+			siteName="サイト名" 
+			logoUrl="/logo.svg" 
+			isFixed={isHeaderFixed}
+			isSimple={isHeaderSimple}
+		/>
 		
 		<main>
 			<slot />

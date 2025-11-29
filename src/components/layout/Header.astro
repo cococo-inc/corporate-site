@@ -3,17 +3,21 @@
 interface Props {
   siteName?: string;
   logoUrl?: string;
+  isFixed?: boolean;
+  isSimple?: boolean;
 }
 
 import bgSpMenu from '../../assets/common/bg_spmenu.png';
 
 const { 
   siteName = 'cococo',
-  logoUrl = '/logo.svg'
+  logoUrl = '/logo.svg',
+  isFixed = true,
+  isSimple = false
 } = Astro.props;
 ---
 
-<header class="header" data-header>
+<header class:list={['header', { 'header--static': !isFixed }]} data-header>
   <div class="header-container">
     <div class="header-bg"></div>
     <div class="header-logo">
@@ -22,35 +26,39 @@ const {
       </a>
     </div>
 
-    <nav class="header-nav" data-header-nav aria-label="メインナビゲーション" style={{ '--bg-sp-menu': `url(${bgSpMenu.src})` }}>
-      <ul class="nav-list">
-        <li class="nav-item">
-          <a href="/about" class="nav-link">会社概要</a>
-        </li>
-        <li class="nav-item">
-          <a href="/contact" class="nav-link">お問い合わせ</a>
-        </li>
-      </ul>
-      
-      <!-- SP Menu content wrapper -->
-      <div class="sp-menu-actions">
-        <a href="/contact" class="btn btn-primary">無料相談する</a>
-        <a href="/download" class="btn btn-outline">資料請求</a>
-      </div>
-    </nav>
+    {!isSimple && (
+      <>
+        <nav class="header-nav" data-header-nav aria-label="メインナビゲーション" style={{ '--bg-sp-menu': `url(${bgSpMenu.src})` }}>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="/about" class="nav-link">会社概要</a>
+            </li>
+            <li class="nav-item">
+              <a href="/contact" class="nav-link">お問い合わせ</a>
+            </li>
+          </ul>
+          
+          {/* SP Menu content wrapper */}
+          <div class="sp-menu-actions">
+            <a href="/contact" class="btn btn-primary">無料相談する</a>
+            <a href="/download" class="btn btn-outline">資料請求</a>
+          </div>
+        </nav>
 
-    <div class="header-actions" data-header-actions>
-      <a href="/download" class="btn btn-outline">資料請求</a>
-      <a href="/contact" class="btn btn-primary">無料相談する</a>
-    </div>
+        <div class="header-actions" data-header-actions>
+          <a href="/download" class="btn btn-outline">資料請求</a>
+          <a href="/contact" class="btn btn-primary">無料相談する</a>
+        </div>
 
-    <button class="header-toggle" aria-label="メニューを開く" aria-expanded="false" id="menu-toggle">
-      <span class="hamburger-box">
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-      </span>
-    </button>
+        <button class="header-toggle" aria-label="メニューを開く" aria-expanded="false" id="menu-toggle">
+          <span class="hamburger-box">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </span>
+        </button>
+      </>
+    )}
   </div>
 </header>
 
@@ -67,6 +75,10 @@ const {
     justify-content: center;
     pointer-events: none; // ヘッダー周りのクリックを阻害しないように
     padding-top: 20px;
+
+    &--static {
+      position: absolute;
+    }
 
     @include sp {
       padding-top: px-to-vw(10);

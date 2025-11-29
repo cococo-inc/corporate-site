@@ -3,9 +3,13 @@ interface Props {
 	titleMain: string;
 	titleSub: string;
 	description: string[];
+	level?: 'h1' | 'h2';
+	layout?: 'row' | 'column';
+	size?: 'large' | 'small';
 }
 
-const { titleMain, titleSub, description } = Astro.props;
+const { titleMain, titleSub, description, level = 'h2', layout = 'row', size = 'large' } = Astro.props;
+const TitleTag = level;
 
 // 改行文字を<br>タグに変換する関数
 const formatTextWithBreaks = (text: string) => {
@@ -13,9 +17,9 @@ const formatTextWithBreaks = (text: string) => {
 };
 ---
 
-<div class="section-header">
+<div class:list={['section-header', `section-header--${layout}`, `section-header--${size}`]}>
 	<div class="section-header__title">
-		<h2 class="section-header__title-main" set:html={formatTextWithBreaks(titleMain)} />
+		<TitleTag class="section-header__title-main" set:html={formatTextWithBreaks(titleMain)} />
 		<div class="section-header__title-sub">
 			<div class="section-header__dots">
 				<span></span>
@@ -40,6 +44,23 @@ const formatTextWithBreaks = (text: string) => {
 		justify-content: space-between;
 		align-items: flex-start;
 		/* margin-bottomは親コンポーネントで管理 */
+
+		&--column {
+			flex-direction: column;
+			gap: 56px;
+
+			@include sp {
+				gap: px-to-vw(40);
+			}
+
+			.section-header__title {
+				max-width: 100%;
+			}
+
+			.section-header__description {
+				max-width: 100%;
+			}
+		}
 
 		@include sp {
 			flex-direction: column;
@@ -70,6 +91,14 @@ const formatTextWithBreaks = (text: string) => {
 
 		@include sp {
 			font-size: px-to-vw(64);
+		}
+	}
+
+	.section-header--small .section-header__title-main {
+		font-size: 48px;
+
+		@include sp {
+			font-size: px-to-vw(36);
 		}
 	}
 
@@ -155,6 +184,11 @@ const formatTextWithBreaks = (text: string) => {
 		@include sp {
 			font-size: px-to-vw(16);
 		}
+	}
+
+	/* Description spacing inside paragraph */
+	.section-header__description p + p {
+		margin-top: 16px;
 	}
 
 	:global(.section-header__description br) {

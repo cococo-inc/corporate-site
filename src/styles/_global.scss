@@ -2,6 +2,24 @@
    グローバルスタイル - リセットCSSとベーススタイル
    ============================================ */
 
+:root {
+  /* Colors */
+  --cococo-black: #0c0c0c;
+  --cococo-pink: #f05b60;
+  --cococo-green: #089f6a;
+  --cococo-gray: #a7a7a7;
+  
+  --color-bg: #f7f5f3;
+  --color-bg-error: #fce4e5;
+  --color-white: #ffffff;
+  
+  --color-text: var(--cococo-black);
+
+  /* Fonts */
+  --font-family-base: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  --font-family-serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
+}
+
 /* ============================================
    リセットCSS
    ============================================ */

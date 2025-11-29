@@ -1,0 +1,489 @@
+@use '../../styles/mixins' as *;
+
+.contactSection {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 140px 110px 60px;
+  box-sizing: border-box;
+
+  @include sp {
+    padding: px-to-vw(80) px-to-vw(20) px-to-vw(60);
+  }
+}
+
+.container {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+
+  @include sp {
+    flex-direction: column;
+    gap: px-to-vw(40);
+  }
+}
+
+/* Left Column (Info) */
+.infoColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  flex: 1;
+
+  @include sp {
+    gap: px-to-vw(40);
+    width: 100%;
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  @include sp {
+    gap: px-to-vw(20);
+  }
+}
+
+.title {
+  font-family: var(--font-family-serif);
+  font-size: 48px;
+  line-height: 1;
+  color: var(--cococo-black);
+  margin-bottom: 8px;
+
+  @include sp {
+    font-size: px-to-vw(36);
+  }
+}
+
+.subTitleWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subTitleLine {
+  width: 29px;
+  height: 1px; /* Simplified from image */
+  background-color: var(--cococo-black);
+}
+
+.subTitle {
+  font-family: var(--font-family-base);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--cococo-black);
+}
+
+.description {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--cococo-black);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  p {
+    margin: 0;
+  }
+}
+
+.note {
+  font-size: 14px;
+  line-height: 1.5;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+
+  span {
+    // "※" symbol color
+    color: var(--cococo-black);
+  }
+}
+
+.supportInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.supportTitle {
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--cococo-black);
+}
+
+.supportImages {
+  display: block;
+}
+
+.supportImage {
+  width: 100%;
+  height: auto;
+  max-width: 384px; // Assuming width for the image based on 3 circles
+  display: block;
+}
+
+/* Right Column (Form) */
+.formColumn {
+  width: 702px;
+  background: var(--color-white);
+  border-radius: 24px;
+  padding: 60px 104px;
+  box-sizing: border-box;
+
+  @include sp {
+    width: 100%;
+    padding: px-to-vw(40) px-to-vw(20);
+    border-radius: px-to-vw(20);
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+  max-width: 494px;
+  margin: 0 auto;
+
+  @include sp {
+    gap: px-to-vw(30);
+  }
+}
+
+/* Form Fields */
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+
+  &.error {
+    .inputWrapper {
+      border-color: var(--cococo-pink);
+      background-color: var(--color-bg-error);
+    }
+  }
+}
+
+.label {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--cococo-black);
+  
+  .required {
+    color: var(--cococo-pink);
+    margin-left: 4px;
+  }
+}
+
+.labelNote {
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+.inputWrapper {
+  border: 1px solid var(--cococo-black);
+  border-radius: 6px;
+  background: transparent;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  height: 46px;
+  transition: all 0.3s;
+
+  &:focus-within {
+    border-color: var(--cococo-green);
+  }
+}
+
+.input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  color: var(--cococo-black);
+  outline: none;
+
+  &::placeholder {
+    color: var(--cococo-gray);
+  }
+}
+
+.textareaWrapper {
+  @extend .inputWrapper;
+  height: auto;
+  padding: 16px;
+  align-items: flex-start;
+}
+
+.textarea {
+  @extend .input;
+  resize: vertical;
+  min-height: 120px;
+}
+
+.errorMessage {
+  font-size: 12px;
+  color: var(--cococo-pink);
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.globalError {
+  background: var(--color-bg-error);
+  border: 1px solid var(--cococo-pink);
+  border-radius: 8px;
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--cococo-black);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.row {
+  display: flex;
+  gap: 24px;
+  
+  @include sp {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .formGroup {
+    flex: 1;
+  }
+}
+
+/* Privacy Policy Checkbox */
+.checkboxGroup {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  
+  input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--cococo-black);
+    border-radius: 6px;
+    appearance: none;
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+
+    &:checked {
+      background-color: var(--cococo-green);
+      border-color: var(--cococo-green);
+      
+      &::after {
+        content: '';
+        position: absolute;
+        top: 45%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-45deg);
+        width: 12px;
+        height: 6px;
+        border-left: 2px solid white;
+        border-bottom: 2px solid white;
+      }
+    }
+  }
+
+  &.error {
+    input[type="checkbox"] {
+      border-color: var(--cococo-pink);
+      background-color: var(--color-bg-error);
+    }
+  }
+}
+
+.checkboxLabel {
+  font-size: 16px;
+  line-height: 1.5;
+  
+  a {
+    text-decoration: underline;
+    cursor: pointer;
+    
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  .required {
+    color: var(--cococo-pink);
+  }
+}
+
+/* Submit Button */
+.submitButton {
+  width: 220px;
+  height: 46px;
+  margin: 0 auto;
+  border-radius: 23px;
+  background: var(--cococo-black);
+  color: var(--color-white);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+  
+  &:hover:not(:disabled) {
+    background: var(--cococo-green);
+    opacity: 0.8;
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+/* Completed State */
+.completedWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  text-align: center;
+  padding: 0px 0 0;
+  width: 100%;
+}
+
+.completedTitle {
+  font-weight: 700;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.completedText {
+  font-size: 16px;
+  line-height: 1.8;
+  text-align: left;
+}
+
+.downloadSection {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.materialsWrapper {
+  position: relative;
+  width: 490px;
+  border-radius: 20px;
+  overflow: hidden;
+  
+  /* Use CSS Grid for stacking layers */
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  
+  @include sp {
+    width: px-to-vw(335);
+  }
+}
+
+.materialsBg {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.materialsContent {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px 30px; /* Adjust padding as needed to match design spacing */
+  
+  @include sp {
+    padding: px-to-vw(30) px-to-vw(20) px-to-vw(24);
+  }
+}
+
+.materialsText {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--cococo-black);
+  text-align: center;
+  margin-bottom: 20px;
+  
+  @include sp {
+    font-size: px-to-vw(14);
+    margin-bottom: px-to-vw(16);
+  }
+}
+
+.materialsImage {
+  width: 230px;
+  margin-bottom: 10px; // Gap to button
+  
+  @include sp {
+    width: px-to-vw(160);
+    margin-bottom: px-to-vw(24);
+  }
+  
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Optional: Add shadow directly to image if needed, or keep wrapper cleaner */
+  }
+}
+
+.downloadButton {
+  width: 220px;
+  height: 46px;
+  border-radius: 23px;
+  border: 1px solid var(--cococo-black);
+  background: var(--color-white);
+  color: var(--cococo-black);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  
+  @include sp {
+    width: px-to-vw(200);
+    height: px-to-vw(42);
+    font-size: px-to-vw(14);
+  }
+  
+  &:hover {
+    background: #d2f4e8;
+  }
+}
+
+.backButton {
+  @extend .submitButton;
+  margin-top: 40px;
+}
