@@ -1,0 +1,20 @@
+<svg width="180" height="104" viewBox="0 0 180 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="100.539" cy="52" r="42" transform="rotate(-180 100.539 52)" fill="#D2F4E8"/>
+<circle cx="100.539" cy="52" r="42" transform="rotate(-180 100.539 52)" stroke="black" stroke-width="2"/>
+<circle cx="100.539" cy="52" r="42" transform="rotate(-180 100.539 52)" stroke="black" stroke-width="2"/>
+<circle cx="100.539" cy="52" r="42" transform="rotate(-180 100.539 52)" stroke="black" stroke-width="2"/>
+<circle cx="100.706" cy="52.0962" r="25.5" transform="rotate(-180 100.706 52.0962)" fill="white"/>
+<circle cx="100.706" cy="52.0962" r="25.5" transform="rotate(-180 100.706 52.0962)" stroke="black" stroke-width="2"/>
+<circle cx="100.706" cy="52.0962" r="25.5" transform="rotate(-180 100.706 52.0962)" stroke="black" stroke-width="2"/>
+<circle cx="100.706" cy="52.0962" r="25.5" transform="rotate(-180 100.706 52.0962)" stroke="black" stroke-width="2"/>
+<circle cx="68.5391" cy="52" r="42" transform="rotate(-180 68.5391 52)" fill="white" style="mix-blend-mode:darken"/>
+<circle cx="68.5391" cy="52" r="42" transform="rotate(-180 68.5391 52)" stroke="black" stroke-width="2"/>
+<circle cx="68.5391" cy="52" r="42" transform="rotate(-180 68.5391 52)" stroke="black" stroke-width="2"/>
+<circle cx="68.5391" cy="52" r="42" transform="rotate(-180 68.5391 52)" stroke="black" stroke-width="2"/>
+<circle cx="68.7058" cy="52.0962" r="25.5" transform="rotate(-180 68.7058 52.0962)" fill="#D2F4E8" style="mix-blend-mode:darken"/>
+<circle cx="68.7058" cy="52.0962" r="25.5" transform="rotate(-180 68.7058 52.0962)" stroke="black" stroke-width="2"/>
+<circle cx="68.7058" cy="52.0962" r="25.5" transform="rotate(-180 68.7058 52.0962)" stroke="black" stroke-width="2"/>
+<circle cx="68.7058" cy="52.0962" r="25.5" transform="rotate(-180 68.7058 52.0962)" stroke="black" stroke-width="2"/>
+<path d="M166.703 53.106C167.096 52.7179 167.1 52.0848 166.711 51.6918L160.387 45.2884C159.999 44.8954 159.366 44.8915 158.973 45.2796C158.58 45.6677 158.576 46.3008 158.964 46.6938L164.586 52.3857L158.894 58.0072C158.501 58.3953 158.497 59.0285 158.885 59.4214C159.273 59.8144 159.906 59.8183 160.299 59.4302L166.703 53.106ZM85.7169 50.8946C85.1646 50.8911 84.7141 51.336 84.7107 51.8883C84.7072 52.4406 85.1522 52.8911 85.7044 52.8945L85.7107 51.8945L85.7169 50.8946ZM166 52.3945L166.006 51.3945L85.7169 50.8946L85.7107 51.8945L85.7044 52.8945L165.994 53.3945L166 52.3945Z" fill="#0C0C0C"/>
+<path d="M91.3675 51.8945H15" stroke="#0C0C0C" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/>
+</svg>
