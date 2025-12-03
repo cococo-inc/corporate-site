@@ -1,7 +1,17 @@
 ---
 import SectionHeader from './SectionHeader.astro';
 import { getImage } from 'astro:assets';
+import featureBg from '../../assets/top/bg_top_feature.png';
 import feature01Image from '../../assets/top/img_feature_01.png';
+import feature03PcImage from '../../assets/top/img_feature_03_pc.png';
+import feature03SpImage from '../../assets/top/img_feature_03_sp.png';
+
+// Feature Bgの画像を最適化
+const optimizedFeatureBg = await getImage({
+  src: featureBg,
+  format: 'webp',
+  quality: 80,
+});
 
 // Feature 01の画像を最適化
 const optimizedFeature01Image = await getImage({
@@ -9,19 +19,36 @@ const optimizedFeature01Image = await getImage({
   format: 'webp',
   quality: 80,
 });
+
+// Feature 03 PCの画像を最適化
+const optimizedFeature03PcImage = await getImage({
+  src: feature03PcImage,
+  format: 'webp',
+  quality: 80,
+});
+
+// Feature 03 SPの画像を最適化
+const optimizedFeature03SpImage = await getImage({
+  src: feature03SpImage,
+  format: 'webp',
+  quality: 80,
+});
 ---
 
 <!-- Features Section -->
 <section class="features-section">
-	<div class="features-section__bg"></div>
+	<div
+		class="features-section__bg"
+		style={`background-image: url(${optimizedFeatureBg.src});`}
+	></div>
 	<div class="features-section__container">
 		<SectionHeader
 			titleMain="Features"
 			titleSub="共に成果をつくるための考え方"
 			description={[
 				'構想を動かすのは、共に考え、共に進むチーム。',
-				'私たちは IT・UX の専門家として、構想から実装までを一貫支援するデジタルパートナーです。',
-				'課題を正しく整理し、柔軟で透明性の高いプロセスで成果を再現します。',
+				'構想から​運用までを​一貫して​支援する​デジタルエージェンシーです。​​',
+				'課題を​正しく​整理し、​柔軟で​透明性の​高い​プロセスで​成果を​再現します。​',
 			]}
 		/>
 
@@ -30,30 +57,20 @@ const optimizedFeature01Image = await getImage({
 			<div class="features-section__feature-header">
 				<p class="features-section__feature-label">Feature / 01</p>
 				<h3 class="features-section__feature-title">コンセプト</h3>
-				<p class="features-section__feature-subtitle">成果を​導く、​3つの​視点</p>
+				<p class="features-section__feature-subtitle">価値を生み出す、3つの視点</p>
+				<img class="features-section__feature-vector" src="/vector.svg" alt="ベクター" />
 			</div>
 			<div class="features-section__feature-content">
 				<p class="features-section__feature-description">
-					コトの​成功を​共創する、​デジタルパートナー。​<br>
+					コトの​成功を​共創する、​デジタルエージェンシー。​<br>
 					cococoは、​ITと​UXの​専門知識を​掛け合わせ、​<br>
 					事業の​本質を​見極め、​成果を​共に​生み出すチームです。​
 				</p>
 				<div class="features-section__feature-image-wrapper">
 					<div 
-						class="features-section__feature-image"
+						class="features-section__feature-image features-section__feature-image--01"
 						style={`background-image: url(${optimizedFeature01Image.src}); background-size: contain; background-position: center; background-repeat: no-repeat;`}
 					></div>
-					<!-- アノテーションの表示について
-					<div class="features-section__feature-annotations">
-						<p class="features-section__annotation features-section__annotation--01">本質を見極める</p>
-						<p class="features-section__annotation features-section__annotation--02">IT / UX の専門家</p>
-						<p class="features-section__annotation features-section__annotation--03">顧客の<br>成功を支える<br>デジタルパートナー</p>
-						<p class="features-section__annotation features-section__annotation--04">事業視点を持った</p>
-						<p class="features-section__annotation features-section__annotation--05">施策提案</p>
-						<p class="features-section__annotation features-section__annotation--06">事業に伴走する形での</p>
-						<p class="features-section__annotation features-section__annotation--07">共創型支援</p>
-					</div>
-					 -->
 				</div>
 			</div>
 		</div>
@@ -63,7 +80,8 @@ const optimizedFeature01Image = await getImage({
 			<div class="features-section__feature-header">
 				<p class="features-section__feature-label">Feature / 02</p>
 				<h3 class="features-section__feature-title">特徴</h3>
-				<p class="features-section__feature-subtitle">成果を​導く、​3つの​視点</p>
+				<p class="features-section__feature-subtitle">成果を導く、3つの考え方</p>
+				<img class="features-section__feature-vector" src="/vector.svg" alt="ベクター" />
 			</div>
 			<div class="features-section__feature-cards">
 				<div class="features-section__card">
@@ -82,23 +100,11 @@ const optimizedFeature01Image = await getImage({
 				</div>
 				<div class="features-section__card">
 					<div class="features-section__card-icon">
-						<img src="/icon_feature_03.svg" alt="" class="features-section__card-icon-img" />
+						<img src="/icon_feature_03.png" alt="" class="features-section__card-icon-img" />
 					</div>
-					<h4 class="features-section__card-title">共に​進め、​成果を​つくる​（育てる）​</h4>
+					<h4 class="features-section__card-title">共に​進め、​成果を<br>​つくる​（育てる）​</h4>
 					<p class="features-section__card-description">チームの​境界を​越えて​プロセスを​開き、​対話を​重ねながら、​成果を​再現できる​形に​育てていきます。​</p>
 				</div>
-				<!-- 後半2枚の繰り返し表示について
-				<div class="features-section__card features-section__card--secondary">
-					<div class="features-section__card-icon"></div>
-					<h4 class="features-section__card-title">事業を​動か​す​<br>進め方を​設計する​</h4>
-					<p class="features-section__card-description">正しく​進める​ための​構造を​設計する。​意思決定の​基準を​整え、​チーム全体で​事業を​確かに​前へ​進めます。​</p>
-				</div>
-				<div class="features-section__card features-section__card--secondary">
-					<div class="features-section__card-icon"></div>
-					<h4 class="features-section__card-title">共に​進め、​<br>成果を​つくる​（育てる）​</h4>
-					<p class="features-section__card-description">チームの​境界を​越えて​プロセスを​開き、​対話を​重ねながら、​成果を​再現できる​形に​育てていきます。</p>
-				</div>
-				 -->
 			</div>
 		</div>
 
@@ -108,20 +114,37 @@ const optimizedFeature01Image = await getImage({
 				<p class="features-section__feature-label">Feature / 03</p>
 				<h3 class="features-section__feature-title">進め方</h3>
 				<p class="features-section__feature-subtitle">成果を育て続ける進め方</p>
+				<img class="features-section__feature-vector" src="/vector.svg" alt="ベクター" />
 			</div>
 			<div class="features-section__feature-content">
 				<div class="features-section__feature-text">
-					<p>"つくる"ではなく、​"成果を​つくる​"プロジェクト進行。​</p>
-					<p>PM・IT・UXが​最初から​関わり、​</p>
-					<p>UX設計から​リリース後の​運用までを​一体で​支援します。</p>
+					<p>
+						私たちは、​“つくる​” だけではなく​ “成果に​つながる​進め方​” を​大切に​しています。<br>
+						​IT・UX 各分野の​専門家が​初期から​並走し、​ ​​<br>
+						目的やリスクを​共有しながら​丁寧に​前へ​進めます。
+					</p>
 				</div>
 				<div class="features-section__feature-text features-section__feature-text--secondary">
-					<p>目的やリスクを​共有しながら、​</p>
-					<p>成功確率を​高める​「事業伴走型の​進め方」を​実践します。​</p>
+					<p>この​伴走姿勢こそが、​成功確度を​高める​「事業伴走型の​進め方」の​土台です。​​</p>
 				</div>
 				<div class="features-section__feature-image-wrapper">
-					<div class="features-section__feature-image">
-						<!-- 画像は後で追加 -->
+					<picture class="features-section__feature-image features-section__feature-image--03">
+						<!-- PC -->
+						<source 
+							media="(min-width: 768px)" 
+							srcset={optimizedFeature03PcImage.src} 
+						/>
+						<!-- SP -->
+						<source 
+							media="(max-width: 767px)" 
+							srcset={optimizedFeature03SpImage.src} 
+						/>
+						<!-- フォールバック -->
+						<img 
+							src={optimizedFeature03PcImage.src} 
+							alt="特徴03のイメージ画像" 
+						/>
+					</picture>
 					</div>
 				</div>
 			</div>
@@ -135,28 +158,13 @@ const optimizedFeature01Image = await getImage({
 	/* Features Section */
 	.features-section {
 		position: relative;
-		min-height: 2838px;
-		padding-top: 407px;
-		padding-bottom: 100px;
+		padding: 120px 0;
 		background-color: #f7f5f3;
 		z-index: 10;
-	}
-
-	/* タブレット */
-	@media (min-width: 768px) and (max-width: 1023px) {
-		.features-section {
-			min-height: auto;
-			padding-top: var(--spacing-3xl);
-			padding-bottom: var(--spacing-2xl);
-		}
-	}
-
-	/* モバイル */
-	@media (max-width: 767px) {
-		.features-section {
-			min-height: auto;
-			padding-top: var(--spacing-2xl);
-			padding-bottom: var(--spacing-xl);
+		
+		@include sp {
+			min-height: px-to-vw(928);
+			padding: px-to-vw(70) 0;
 		}
 	}
 
@@ -167,35 +175,25 @@ const optimizedFeature01Image = await getImage({
 		width: 100%;
 		height: 100%;
 		background-color: #f7f5f3;
+		background-size: cover;
+		background-repeat: no-repeat;
+		background-attachment: fixed;
 		z-index: -1;
+
+		@include sp {
+			background-size: contain;
+		}
 	}
 
 	.features-section__container {
 		position: relative;
-		max-width: 1440px;
+		max-width: 1012px;
 		margin: 0 auto;
-		padding: 0 214px;
+		padding: 0 20px;
 		z-index: 1;
-	}
 
-	/* タブレット（768px以上） */
-	@media (min-width: 768px) {
-		.features-section__container {
-			padding: 0 40px;
-		}
-	}
-
-	/* デスクトップ（1024px以上） */
-	@media (min-width: 1024px) {
-		.features-section__container {
-			padding: 0 214px;
-		}
-	}
-
-	/* モバイル（768px未満） */
-	@media (max-width: 767px) {
-		.features-section__container {
-			padding: 0 20px;
+		@include sp {
+			padding: 0 px-to-vw(18);
 		}
 	}
 
@@ -204,134 +202,75 @@ const optimizedFeature01Image = await getImage({
 		margin-bottom: 100px;
 	}
 
-	.features-section__title {
-		display: flex;
-		flex-direction: column;
-		gap: 7px;
-		margin-bottom: 40px;
-	}
+	.features-section__feature {
+		position: relative;
+		margin-bottom: 90px;
 
-	.features-section__title-main {
-		font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
-		font-weight: 400;
-		font-size: 80px;
-		line-height: 1;
-		color: var(--cococo-black, #0c0c0c);
-		margin: 0;
-	}
-
-	/* タブレット */
-	@media (min-width: 768px) and (max-width: 1023px) {
-		.features-section__title-main {
-			font-size: 60px;
+		@include sp {
+			margin-bottom: px-to-vw(70);
 		}
 	}
 
-	/* モバイル */
-	@media (max-width: 767px) {
-		.features-section__title-main {
-			font-size: 40px;
-		}
-	}
-
-	.features-section__title-sub {
-		display: flex;
-		align-items: center;
-		gap: 7px;
-	}
-
-	.features-section__icon-line {
-		width: 27px;
-		height: 5px;
-		display: block;
-	}
-
-	.features-section__title-sub p {
-		font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
-		font-weight: 700;
-		font-size: 16px;
-		line-height: 1.8;
-		color: var(--cococo-black, #0c0c0c);
-		margin: 0;
-		letter-spacing: 0.8px;
-	}
-
-	.features-section__intro {
-		position: absolute;
-		left: 732px;
-		top: 153px;
-		width: 494px;
-	}
-
-	/* タブレット */
-	@media (min-width: 768px) and (max-width: 1023px) {
-		.features-section__intro {
-			position: static;
-			margin-top: var(--spacing-lg);
-			width: 100%;
-		}
-	}
-
-	/* モバイル */
-	@media (max-width: 767px) {
-		.features-section__intro {
-			position: static;
-			margin-top: var(--spacing-md);
-			width: 100%;
-		}
-	}
-
-
-	.features-section__intro p {
-		font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
-		font-weight: 400;
-		font-size: 16px;
-		line-height: 1.8;
-		color: var(--cococo-black, #0c0c0c);
-		margin: 0;
+	.features-section__feature:last-child {
 		margin-bottom: 0;
 	}
 
-	.features-section__feature {
-		position: relative;
-		margin-bottom: 40px;
+	.features-section__feature.features-section__feature--02 {
+		padding: 34px 0;
+
+		@include sp {
+			padding: 0;
+		}
 	}
 
 	.features-section__feature-header {
 		position: relative;
-		margin-bottom: 40px;
+		width: 339px;
+		height: 164px;
+		margin: 0 auto;
+		margin-bottom: 24px;
 		text-align: center;
 	}
 
 	.features-section__feature-label {
+		height: 16px;
 		font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
 		font-weight: 400;
 		font-size: 16px;
 		line-height: 1;
 		color: var(--cococo-black, #0c0c0c);
 		margin: 0;
-		margin-bottom: 4px;
+		margin-bottom: 20px;
 	}
 
 	.features-section__feature-title {
 		font-family: 'Libre Baskerville', 'Noto Sans JP', sans-serif;
 		font-weight: 700;
 		font-size: 42px;
-		line-height: 1.8;
+		line-height: 1;
 		color: var(--cococo-black, #0c0c0c);
 		margin: 0;
-		margin-bottom: 4px;
+		margin-bottom: 8px;
+
+		@include sp {
+			font-size: px-to-vw(38);
+		}
 	}
 
 	.features-section__feature-subtitle {
+		height: 20px;
 		font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
 		font-weight: 400;
 		font-size: 20px;
-		line-height: 1.8;
+		line-height: 1;
 		color: var(--cococo-black, #0c0c0c);
-		margin: 0;
+		margin-bottom: 20px;
 		letter-spacing: 0.6px;
 		white-space: nowrap;
+	}
+
+	.features-section__feature-vector {
+		margin: 0 auto;
 	}
 
 	.features-section__feature-content {
@@ -349,155 +288,95 @@ const optimizedFeature01Image = await getImage({
 		width: 806px;
 		margin-bottom: 40px;
 		letter-spacing: 0.6px;
-	}
 
-	/* モバイル */
-	@media (max-width: 767px) {
-		.features-section__feature-description {
-			width: 339px;
+		br {
+			display: inline; // PCは表示
+		}
+
+		@include sp {
+			width: px-to-vw(339);
+			margin-bottom: px-to-vw(24);
+			font-size: px-to-vw(18);
+			text-align: start;
+
+			br:nth-of-type(2) {
+				display: none; // SPでは2番目の改行だけ消す
+			}
 		}
 	}
 
 	.features-section__feature-image-wrapper {
 		position: relative;
 		width: 100%;
+		text-align: center;
 	}
 
 	.features-section__feature-image {
 		position: relative;
+		display: flex;
+		justify-content: center;
+		align-items: center;
 		width: 100%;
-		height: 400px;
-		/* background-color: #e0e0e0; */ 
 		border-radius: 8px;
-	}
 
-	.features-section__feature-annotations {
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-	}
+		&--01 {
+			height: 426px;
+		}
 
-	.features-section__annotation {
-		position: absolute;
-		font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
-		font-weight: 400;
-		font-size: 16px;
-		line-height: 1;
-		color: #089f6a;
-		margin: 0;
-		white-space: nowrap;
-	}
+		&--03 {
+			height: 340px;
+		}
 
-	.features-section__annotation--01 {
-		left: 664px;
-		top: 444px;
-	}
+		@include sp {
+			&--01 {
+				height: px-to-vw(318);
+			}
 
-	.features-section__annotation--02 {
-		font-weight: 700;
-		font-size: 20px;
-		left: 646px;
-		top: 467px;
-	}
-
-	.features-section__annotation--03 {
-		font-weight: 700;
-		font-size: 18px;
-		line-height: 1.25;
-		color: #ffffff;
-		text-align: center;
-		left: 721px;
-		top: 565px;
-		transform: translateX(-50%);
-		white-space: normal;
-	}
-
-	.features-section__annotation--04 {
-		left: 534px;
-		top: 690px;
-	}
-
-	.features-section__annotation--05 {
-		font-weight: 700;
-		font-size: 20px;
-		left: 558px;
-		top: 713px;
-	}
-
-	.features-section__annotation--06 {
-		left: 768px;
-		top: 690px;
-	}
-
-	.features-section__annotation--07 {
-		font-weight: 700;
-		font-size: 20px;
-		left: 798px;
-		top: 713px;
+			&--03 {
+				height: px-to-vw(553);
+			}
+		}
 	}
 
 	.features-section__feature-cards {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		grid-template-rows: auto auto;
-		gap: 25px;
-		max-width: 1012px;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: 24px;
+		max-width: 1008px;
 		margin: 0 auto;
-	}
+		justify-items: center;
 
-	/* タブレット */
-	@media (min-width: 768px) and (max-width: 1023px) {
-		.features-section__feature-cards {
-			grid-template-columns: repeat(2, 1fr);
-			gap: 20px;
-		}
-	}
-
-	/* モバイル */
-	@media (max-width: 767px) {
-		.features-section__feature-cards {
-			grid-template-columns: 1fr;
+		@include sp {
+			grid-template-columns: 1fr; 
 			gap: var(--spacing-lg);
 		}
-	}
-
-	.features-section__card:nth-child(4),
-	.features-section__card:nth-child(5) {
-		grid-column: span 1;
-	}
-
-	.features-section__card:nth-child(4) {
-		grid-column: 1;
-	}
-
-	.features-section__card:nth-child(5) {
-		grid-column: 2;
 	}
 
 	.features-section__card {
 		position: relative;
 		border: 2px solid var(--cococo-black, #0c0c0c);
 		border-radius: 8px;
-		padding: 33px 20px 20px;
-		height: 339px;
+		padding: 40px 24px;
+		width: 320px;
+		height: 351px;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		text-align: center;
-	}
 
-	.features-section__card--secondary {
-		border: none;
+		@include sp {
+			margin-bottom: px-to-vw(16); 
+		}
+
+		&:last-child {
+			@include sp {
+				margin-bottom: 0; 
+			}
+		}
 	}
 
 	.features-section__card-icon {
-		width: 100px;
-		height: 100px;
-		/* background-color: #e0e0e0; */
 		border-radius: 50%;
-		margin-bottom: 17px;
+		margin-bottom: 20px;
 		flex-shrink: 0;
 	}
 
@@ -516,11 +395,7 @@ const optimizedFeature01Image = await getImage({
 		margin: 0;
 		margin-bottom: 10px;
 		letter-spacing: 0.72px;
-	}
-
-	.features-section__card--secondary .features-section__card-title {
-		font-size: 18px;
-		letter-spacing: 0.54px;
+		text-align: center;
 	}
 
 	.features-section__card-description {
@@ -531,12 +406,15 @@ const optimizedFeature01Image = await getImage({
 		color: var(--cococo-black, #0c0c0c);
 		margin: 0;
 		letter-spacing: 0.45px;
-		width: 255px;
+		width: 270px;
 	}
 
 	.features-section__feature-text {
 		text-align: center;
-		margin-bottom: 40px;
+
+		@include sp {
+			 text-align: start;
+		}
 	}
 
 	.features-section__feature-text p {
@@ -547,10 +425,23 @@ const optimizedFeature01Image = await getImage({
 		color: var(--cococo-black, #0c0c0c);
 		margin: 0;
 		letter-spacing: 0.6px;
+
+		br {
+			display: inline; // PCは表示
+		}
+
+		@include sp {
+			font-size: px-to-vw(18);
+
+			br:nth-of-type(2) {
+				display: none; // SPでは2番目の改行だけ消す
+			}
+		}
 	}
 
 	.features-section__feature-text--secondary {
-		margin-top: 40px;
+		margin-top: 16px;
+		padding-bottom: 24px;
 	}
 </style>
 
