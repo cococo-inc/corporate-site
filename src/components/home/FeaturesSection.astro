@@ -2,7 +2,8 @@
 import SectionHeader from './SectionHeader.astro';
 import { getImage } from 'astro:assets';
 import featureBg from '../../assets/top/bg_top_feature.png';
-import feature01Image from '../../assets/top/img_feature_01.png';
+import feature01PcImage from '../../assets/top/img_feature_01_pc.png';
+import feature01SpImage from '../../assets/top/img_feature_01_sp.png';
 import feature03PcImage from '../../assets/top/img_feature_03_pc.png';
 import feature03SpImage from '../../assets/top/img_feature_03_sp.png';
 
@@ -13,9 +14,16 @@ const optimizedFeatureBg = await getImage({
   quality: 80,
 });
 
-// Feature 01の画像を最適化
-const optimizedFeature01Image = await getImage({
-  src: feature01Image,
+// Feature 01 PCの画像を最適化
+const optimizedFeature01PcImage = await getImage({
+  src: feature01PcImage,
+  format: 'webp',
+  quality: 80,
+});
+
+// Feature 01 SPの画像を最適化
+const optimizedFeature01SpImage = await getImage({
+  src: feature01SpImage,
   format: 'webp',
   quality: 80,
 });
@@ -67,10 +75,10 @@ const optimizedFeature03SpImage = await getImage({
 					事業の​本質を​見極め、​成果を​共に​生み出すチームです。​
 				</p>
 				<div class="features-section__feature-image-wrapper">
-					<div 
-						class="features-section__feature-image features-section__feature-image--01"
-						style={`background-image: url(${optimizedFeature01Image.src}); background-size: contain; background-position: center; background-repeat: no-repeat;`}
-					></div>
+					<div class="features-section__feature-image features-section__feature-image--01">
+						<img class="feature-image--pc" src={optimizedFeature01PcImage.src} alt="特徴01PCのイメージ" />
+						<img class="feature-image--sp" src={optimizedFeature01SpImage.src} alt="特徴01SPのイメージ" />
+					</div>
 				</div>
 			</div>
 		</div>
@@ -128,23 +136,9 @@ const optimizedFeature03SpImage = await getImage({
 					<p>この​伴走姿勢こそが、​成功確度を​高める​「事業伴走型の​進め方」の​土台です。​​</p>
 				</div>
 				<div class="features-section__feature-image-wrapper">
-					<picture class="features-section__feature-image features-section__feature-image--03">
-						<!-- PC -->
-						<source 
-							media="(min-width: 768px)" 
-							srcset={optimizedFeature03PcImage.src} 
-						/>
-						<!-- SP -->
-						<source 
-							media="(max-width: 767px)" 
-							srcset={optimizedFeature03SpImage.src} 
-						/>
-						<!-- フォールバック -->
-						<img 
-							src={optimizedFeature03PcImage.src} 
-							alt="特徴03のイメージ画像" 
-						/>
-					</picture>
+					<div class="features-section__feature-image features-section__feature-image--03">
+						<img class="feature-image--pc" src={optimizedFeature03PcImage.src} alt="特徴03PCのイメージ" />
+						<img class="feature-image--sp" src={optimizedFeature03SpImage.src} alt="特徴03SPのイメージ" />
 					</div>
 				</div>
 			</div>
@@ -210,7 +204,7 @@ const optimizedFeature03SpImage = await getImage({
 			margin-bottom: px-to-vw(70);
 		}
 	}
-
+	
 	.features-section__feature:last-child {
 		margin-bottom: 0;
 	}
@@ -223,9 +217,14 @@ const optimizedFeature03SpImage = await getImage({
 		}
 	}
 
+	.features-section__feature--02 .features-section__feature-header {
+		@include sp {
+			margin-bottom: px-to-vw(24);
+		}
+	}
+
 	.features-section__feature-header {
 		position: relative;
-		width: 339px;
 		height: 164px;
 		margin: 0 auto;
 		margin-bottom: 24px;
@@ -312,36 +311,64 @@ const optimizedFeature03SpImage = await getImage({
 	}
 
 	.features-section__feature-image {
-		position: relative;
-		display: flex;
-		justify-content: center;
-		align-items: center;
 		width: 100%;
-		border-radius: 8px;
+	}
 
-		&--01 {
+	.features-section__feature-image--01 {
+		.feature-image--pc {
+			display: block;
 			height: 426px;
-		}
 
-		&--03 {
-			height: 340px;
-		}
-
-		@include sp {
-			&--01 {
-				height: px-to-vw(318);
+			@include sp {
+				display: none;
 			}
+		}
 
-			&--03 {
-				height: px-to-vw(553);
+		.feature-image--sp {
+			display: none;
+
+			@include sp {
+				display: block;
+				height: px-to-vw(318);
 			}
 		}
 	}
 
+	.features-section__feature-image--03 {
+		/* position: relative;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		border-radius: 8px;
+		height: 340px; */
+
+		.feature-image--pc {
+			display: block;
+
+			@include sp {
+				display: none;
+			}
+		}
+
+		.feature-image--sp {
+			display: none;
+
+			@include sp {
+				display: block;
+			}
+		}
+	}
+
+	.features-section__feature-image img {
+		width: 100%;
+		object-fit: contain;
+	}
+
 	.features-section__feature-cards {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(300px, max-content));
 		gap: 24px;
+		place-content: center;
 		max-width: 1008px;
 		margin: 0 auto;
 		justify-items: center;
@@ -382,7 +409,7 @@ const optimizedFeature03SpImage = await getImage({
 
 	.features-section__card-icon-img {
 		width: 100%;
-		height: 100%;
+		height: 104px;
 		object-fit: contain;
 	}
 
