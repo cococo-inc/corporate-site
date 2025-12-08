@@ -86,7 +86,7 @@ export default function ContactSection({ children }: ContactSectionProps) {
         <div className={styles.completedWrapper}>
           <div className={styles.completedContent}>
             <h3 className={styles.completedTitle}>
-              お問い合わせいただき
+              お問い合わせいただき、
               <br className={styles.uSpOnly}/>
               誠にありがとうございます。
             </h3>
