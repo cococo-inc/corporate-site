@@ -149,10 +149,6 @@
   gap: 8px;
   width: 100%;
 
-  @include sp {
-    gap: px-to-vw(8);
-  }
-
   &.error {
     .inputWrapper {
       border-color: var(--cococo-pink);
@@ -173,7 +169,7 @@
   
   .required {
     color: var(--cococo-pink);
-    margin-left: 4px;
+    margin-left: 1px;
   }
 }
 
@@ -254,11 +250,9 @@
   font-size: 12px;
   color: var(--cococo-pink);
   font-weight: 700;
-  margin-top: 4px;
 
   @include sp {
     font-size: px-to-vw(12);
-    margin-top: px-to-vw(4);
   }
 }
 
