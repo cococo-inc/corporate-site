@@ -39,7 +39,7 @@ import SectionHeader from './SectionHeader.astro';
 			<div class="services-list__item">
 				<div class="services-list__content">
 					<span class="services-list__number">04</span>
-					<h3 class="services-list__title">AIソリューション開発・導入支援</h3>
+					<h3 class="services-list__title">AIソリューション<br class="uSpOnly"/>開発・導入支援</h3>
 				</div>
 				<div class="services-list__divider"></div>
 			</div>
@@ -165,6 +165,12 @@ import SectionHeader from './SectionHeader.astro';
 
 		@include sp {
 			margin-top: px-to-vw(16);
+		}
+	}
+	.uSpOnly {
+		display: none;
+		@include sp {
+			display: block;
 		}
 	}
 </style>
