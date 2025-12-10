@@ -18,7 +18,7 @@
 		</div>
 	</div>
 	<div class="footer__copyright">
-		<small>&copy; cococo Inc.</small>
+		<img src="/txt_copy.svg" alt="© cococo Inc." />
 	</div>
 </footer>
 
@@ -63,7 +63,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 47px; /* Gap between Logo and Text Group */
+		gap: 30px; /* Gap between Logo and Text Group */
 
 		@include sp {
 			gap: px-to-vw(30);
@@ -168,14 +168,13 @@
 			height: px-to-vw(60);
 		}
 
-		small {
-			font-family: 'Helvetica Neue', Arial, sans-serif;
-			font-size: 12px;
-			color: #ffffff;
-			letter-spacing: 0.05em;
+		img {
+			height: auto;
+			width: auto;
+			max-height: 12px;
 
 			@include sp {
-				font-size: px-to-vw(12);
+				max-height: px-to-vw(12);
 			}
 		}
 	}
