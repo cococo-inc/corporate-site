@@ -303,7 +303,8 @@
 /* Privacy Policy Checkbox */
 .checkboxGroup {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
   gap: 10px;
   
   @include sp {
@@ -360,6 +361,7 @@
 .checkboxLabel {
   font-size: 16px;
   line-height: 1.5;
+  font-weight: 700;
   
   @include sp {
     font-size: px-to-vw(16);
