@@ -98,6 +98,11 @@ const {
     height: 80px;
     padding: 0 40px; // Adjust based on design spacing
 
+    // 画面幅が狭い場合（1024px以下）
+    @media (max-width: 1024px) {
+      padding: 0 30px;
+    }
+
     @include sp {
       width: px-to-vw(355);
       height: px-to-vw(68);
@@ -159,6 +164,11 @@ const {
     height: auto;
     display: block;
 
+    // 画面幅が狭い場合（1024px以下）
+    @media (max-width: 1024px) {
+      width: 130px;
+    }
+
     @include sp {
       width: px-to-vw(120); // SP Size from Figma
     }
@@ -171,6 +181,11 @@ const {
     margin-right: 32px; // Gap to actions
     position: relative;
     z-index: 1;
+
+    // 画面幅が狭い場合（1024px以下）
+    @media (max-width: 1024px) {
+      margin-right: 24px;
+    }
 
     @include sp {
       // SP Default hidden (moved to mobile menu)
@@ -217,6 +232,11 @@ const {
     padding: 0;
     list-style: none;
 
+    // 画面幅が狭い場合（1024px以下）
+    @media (max-width: 1024px) {
+      gap: 24px;
+    }
+
     @include sp {
       gap: px-to-vw(24);
       flex-direction: column;
@@ -237,10 +257,18 @@ const {
     letter-spacing: 0.48px;
     line-height: 1.8;
     transition: color var(--transition-base);
+    white-space: nowrap; // PC表示時に改行を防ぐ
+
+    // 画面幅が狭い場合（1024px以下）
+    @media (max-width: 1024px) {
+      font-size: 14px;
+      letter-spacing: 0.42px;
+    }
 
     @include sp {
       font-size: px-to-vw(30);
       letter-spacing: px-to-vw(0.48);
+      white-space: normal; // SP表示時は改行を許可
     }
 
     &:hover {
@@ -266,6 +294,11 @@ const {
     position: relative;
     z-index: 1;
 
+    // 画面幅が狭い場合（1024px以下）
+    @media (max-width: 1024px) {
+      gap: 6px;
+    }
+
     @include sp {
       display: none; // SP Hidden
     }
@@ -286,6 +319,14 @@ const {
     transition: all var(--transition-base);
     white-space: nowrap;
     width: 160px; // Figma width
+
+    // 画面幅が狭い場合（1024px以下）
+    @media (max-width: 1024px) {
+      font-size: 14px;
+      width: 140px;
+      padding: 5px 10px;
+      height: 38px;
+    }
 
     @include sp {
       height: px-to-vw(52);
