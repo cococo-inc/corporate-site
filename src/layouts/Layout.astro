@@ -13,6 +13,8 @@ import Footer from '../components/layout/Footer.astro';
 
 interface Props {
 	title?: string;
+	description?: string;
+	image?: string;
 	backgroundPc?: string;
 	backgroundSp?: string;
 	isHeaderFixed?: boolean;
@@ -21,6 +23,8 @@ interface Props {
 
 const { 
 	title = "株式会社cococo", 
+	description = "株式会社cococoの公式サイトです。",
+	image = "/ogp.jpg",
 	backgroundPc, 
 	backgroundSp,
 	isHeaderFixed = true,
@@ -36,6 +40,17 @@ const {
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+		<meta name="description" content={description} />
+
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:image" content={image} />
+		
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={image} />
 
 		{/* Noto Sans JPのプリロード (よく使われるサブセットのみ) */}
 		<link rel="preload" href="/fonts/noto-sans-jp-400.woff2" as="font" type="font/woff2" crossorigin />
