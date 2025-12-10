@@ -192,7 +192,7 @@ const {
       // display: none; -> アニメーションのために変更
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: flex-start;
       position: fixed;
       top: 0;
       left: 0;
@@ -206,7 +206,7 @@ const {
       background-size: cover;
       background-position: center bottom;
       
-      padding: px-to-vw(160) 0 px-to-vw(40);
+      padding: px-to-vw(160) px-to-vw(20) px-to-vw(40);
       z-index: 100;
       
       // Hidden State
@@ -240,6 +240,7 @@ const {
     @include sp {
       gap: px-to-vw(24);
       flex-direction: column;
+      align-items: flex-start;
     }
   }
 
@@ -284,6 +285,10 @@ const {
       gap: px-to-vw(10);
       margin-top: px-to-vw(32);
       width: px-to-vw(280);
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
     }
   }
 
@@ -419,6 +424,8 @@ const {
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
+        padding-left: px-to-vw(48);
+        padding-right: px-to-vw(48);
 
         .nav-item {
           opacity: 1;
