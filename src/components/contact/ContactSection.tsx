@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -35,24 +35,72 @@ export default function ContactSection({ children }: ContactSectionProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isComplete, setIsComplete] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
+
+  // URLパラメータから目的を取得
+  const getPurposeFromUrl = () => {
+    if (typeof window === 'undefined') return '';
+    const params = new URLSearchParams(window.location.search);
+    const purposeParam = params.get('purpose');
+    
+    // URLパラメータに基づいて目的の値を設定
+    if (purposeParam === 'material') {
+      return '資料を見て検討したい';
+    } else if (purposeParam === 'consultation') {
+      return 'まずは話を聞いてほしい（無料ヒアリング）';
+    }
+    return '';
+  };
+
+  const initialPurpose = typeof window !== 'undefined' ? getPurposeFromUrl() : '';
 
   const {
     register,
     handleSubmit,
     watch,
+    setValue,
     formState: { errors },
   } = useForm<FormData>({
     resolver: zodResolver(schema),
     defaultValues: {
       content: '',
       privacy: false,
+      purpose: initialPurpose,
     },
   });
+
+  // URLパラメータから目的を設定（クライアント側でのみ実行）
+  useEffect(() => {
+    const purpose = getPurposeFromUrl();
+    if (purpose) {
+      setValue('purpose', purpose, { shouldValidate: false });
+    }
+  }, [setValue]);
 
   // 入力値をリアルタイムで監視して件名を生成
   const lastName = watch('lastName') || '';
   const firstName = watch('firstName') || '';
   const subject = `【お問い合わせ】${lastName} ${firstName} 様より`;
+
+  // エラーが発生したときにスクロール
+  useEffect(() => {
+    const hasErrors = Object.keys(errors).length > 0 || submitError;
+    if (hasErrors) {
+      // 少し遅延させてエラーメッセージが表示された後にスクロール
+      setTimeout(() => {
+        const lenis = (window as any).lenis;
+        const target = errorRef.current || sectionRef.current;
+        if (target && lenis) {
+          // LenisのAPIを使用してスクロール
+          lenis.scrollTo(target, {
+            offset: -20, // 少し上に余白を持たせる
+            duration: 1.2,
+          });
+        }
+      }, 100);
+    }
+  }, [errors, submitError]);
 
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
@@ -74,11 +122,17 @@ export default function ContactSection({ children }: ContactSectionProps) {
       }
 
       setIsComplete(true);
-      // Scroll to top of section
-      const section = document.getElementById('contact-section');
-      if (section) {
-        section.scrollIntoView({ behavior: 'smooth' });
-      }
+      // 完了時はセクションの先頭にスクロール
+      setTimeout(() => {
+        const lenis = (window as any).lenis;
+        if (sectionRef.current && lenis) {
+          // LenisのAPIを使用してスクロール
+          lenis.scrollTo(sectionRef.current, {
+            offset: 0,
+            duration: 1.2,
+          });
+        }
+      }, 100);
     } catch (error) {
       console.error(error);
       setSubmitError('送信中にエラーが発生しました。時間をおいて再度お試しください。');
@@ -87,9 +141,13 @@ export default function ContactSection({ children }: ContactSectionProps) {
     }
   };
 
+  const onError = () => {
+    // useEffectで処理されるため、ここでは何もしない
+  };
+
   if (isComplete) {
     return (
-      <section id="contact-section" className={styles.contactSection}>
+      <section id="contact-section" ref={sectionRef} className={styles.contactSection}>
         <div className={styles.completedWrapper}>
           <div className={styles.completedContent}>
             <h3 className={styles.completedTitle}>
@@ -98,9 +156,7 @@ export default function ContactSection({ children }: ContactSectionProps) {
               誠にありがとうございます。
             </h3>
             <p className={styles.completedText}>
-              2〜3営業日以内に、担当者よりメールでご連絡いたします。
-              <br className={styles.uPcOnly}/>
-              しばらくお待ちください。
+              2〜3営業日以内に、担当者よりメールでご連絡いたします。しばらくお待ちください。
             </p>
           </div>
 
@@ -133,7 +189,7 @@ export default function ContactSection({ children }: ContactSectionProps) {
   }
 
   return (
-    <section id="contact-section" className={styles.contactSection}>
+    <section id="contact-section" ref={sectionRef} className={styles.contactSection}>
       <div className={styles.container}>
         {/* Left Column */}
         <div className={styles.infoColumn}>
@@ -161,7 +217,7 @@ export default function ContactSection({ children }: ContactSectionProps) {
         {/* Right Column */}
         <div className={styles.formColumn}>
           <form 
-            onSubmit={handleSubmit(onSubmit)} 
+            onSubmit={handleSubmit(onSubmit, onError)} 
             className={styles.form}
             name="contact" 
             method="POST" 
@@ -181,7 +237,7 @@ export default function ContactSection({ children }: ContactSectionProps) {
 
             {/* Global Error Message */}
             {(Object.keys(errors).length > 0 || submitError) && (
-              <div className={styles.globalError}>
+              <div ref={errorRef} className={styles.globalError}>
                 {submitError || '全ての必須項目を入力してください。'}
               </div>
             )}
@@ -274,7 +330,7 @@ export default function ContactSection({ children }: ContactSectionProps) {
                 お問い合わせの目的<span className={styles.required}>*</span>
               </label>
               <div className={styles.inputWrapper}>
-                <select {...register('purpose')} className={styles.input} defaultValue="">
+                <select {...register('purpose')} className={styles.input}>
                   <option value="" disabled>選択してください</option>
                   <option value="まずは話を聞いてほしい（無料ヒアリング）">まずは話を聞いてほしい（無料ヒアリング）</option>
                   <option value="見積りや提案を相談したい">見積りや提案を相談したい</option>
@@ -301,18 +357,20 @@ export default function ContactSection({ children }: ContactSectionProps) {
             </div>
 
             {/* Privacy Policy */}
-            <div className={`${styles.checkboxGroup} ${errors.privacy ? styles.error : ''}`}>
-              <input
-                type="checkbox"
-                id="privacy"
-                {...register('privacy')}
-              />
-              <label htmlFor="privacy" className={styles.checkboxLabel}>
-                <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">個人情報保護方針</a>
-                に同意します。<span className={styles.required}>*</span>
-              </label>
+            <div className={`${styles.formGroup} ${styles.privacyFormGroup} ${errors.privacy ? styles.error : ''}`}>
+              <div className={`${styles.checkboxGroup} ${errors.privacy ? styles.error : ''}`}>
+                <input
+                  type="checkbox"
+                  id="privacy"
+                  {...register('privacy')}
+                />
+                <label htmlFor="privacy" className={styles.checkboxLabel}>
+                  <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">個人情報保護方針</a>
+                  に同意します。<span className={styles.required}>*</span>
+                </label>
+              </div>
+              {errors.privacy && <p className={styles.errorMessage}>{errors.privacy.message}</p>}
             </div>
-            {errors.privacy && <p className={styles.errorMessage}>{errors.privacy.message}</p>}
 
             {/* Submit Button */}
             <button 

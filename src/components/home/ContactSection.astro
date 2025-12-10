@@ -23,10 +23,10 @@ const optimizedBgSp = await getImage({ src: bgSp, format: 'webp' });
 					<p>サービス内容や​支援プロセスを​まとめた​資料も​ご覧いただけます。​</p>
 				</div>
 				<div class="contact-section__buttons">
-					<a href="#" class="contact-section__button contact-section__button--primary">
+					<a href="/contact?purpose=consultation" class="contact-section__button contact-section__button--primary">
 						無料相談する
 					</a>
-					<a href="#" class="contact-section__button contact-section__button--secondary">
+					<a href="/contact?purpose=material" class="contact-section__button contact-section__button--secondary">
 						資料請求
 					</a>
 				</div>
@@ -77,6 +77,11 @@ const optimizedBgSp = await getImage({ src: bgSp, format: 'webp' });
 		justify-content: center;
 		align-items: center;
 		gap: 80px;
+
+		@media (max-width: 1024px) {
+			flex-direction: column;
+			gap: 50px;
+		}
 
 		@include sp {
 			flex-direction: column;

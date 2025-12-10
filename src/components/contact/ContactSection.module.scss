@@ -2,9 +2,9 @@
 
 .contactSection {
   width: 100%;
-  max-width: 1380px;
+  max-width: 1290px;
   margin: 0 auto;
-  padding: 140px 110px 60px;
+  padding: 140px 20px 60px;
   box-sizing: border-box;
 
   @include sp {
@@ -16,6 +16,11 @@
   display: flex;
   gap: 24px;
   align-items: flex-start;
+
+  @media (max-width: 830px) {
+    flex-direction: column;
+    gap: 24px;
+  }
 
   @include sp {
     flex-direction: column;
@@ -29,6 +34,10 @@
   flex-direction: column;
   gap: 56px;
   flex: 1;
+
+  @media (max-width: 830px) {
+    width: 100%;
+  }
 
   @include sp {
     gap: px-to-vw(56);
@@ -121,6 +130,10 @@
   padding: 60px 104px;
   box-sizing: border-box;
 
+  @media (max-width: 830px) {
+    width: 100%;
+  }
+
   @include sp {
     width: 100%;
     padding: px-to-vw(40) px-to-vw(18);
@@ -154,6 +167,15 @@
       border-color: var(--cococo-pink);
       background-color: var(--color-bg-error);
     }
+  }
+}
+
+/* Privacy Policy Form Group - 中央揃え */
+.privacyFormGroup {
+  align-items: center;
+  
+  .errorMessage {
+    text-align: center;
   }
 }
 
@@ -290,7 +312,8 @@
 /* Privacy Policy Checkbox */
 .checkboxGroup {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
   gap: 10px;
   
   @include sp {
@@ -347,6 +370,7 @@
 .checkboxLabel {
   font-size: 16px;
   line-height: 1.5;
+  font-weight: 700;
   
   @include sp {
     font-size: px-to-vw(16);
@@ -433,7 +457,6 @@
 .completedTitle {
   font-weight: 700;
   font-size: 20px;
-  margin-bottom: 16px;
   line-height: 1.8;
   text-align: center;
 
@@ -447,15 +470,16 @@
   font-size: 16px;
   line-height: 1.8;
   text-align: left;
+  width: 494px;
 
   @include sp {
+    width: auto;
     font-size: px-to-vw(16);
     text-align: center;
   }
 }
 
 .downloadSection {
-  margin-top: 40px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -533,7 +557,7 @@
 }
 
 .materialsImage {
-  width: 230px;
+  width: 245px;
   margin-bottom: 10px; // Gap to button
   
   @include sp {
@@ -576,7 +600,6 @@
 
 .backButton {
   @extend .submitButton;
-  margin-top: 40px;
 
   @include sp {
     margin-top: 0;
