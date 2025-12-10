@@ -397,19 +397,25 @@ const {
       }
     }
 
+    .hamburger-box {
+      @include sp {
+        width: px-to-vw(36);
+      }
+    }
+
     .hamburger-line {
       left: 0; // リセット
       
       &:nth-child(1) {
         top: 50%;
-        transform: translateY(-50%) rotate(45deg);
+        transform: translateY(-50%) rotate(29deg);
       }
       &:nth-child(2) {
         opacity: 0;
       }
       &:nth-child(3) {
         bottom: 50%;
-        transform: translateY(50%) rotate(-45deg);
+        transform: translateY(50%) rotate(-29deg);
       }
     }
   }
