@@ -352,6 +352,9 @@ const {
   /* モバイルメニュー展開時 */
   :global(body.nav-open) {
     overflow: hidden; // 背景スクロール固定
+    position: fixed; // モバイルでの確実なスクロール防止
+    width: 100%;
+    height: 100%;
 
     .header-nav {
       @include sp {
@@ -383,14 +386,24 @@ const {
     const menuToggle = document.getElementById('menu-toggle');
     const body = document.body;
     const headerNav = document.querySelector('[data-header-nav]');
+    let scrollPosition = 0;
 
     if (menuToggle && headerNav) {
       menuToggle.addEventListener('click', () => {
         const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
         menuToggle.setAttribute('aria-expanded', String(!isExpanded));
         
-        // bodyにクラスを付与して制御
-        body.classList.toggle('nav-open');
+        if (!isExpanded) {
+          // メニューを開く: 現在のスクロール位置を保存して固定
+          scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+          body.style.top = `-${scrollPosition}px`;
+          body.classList.add('nav-open');
+        } else {
+          // メニューを閉じる: スクロール位置を復元
+          body.classList.remove('nav-open');
+          body.style.top = '';
+          window.scrollTo(0, scrollPosition);
+        }
       });
       
       // リンククリック時に閉じる
@@ -399,6 +412,8 @@ const {
         link.addEventListener('click', () => {
           menuToggle.setAttribute('aria-expanded', 'false');
           body.classList.remove('nav-open');
+          body.style.top = '';
+          window.scrollTo(0, scrollPosition);
         });
       });
     }
