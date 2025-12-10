@@ -330,18 +330,20 @@ export default function ContactSection({ children }: ContactSectionProps) {
             </div>
 
             {/* Privacy Policy */}
-            <div className={`${styles.checkboxGroup} ${errors.privacy ? styles.error : ''}`}>
-              <input
-                type="checkbox"
-                id="privacy"
-                {...register('privacy')}
-              />
-              <label htmlFor="privacy" className={styles.checkboxLabel}>
-                <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">個人情報保護方針</a>
-                に同意します。<span className={styles.required}>*</span>
-              </label>
+            <div className={`${styles.formGroup} ${styles.privacyFormGroup} ${errors.privacy ? styles.error : ''}`}>
+              <div className={`${styles.checkboxGroup} ${errors.privacy ? styles.error : ''}`}>
+                <input
+                  type="checkbox"
+                  id="privacy"
+                  {...register('privacy')}
+                />
+                <label htmlFor="privacy" className={styles.checkboxLabel}>
+                  <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">個人情報保護方針</a>
+                  に同意します。<span className={styles.required}>*</span>
+                </label>
+              </div>
+              {errors.privacy && <p className={styles.errorMessage}>{errors.privacy.message}</p>}
             </div>
-            {errors.privacy && <p className={styles.errorMessage}>{errors.privacy.message}</p>}
 
             {/* Submit Button */}
             <button 

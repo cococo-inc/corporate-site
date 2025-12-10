@@ -170,6 +170,15 @@
   }
 }
 
+/* Privacy Policy Form Group - 中央揃え */
+.privacyFormGroup {
+  align-items: center;
+  
+  .errorMessage {
+    text-align: center;
+  }
+}
+
 .label {
   font-weight: 700;
   font-size: 16px;
