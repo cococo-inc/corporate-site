@@ -31,7 +31,7 @@ const {
         <nav class="header-nav" data-header-nav aria-label="メインナビゲーション" style={{ '--bg-sp-menu': `url(${bgSpMenu.src})` }}>
           <ul class="nav-list">
             <li class="nav-item">
-              <a href="/about" class="nav-link">会社概要</a>
+              <a href="/#company" class="nav-link" data-nav-company>会社概要</a>
             </li>
             <li class="nav-item">
               <a href="/contact" class="nav-link">お問い合わせ</a>
@@ -40,14 +40,14 @@ const {
           
           {/* SP Menu content wrapper */}
           <div class="sp-menu-actions">
-            <a href="/contact" class="btn btn-primary">無料相談する</a>
-            <a href="/download" class="btn btn-outline">資料請求</a>
+            <a href="/contact?purpose=consultation" class="btn btn-primary">無料相談する</a>
+            <a href="/contact?purpose=material" class="btn btn-outline">資料請求</a>
           </div>
         </nav>
 
         <div class="header-actions" data-header-actions>
-          <a href="/download" class="btn btn-outline">資料請求</a>
-          <a href="/contact" class="btn btn-primary">無料相談する</a>
+          <a href="/contact?purpose=material" class="btn btn-outline">資料請求</a>
+          <a href="/contact?purpose=consultation" class="btn btn-primary">無料相談する</a>
         </div>
 
         <button class="header-toggle" aria-label="メニューを開く" aria-expanded="false" id="menu-toggle">
@@ -447,8 +447,95 @@ const {
         }
       });
       
-      // リンククリック時に閉じる
-      const links = headerNav.querySelectorAll('a');
+      // ヘッダーの高さを取得する関数
+      const getHeaderHeight = () => {
+        const header = document.querySelector('[data-header]');
+        if (header && header instanceof HTMLElement) {
+          return header.offsetHeight;
+        }
+        // フォールバック: PCは100px、SPは78px
+        return window.innerWidth <= 767 ? 78 : 100;
+      };
+      
+      // 会社概要リンクのクリック処理
+      const companyLink = headerNav.querySelector('[data-nav-company]');
+      if (companyLink) {
+        companyLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          const isMobile = window.innerWidth <= 767;
+          const currentPath = window.location.pathname;
+          const isTopPage = currentPath === '/' || currentPath === '/index.html';
+          const headerHeight = getHeaderHeight();
+          
+          // SP表示時にはメニューを閉じる
+          if (isMobile) {
+            menuToggle.setAttribute('aria-expanded', 'false');
+            body.classList.remove('nav-open');
+            body.style.top = '';
+            
+            // メニューを閉じる処理が完了するまで待つ（CSSトランジションの完了を待つ）
+            const performScroll = () => {
+              if (isTopPage) {
+                // TOPページにいる場合はスムーススクロール
+                const target = document.querySelector('#company');
+                if (target && target instanceof HTMLElement) {
+                  // requestAnimationFrameを使用して、DOMの更新を待つ
+                  requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                      if (window.lenis) {
+                        window.lenis.scrollTo(target, {
+                          offset: -headerHeight,
+                          duration: 1.2,
+                        });
+                      } else {
+                        // Lenisがまだ初期化されていない場合のフォールバック
+                        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset;
+                        window.scrollTo({
+                          top: targetPosition - headerHeight,
+                          behavior: 'smooth'
+                        });
+                      }
+                    });
+                  });
+                }
+              } else {
+                // 他のページからはTOPページに遷移してからスクロール
+                window.location.href = '/#company';
+              }
+            };
+            
+            // CSSトランジションの完了を待つ（0.3s + 少し余裕を持たせる）
+            setTimeout(performScroll, 350);
+          } else {
+            // PC表示時
+            if (isTopPage) {
+              // TOPページにいる場合はスムーススクロール
+              const target = document.querySelector('#company');
+              if (target && target instanceof HTMLElement) {
+                if (window.lenis) {
+                  window.lenis.scrollTo(target, {
+                    offset: -headerHeight,
+                    duration: 1.2,
+                  });
+                } else {
+                  // Lenisがまだ初期化されていない場合のフォールバック
+                  const targetPosition = target.getBoundingClientRect().top + window.pageYOffset;
+                  window.scrollTo({
+                    top: targetPosition - headerHeight,
+                    behavior: 'smooth'
+                  });
+                }
+              }
+            } else {
+              // 他のページからはTOPページに遷移してからスクロール
+              window.location.href = '/#company';
+            }
+          }
+        });
+      }
+      
+      // その他のリンククリック時に閉じる
+      const links = headerNav.querySelectorAll('a:not([data-nav-company])');
       links.forEach(link => {
         link.addEventListener('click', () => {
           menuToggle.setAttribute('aria-expanded', 'false');

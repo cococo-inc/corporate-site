@@ -108,6 +108,16 @@ const {
 
 			requestAnimationFrame(raf);
 
+			// ヘッダーの高さを取得する関数
+			const getHeaderHeight = () => {
+				const header = document.querySelector('[data-header]');
+				if (header && header instanceof HTMLElement) {
+					return header.offsetHeight;
+				}
+				// フォールバック: PCは100px、SPは78px
+				return window.innerWidth <= 767 ? 78 : 100;
+			};
+
 			// リンクのスムーススクロールを有効化
 			document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 				anchor.addEventListener('click', function (e) {
@@ -116,8 +126,9 @@ const {
 						e.preventDefault();
 						const target = document.querySelector(href) as HTMLElement;
 						if (target) {
+							const headerHeight = getHeaderHeight();
 							lenis.scrollTo(target, {
-								offset: 0,
+								offset: -headerHeight,
 								duration: 1.2,
 							});
 						}
@@ -127,6 +138,22 @@ const {
 
 			// グローバルにlenisインスタンスを公開（他のスクリプトから使用可能にする）
 			(window as any).lenis = lenis;
+
+			// ページ読み込み時にハッシュがある場合はスクロール
+			if (window.location.hash) {
+				const hash = window.location.hash;
+				const target = document.querySelector(hash) as HTMLElement;
+				if (target) {
+					// Lenisが初期化されるまで少し待つ
+					setTimeout(() => {
+						const headerHeight = getHeaderHeight();
+						lenis.scrollTo(target, {
+							offset: -headerHeight,
+							duration: 1.2,
+						});
+					}, 100);
+				}
+			}
 		</script>
 	</body>
 </html>

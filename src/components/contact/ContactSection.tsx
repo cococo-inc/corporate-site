@@ -38,18 +38,45 @@ export default function ContactSection({ children }: ContactSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const errorRef = useRef<HTMLDivElement>(null);
 
+  // URLパラメータから目的を取得
+  const getPurposeFromUrl = () => {
+    if (typeof window === 'undefined') return '';
+    const params = new URLSearchParams(window.location.search);
+    const purposeParam = params.get('purpose');
+    
+    // URLパラメータに基づいて目的の値を設定
+    if (purposeParam === 'material') {
+      return '資料を見て検討したい';
+    } else if (purposeParam === 'consultation') {
+      return 'まずは話を聞いてほしい（無料ヒアリング）';
+    }
+    return '';
+  };
+
+  const initialPurpose = typeof window !== 'undefined' ? getPurposeFromUrl() : '';
+
   const {
     register,
     handleSubmit,
     watch,
+    setValue,
     formState: { errors },
   } = useForm<FormData>({
     resolver: zodResolver(schema),
     defaultValues: {
       content: '',
       privacy: false,
+      purpose: initialPurpose,
     },
   });
+
+  // URLパラメータから目的を設定（クライアント側でのみ実行）
+  useEffect(() => {
+    const purpose = getPurposeFromUrl();
+    if (purpose) {
+      setValue('purpose', purpose, { shouldValidate: false });
+    }
+  }, [setValue]);
 
   // 入力値をリアルタイムで監視して件名を生成
   const lastName = watch('lastName') || '';
@@ -303,7 +330,7 @@ export default function ContactSection({ children }: ContactSectionProps) {
                 お問い合わせの目的<span className={styles.required}>*</span>
               </label>
               <div className={styles.inputWrapper}>
-                <select {...register('purpose')} className={styles.input} defaultValue="">
+                <select {...register('purpose')} className={styles.input}>
                   <option value="" disabled>選択してください</option>
                   <option value="まずは話を聞いてほしい（無料ヒアリング）">まずは話を聞いてほしい（無料ヒアリング）</option>
                   <option value="見積りや提案を相談したい">見積りや提案を相談したい</option>
