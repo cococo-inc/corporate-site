@@ -351,9 +351,19 @@ const {
     border-radius: 2px;
     transition: all 0.3s ease;
 
-    &:nth-child(1) { top: 0; }
-    &:nth-child(2) { top: 50%; transform: translateY(-50%); }
-    &:nth-child(3) { bottom: 0; }
+    &:nth-child(1) { 
+      top: 0; 
+      left: 0;
+    }
+    &:nth-child(2) { 
+      top: 50%; 
+      transform: translateY(-50%);
+      left: px-to-vw(4);
+    }
+    &:nth-child(3) { 
+      bottom: 0; 
+      left: px-to-vw(8);
+    }
   }
 
   /* モバイルメニュー展開時 */
@@ -388,6 +398,8 @@ const {
     }
 
     .hamburger-line {
+      left: 0; // リセット
+      
       &:nth-child(1) {
         top: 50%;
         transform: translateY(-50%) rotate(45deg);
