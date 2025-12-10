@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -35,6 +35,8 @@ export default function ContactSection({ children }: ContactSectionProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isComplete, setIsComplete] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
 
   const {
     register,
@@ -53,6 +55,25 @@ export default function ContactSection({ children }: ContactSectionProps) {
   const lastName = watch('lastName') || '';
   const firstName = watch('firstName') || '';
   const subject = `【お問い合わせ】${lastName} ${firstName} 様より`;
+
+  // エラーが発生したときにスクロール
+  useEffect(() => {
+    const hasErrors = Object.keys(errors).length > 0 || submitError;
+    if (hasErrors) {
+      // 少し遅延させてエラーメッセージが表示された後にスクロール
+      setTimeout(() => {
+        const lenis = (window as any).lenis;
+        const target = errorRef.current || sectionRef.current;
+        if (target && lenis) {
+          // LenisのAPIを使用してスクロール
+          lenis.scrollTo(target, {
+            offset: -20, // 少し上に余白を持たせる
+            duration: 1.2,
+          });
+        }
+      }, 100);
+    }
+  }, [errors, submitError]);
 
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
@@ -74,11 +95,17 @@ export default function ContactSection({ children }: ContactSectionProps) {
       }
 
       setIsComplete(true);
-      // Scroll to top of section
-      const section = document.getElementById('contact-section');
-      if (section) {
-        section.scrollIntoView({ behavior: 'smooth' });
-      }
+      // 完了時はセクションの先頭にスクロール
+      setTimeout(() => {
+        const lenis = (window as any).lenis;
+        if (sectionRef.current && lenis) {
+          // LenisのAPIを使用してスクロール
+          lenis.scrollTo(sectionRef.current, {
+            offset: 0,
+            duration: 1.2,
+          });
+        }
+      }, 100);
     } catch (error) {
       console.error(error);
       setSubmitError('送信中にエラーが発生しました。時間をおいて再度お試しください。');
@@ -87,9 +114,13 @@ export default function ContactSection({ children }: ContactSectionProps) {
     }
   };
 
+  const onError = () => {
+    // useEffectで処理されるため、ここでは何もしない
+  };
+
   if (isComplete) {
     return (
-      <section id="contact-section" className={styles.contactSection}>
+      <section id="contact-section" ref={sectionRef} className={styles.contactSection}>
         <div className={styles.completedWrapper}>
           <div className={styles.completedContent}>
             <h3 className={styles.completedTitle}>
@@ -131,7 +162,7 @@ export default function ContactSection({ children }: ContactSectionProps) {
   }
 
   return (
-    <section id="contact-section" className={styles.contactSection}>
+    <section id="contact-section" ref={sectionRef} className={styles.contactSection}>
       <div className={styles.container}>
         {/* Left Column */}
         <div className={styles.infoColumn}>
@@ -159,7 +190,7 @@ export default function ContactSection({ children }: ContactSectionProps) {
         {/* Right Column */}
         <div className={styles.formColumn}>
           <form 
-            onSubmit={handleSubmit(onSubmit)} 
+            onSubmit={handleSubmit(onSubmit, onError)} 
             className={styles.form}
             name="contact" 
             method="POST" 
@@ -179,7 +210,7 @@ export default function ContactSection({ children }: ContactSectionProps) {
 
             {/* Global Error Message */}
             {(Object.keys(errors).length > 0 || submitError) && (
-              <div className={styles.globalError}>
+              <div ref={errorRef} className={styles.globalError}>
                 {submitError || '全ての必須項目を入力してください。'}
               </div>
             )}
