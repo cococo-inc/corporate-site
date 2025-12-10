@@ -2,9 +2,9 @@
 
 .contactSection {
   width: 100%;
-  max-width: 1380px;
+  max-width: 1290px;
   margin: 0 auto;
-  padding: 140px 110px 60px;
+  padding: 140px 20px 60px;
   box-sizing: border-box;
 
   @include sp {
@@ -16,6 +16,11 @@
   display: flex;
   gap: 24px;
   align-items: flex-start;
+
+  @media (max-width: 830px) {
+    flex-direction: column;
+    gap: 24px;
+  }
 
   @include sp {
     flex-direction: column;
@@ -29,6 +34,10 @@
   flex-direction: column;
   gap: 56px;
   flex: 1;
+
+  @media (max-width: 830px) {
+    width: 100%;
+  }
 
   @include sp {
     gap: px-to-vw(56);
@@ -120,6 +129,10 @@
   border-radius: 24px;
   padding: 60px 104px;
   box-sizing: border-box;
+
+  @media (max-width: 830px) {
+    width: 100%;
+  }
 
   @include sp {
     width: 100%;
