@@ -6,7 +6,7 @@ import SectionHeader from './SectionHeader.astro';
 	<div class="services-section__container">
 		<SectionHeader
 			titleMain="Our\nServices"
-			titleSub="私たちができること"
+			titleSub="共に実現できること"
 			description={[
 				'事業課題に​応じた​最適な​開発体制で、​成果を​実現します。​',
 				'解くべきテーマを​整理し、​UX設計から​運用保守まで​一貫した​体制で​並走。​',
@@ -83,6 +83,11 @@ import SectionHeader from './SectionHeader.astro';
 		@include sp {
 			margin-bottom: px-to-vw(60);
 		}
+	}
+
+	/* OurServicesのタイトルでPCでも改行を表示 */
+	:global(.section-header__title-main br) {
+		display: block;
 	}
 
 	.services-list {

@@ -59,6 +59,9 @@ const formatTextWithBreaks = (text: string) => {
 
 			.section-header__description {
 				max-width: 100%;
+				p{
+					margin-top: 0;
+				}
 			}
 		}
 
@@ -123,13 +126,13 @@ const formatTextWithBreaks = (text: string) => {
 
 	.section-header__dots {
 		display: flex;
-		gap: 7px;
+		gap: 4px;
 		width: 29px;
 		height: 5px;
 		align-items: center;
 
 		@include sp {
-			gap: px-to-vw(7);
+			gap: px-to-vw(4);
 			width: px-to-vw(29);
 			height: px-to-vw(5);
 		}
@@ -184,11 +187,6 @@ const formatTextWithBreaks = (text: string) => {
 		@include sp {
 			font-size: px-to-vw(16);
 		}
-	}
-
-	/* Description spacing inside paragraph */
-	.section-header__description p + p {
-		margin-top: 16px;
 	}
 
 	:global(.section-header__description br) {

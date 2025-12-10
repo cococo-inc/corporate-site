@@ -346,9 +346,9 @@ const {
     position: absolute;
     left: 0;
     width: 100%;
-    height: 3px;
+    height: px-to-vw(3);
     background-color: #000;
-    border-radius: 3px;
+    border-radius: px-to-vw(3);
     transition: all 0.3s ease;
 
     &:nth-child(1) { 
@@ -396,9 +396,12 @@ const {
         }
       }
     }
-
-
-
+    .hamburger-box {
+      @include sp {
+        width: px-to-vw(36);
+        height: px-to-vw(20);
+      }
+    }
     .hamburger-line {
       left: 0; // リセット
       
