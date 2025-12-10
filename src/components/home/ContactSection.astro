@@ -78,6 +78,11 @@ const optimizedBgSp = await getImage({ src: bgSp, format: 'webp' });
 		align-items: center;
 		gap: 80px;
 
+		@media (max-width: 1024px) {
+			flex-direction: column;
+			gap: 50px;
+		}
+
 		@include sp {
 			flex-direction: column;
 			gap: px-to-vw(30);
