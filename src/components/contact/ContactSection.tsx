@@ -33,7 +33,7 @@ interface ContactSectionProps {
 
 export default function ContactSection({ children }: ContactSectionProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isComplete, setIsComplete] = useState(false);
+  const [isComplete, setIsComplete] = useState(true); // 一時的に常に完了ページを表示
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
@@ -98,9 +98,7 @@ export default function ContactSection({ children }: ContactSectionProps) {
               誠にありがとうございます。
             </h3>
             <p className={styles.completedText}>
-              2〜3営業日以内に、担当者よりメールでご連絡いたします。
-              <br className={styles.uPcOnly}/>
-              しばらくお待ちください。
+              2〜3営業日以内に、担当者よりメールでご連絡いたします。しばらくお待ちください。
             </p>
           </div>
 

@@ -446,7 +446,6 @@
 .completedTitle {
   font-weight: 700;
   font-size: 20px;
-  margin-bottom: 16px;
   line-height: 1.8;
   text-align: center;
 
@@ -460,15 +459,16 @@
   font-size: 16px;
   line-height: 1.8;
   text-align: left;
+  width: 494px;
 
   @include sp {
+    width: auto;
     font-size: px-to-vw(16);
     text-align: center;
   }
 }
 
 .downloadSection {
-  margin-top: 40px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -546,7 +546,7 @@
 }
 
 .materialsImage {
-  width: 230px;
+  width: 245px;
   margin-bottom: 10px; // Gap to button
   
   @include sp {
@@ -589,7 +589,6 @@
 
 .backButton {
   @extend .submitButton;
-  margin-top: 40px;
 
   @include sp {
     margin-top: 0;
