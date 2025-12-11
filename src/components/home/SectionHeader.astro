@@ -105,14 +105,6 @@ const formatTextWithBreaks = (text: string) => {
 		}
 	}
 
-	/* タイトルの改行制御: PCでは1行、SPでは改行 */
-	:global(.section-header__title-main br) {
-		display: none;
-
-		@include sp {
-			display: block;
-		}
-	}
 
 	.section-header__title-sub {
 		display: flex;
