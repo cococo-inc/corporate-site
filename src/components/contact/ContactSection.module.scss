@@ -438,7 +438,7 @@
   width: 100%;
 
   @include sp {
-    gap: px-to-vw(56);
+    gap: px-to-vw(32);
     padding: px-to-vw(0) px-to-vw(18) px-to-vw(20);
   }
 }
