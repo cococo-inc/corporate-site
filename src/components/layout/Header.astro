@@ -206,7 +206,8 @@ const {
       background-size: cover;
       background-position: center bottom;
       
-      padding: px-to-vw(160) px-to-vw(20) px-to-vw(40);
+      // nav-open の有無で左右paddingが変わると、閉じる瞬間に中身が横にズレて見えるため固定値にする
+      padding: px-to-vw(160) px-to-vw(48) px-to-vw(40);
       z-index: 100;
       
       // Hidden State
@@ -424,8 +425,6 @@ const {
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
-        padding-left: px-to-vw(48);
-        padding-right: px-to-vw(48);
 
         .nav-item {
           opacity: 1;
