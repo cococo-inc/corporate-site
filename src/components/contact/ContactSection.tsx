@@ -173,7 +173,11 @@ export default function ContactSection({ children }: ContactSectionProps) {
                   ご案内に先立ち、サービス内容をまとめた資料を<br className={styles.uPcOnly}/>
                   ご確認いただけます。<br className={styles.uSpOnly}/>ぜひご覧ください。
                 </p>
-                <a href="/dummy-pdf.pdf" className={styles.downloadButton} target="_blank" rel="noopener noreferrer">
+                <a
+                  href="/pdf/cococo_会社紹介資料_202510.pdf"
+                  className={styles.downloadButton}
+                  download="cococo_会社紹介資料_202510.pdf"
+                >
                   ダウンロード
                 </a>
               </div>
