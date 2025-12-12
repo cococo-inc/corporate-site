@@ -18,7 +18,10 @@
 		</div>
 	</div>
 	<div class="footer__copyright">
-		<img src="/txt_copy.svg" alt="© cococo Inc." />
+		<p class="footer__copyright-text">
+			<span class="u-visually-hidden">© {new Date().getFullYear()} cococo Inc.</span>
+			<img src="/txt_copy.svg" alt="" aria-hidden="true" />
+		</p>
 	</div>
 </footer>
 
@@ -168,15 +171,37 @@
 			height: px-to-vw(60);
 		}
 
-		img {
-			height: auto;
-			width: auto;
-			max-height: 12px;
+		.footer__copyright-text {
+			margin: 0;
+			font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+			font-weight: 400;
+			font-size: 12px;
+			line-height: 1.4;
+			letter-spacing: 0.24px;
+			color: #ffffff;
+			text-align: center;
 
 			@include sp {
-				max-height: px-to-vw(12);
+				font-size: px-to-vw(12);
+				letter-spacing: px-to-vw(0.24);
 			}
 		}
+
+		small {
+			font-size: inherit;
+		}
+	}
+
+	.u-visually-hidden {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
 	}
 
 	.u-sp-only {
