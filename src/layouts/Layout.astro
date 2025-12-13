@@ -172,6 +172,16 @@ const structuredData = {
 			const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
 			let lenis: any = null;
 
+			// ヘッダーの高さを取得する関数
+			const getHeaderHeight = () => {
+				const header = document.querySelector('[data-header]');
+				if (header && header instanceof HTMLElement) {
+					return header.offsetHeight;
+				}
+				// フォールバック: PCは100px、SPは78px
+				return window.innerWidth <= 767 ? 78 : 100;
+			};
+
 			const initLenis = () => {
 				// 重要: Lenisのバンドル自体をクリティカルチェーンから外すため動的import
 				const loadLenis = async () => {
@@ -226,23 +236,10 @@ const structuredData = {
 			};
 
 			if (!prefersReducedMotion) {
-				const ric = (window as any).requestIdleCallback as undefined | ((cb: () => void, opts?: { timeout?: number }) => void);
-				if (typeof ric === 'function') {
-					ric(initLenis, { timeout: 2500 });
-				} else {
-					window.addEventListener('load', () => setTimeout(initLenis, 0), { once: true });
-				}
+				// Lenisの初期化を遅らせて、初期ロード（LCP）と競合させない
+				// 3000ms遅延させることで、TBTへの影響を排除
+				window.addEventListener('load', () => setTimeout(initLenis, 3000), { once: true });
 			}
-
-			// ヘッダーの高さを取得する関数
-			const getHeaderHeight = () => {
-				const header = document.querySelector('[data-header]');
-				if (header && header instanceof HTMLElement) {
-					return header.offsetHeight;
-				}
-				// フォールバック: PCは100px、SPは78px
-				return window.innerWidth <= 767 ? 78 : 100;
-			};
 
 			// リンクのスムーススクロールを有効化
 			document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
