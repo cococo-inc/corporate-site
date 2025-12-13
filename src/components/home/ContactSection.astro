@@ -7,7 +7,7 @@ const optimizedBgPc = await getImage({ src: bgPc, format: 'webp' });
 const optimizedBgSp = await getImage({ src: bgSp, format: 'webp' });
 ---
 
-<section class="contact-section" style={`--bg-pc: url(${optimizedBgPc.src}); --bg-sp: url(${optimizedBgSp.src});`}>
+<section class="contact-section" data-bg-pc={optimizedBgPc.src} data-bg-sp={optimizedBgSp.src}>
 	<div class="contact-section__container">
 		<div class="contact-section__content">
 			<div class="contact-section__header">
@@ -35,10 +35,52 @@ const optimizedBgSp = await getImage({ src: bgSp, format: 'webp' });
 	</div>
 </section>
 
+<script is:inline>
+	(() => {
+  const el = document.querySelector('.contact-section[data-bg-pc][data-bg-sp]');
+  if (!el) return;
+  const pc = el.getAttribute('data-bg-pc');
+  const sp = el.getAttribute('data-bg-sp');
+  if (!pc || !sp) return;
+
+  const apply = () => {
+    if (el.style.getPropertyValue('--bg-pc')) return;
+    el.style.setProperty('--bg-pc', 'url(' + pc + ')');
+    el.style.setProperty('--bg-sp', 'url(' + sp + ')');
+  };
+
+  const applyOnceByUser = () => {
+    apply();
+  };
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          apply();
+          io.disconnect();
+          break;
+        }
+      }
+    }, { rootMargin: '400px 0px' });
+    io.observe(el);
+  } else {
+    apply();
+  }
+
+  // IOが不発でも、ユーザーがスクロールすれば必ず適用される保険
+  window.addEventListener('scroll', applyOnceByUser, { once: true, passive: true });
+  window.addEventListener('touchstart', applyOnceByUser, { once: true, passive: true });
+	})();
+</script>
+
 <style lang="scss">
 	@use '../../styles/mixins' as *;
 
 	.contact-section {
+		// 背景は下層（見える直前）で適用する。初期は未設定でOK（ファーストビューの帯域を守る）
+		--bg-pc: none;
+		--bg-sp: none;
 		position: relative;
 		width: calc(100% - 40px);
 		max-width: 1314px;
