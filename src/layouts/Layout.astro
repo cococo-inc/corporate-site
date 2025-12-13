@@ -1,7 +1,7 @@
 ---
-import '@fontsource/libre-baskerville/400.css';
-import '@fontsource/noto-sans-jp/400.css';
-// import '@fontsource/noto-sans-jp/700.css'; // LCP改善のためBoldウェイトの読み込みを削除（擬似ボールドで対応、または軽量化優先）
+// import '@fontsource/libre-baskerville/400.css';
+// import '@fontsource/noto-sans-jp/400.css';
+// フォント読み込みは完全に遅延させてLCPを最優先にする
 
 // グローバルSCSSをインポート
 import '../styles/_global.scss';
@@ -121,7 +121,9 @@ const structuredData = {
 			</script>
 		)}
 
-		{/* Noto Sans JP は @fontsource で自前配信（PSIの第三者キャッシュTTL=Google Fontsを解消） */}
+		{/* フォントはJSで完全遅延読み込み（LCP最優先） */}
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	</head>
 	<body>
 		{backgroundPc && backgroundSp && (
@@ -152,6 +154,21 @@ const structuredData = {
 		<Footer />
 
 		<script>
+			// フォントを完全に遅延読み込みしてLCP（初期表示）を阻害させない
+			// loadイベント（ページ読み込み完了）後にGoogle Fontsを取得
+			const loadFonts = () => {
+				const link = document.createElement('link');
+				link.href = 'https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Noto+Sans+JP:wght@400;700&display=swap';
+				link.rel = 'stylesheet';
+				document.head.appendChild(link);
+			};
+
+			if (document.readyState === 'complete') {
+				loadFonts();
+			} else {
+				window.addEventListener('load', loadFonts);
+			}
+
 			const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
 			let lenis: any = null;
 
