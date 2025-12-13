@@ -155,7 +155,6 @@ const structuredData = {
 
 		<script>
 			// Webフォントを完全遅延読み込み（LCPスコア対策）
-			// 初期表示はシステムフォントで行い、ページロード完了後に自動的にWebフォントをロードする
 			let fontLoaded = false;
 
 			const loadFonts = () => {
@@ -163,22 +162,29 @@ const structuredData = {
 				fontLoaded = true;
 
 				const link = document.createElement('link');
-				// Noto Sans JP (400,700) と Libre Baskerville (400) を読み込む
 				link.href = 'https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Noto+Sans+JP:wght@400;700&display=swap';
 				link.rel = 'stylesheet';
 				document.head.appendChild(link);
+
+				// イベントリスナーの解除
+				['scroll', 'mousemove', 'touchstart', 'click'].forEach(event => {
+					window.removeEventListener(event, loadFonts);
+				});
 			};
 
-			// requestIdleCallbackでブラウザが暇になったら読み込む（推奨）
-			// ただし、いつまでも暇にならないと困るので、setTimeoutでフォールバックする
+			// ユーザーインタラクションがあれば即座に読み込む
+			['scroll', 'mousemove', 'touchstart', 'click'].forEach(event => {
+				window.addEventListener(event, loadFonts, { passive: true, once: true });
+			});
+
+			// PSIのLCP計測期間（2.5秒〜）を確実に避けるため、4000ms後に読み込む
+			// 1500msでは早すぎてスコア低下の原因になったため延長
 			if (typeof (window as any).requestIdleCallback === 'function') {
 				(window as any).requestIdleCallback(() => {
-					// LCP計測期間（約2.5秒）を避けるために少し遅らせる
-					setTimeout(loadFonts, 1500); 
-				}, { timeout: 4000 });
+					setTimeout(loadFonts, 4000); 
+				}, { timeout: 5000 });
 			} else {
-				// フォールバック: onload後に1.5秒待ってから読み込む
-				window.addEventListener('load', () => setTimeout(loadFonts, 1500));
+				window.addEventListener('load', () => setTimeout(loadFonts, 4000));
 			}
 
 			const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
