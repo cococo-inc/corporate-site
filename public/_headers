@@ -1,0 +1,33 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  X-Frame-Options: DENY
+
+# -----------------------------
+# Performance: cache policy
+# PSI「効率的なキャッシュ保存期間を使用する」対策
+# -----------------------------
+
+# Astroビルド成果物（ハッシュ付き）: 1年 + immutable
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# バンドル以外の静的アセット（必要なら運用に合わせて調整）
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# バージョン付き配布物: 1年 + immutable
+/pdf/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 画像（置き換えが起きやすいものは短め）
+/ogp.jpg
+  Cache-Control: public, max-age=604800
+
+# ロゴ/アイコン（更新頻度が低い前提で1週間）
+/logo.svg
+  Cache-Control: public, max-age=604800
+/favicon.svg
+  Cache-Control: public, max-age=604800
+
