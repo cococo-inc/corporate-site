@@ -25,6 +25,12 @@ const optimizedImageSp = await getImage({
 	height: 1334,
 	quality: 80,
 });
+
+// Layout の背景<img>に width/height を渡してCLS警告を抑制
+const bgPcW = 1920;
+const bgPcH = 1080;
+const bgSpW = 750;
+const bgSpH = 1334;
 ---
 
 <Layout
@@ -32,6 +38,10 @@ const optimizedImageSp = await getImage({
 	description="株式会社cococoは、IT×UXで構想整理から開発・運用まで伴走するデジタルエージェンシー。Webアプリ/EC/新規サービス/AI導入を支援します。"
 	backgroundPc={optimizedImagePc.src}
 	backgroundSp={optimizedImageSp.src}
+	backgroundPcWidth={bgPcW}
+	backgroundPcHeight={bgPcH}
+	backgroundSpWidth={bgSpW}
+	backgroundSpHeight={bgSpH}
 >
 	<div class="home-container">
 		<!-- Hero + Services: 共通背景のセクション -->

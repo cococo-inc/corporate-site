@@ -14,6 +14,10 @@ interface Props {
 	image?: string;
 	backgroundPc?: string;
 	backgroundSp?: string;
+	backgroundPcWidth?: number;
+	backgroundPcHeight?: number;
+	backgroundSpWidth?: number;
+	backgroundSpHeight?: number;
 	isHeaderFixed?: boolean;
 	isHeaderSimple?: boolean;
 }
@@ -24,6 +28,10 @@ const {
 	image = "/ogp.jpg",
 	backgroundPc, 
 	backgroundSp,
+	backgroundPcWidth,
+	backgroundPcHeight,
+	backgroundSpWidth,
+	backgroundSpHeight,
 	isHeaderFixed = true,
 	isHeaderSimple = false
 } = Astro.props;
@@ -165,7 +173,13 @@ const googleFontsFullHref = `${googleFontsBase}&display=${googleFontsDisplay}`;
 			<div class="global-bg">
 				<picture>
 					<source media="(max-width: 767px)" srcset={backgroundSp} />
-					<img src={backgroundPc} alt="" />
+					<img
+						src={backgroundPc}
+						alt=""
+						width={backgroundPcWidth}
+						height={backgroundPcHeight}
+						decoding="async"
+					/>
 				</picture>
 			</div>
 		)}

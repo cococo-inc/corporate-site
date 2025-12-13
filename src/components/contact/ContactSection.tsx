@@ -163,11 +163,11 @@ export default function ContactSection({ children }: ContactSectionProps) {
           <div className={styles.downloadSection}>
             <div className={styles.materialsWrapper}>
               <div className={styles.materialsBg}>
-                <img src={bgMaterials.src} alt="" />
+                <img src={bgMaterials.src} alt="" width={980} height={696} />
               </div>
               <div className={styles.materialsContent}>
                 <div className={styles.materialsImage}>
-                  <img src={materialsImg.src} alt="会社紹介資料" />
+                  <img src={materialsImg.src} alt="会社紹介資料" width={515} height={342} />
                 </div>
                 <p className={styles.materialsText}>
                   ご案内に先立ち、サービス内容をまとめた資料を<br className={styles.uPcOnly}/>
@@ -213,7 +213,7 @@ export default function ContactSection({ children }: ContactSectionProps) {
           <div className={styles.supportInfo}>
              <p className={styles.supportTitle}>専門性を掛け合わせたチームで、<br/>成果まで伴走します。</p>
              <div className={styles.supportImages}>
-               <img src={memberImg.src} alt="専門性を掛け合わせたチーム" className={styles.supportImage} />
+               <img src={memberImg.src} alt="専門性を掛け合わせたチーム" className={styles.supportImage} width={800} height={276} />
              </div>
           </div>
         </div>
