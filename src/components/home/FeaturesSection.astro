@@ -157,6 +157,7 @@ const optimizedFeature03SpImage = await getImage({
   if (!el) return;
   const src = el.getAttribute('data-bg');
   if (!src) return;
+  const section = document.querySelector('.features-section');
 
   const apply = () => {
     // 既に適用済みなら何もしない
@@ -168,6 +169,11 @@ const optimizedFeature03SpImage = await getImage({
     apply();
   };
 
+  const setActive = (on) => {
+    el.classList.toggle('is-active', !!on);
+  };
+
+  // 背景画像は“見える直前”に適用
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
@@ -179,9 +185,20 @@ const optimizedFeature03SpImage = await getImage({
       }
     }, { rootMargin: '400px 0px' });
     io.observe(el);
+
+    // iOS用 fixedレイヤーの表示/非表示（セクション表示中だけON）
+    if (section) {
+      const ioActive = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          setActive(e.isIntersecting);
+        }
+      }, { rootMargin: '0px 0px', threshold: 0.01 });
+      ioActive.observe(section);
+    }
   } else {
     // フォールバック
     apply();
+    setActive(true);
   }
 
   // iOS/Safari等でIOが不発でも、ユーザーがスクロールすれば必ず適用される保険
@@ -214,14 +231,34 @@ const optimizedFeature03SpImage = await getImage({
 		height: 100%;
 		background-color: #f7f5f3;
 		background-size: cover;
+		background-position: center;
 		background-repeat: no-repeat;
 		background-attachment: fixed;
 		z-index: -1;
+		pointer-events: none;
 
 		@include sp {
 			background-size: contain;
-			// iOS/モバイルでのfixedは負荷が高く、挙動も不安定になりやすいのでscrollに寄せる
-			background-attachment: scroll;
+			background-attachment: fixed;
+		}
+	}
+
+	// iOS Safari は background-attachment: fixed が効かないことがあるため、fixedレイヤーで擬似再現
+	@supports (-webkit-touch-callout: none) {
+		.features-section__bg {
+			// fixedレイヤーはデフォルトOFF（セクション表示中のみON）
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100vh;
+			z-index: 0; // global-bg(-1)より上、コンテンツ(1)より下
+			opacity: 0;
+			transition: opacity 0.2s ease;
+
+			&.is-active {
+				opacity: 1;
+			}
 		}
 	}
 

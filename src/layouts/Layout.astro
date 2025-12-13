@@ -139,7 +139,7 @@ const googleFontsFullHref = `${googleFontsBase}&display=${googleFontsDisplay}`;
 			onload="this.onload=null;this.rel='stylesheet'"
 		/>
 		<script is:inline data-full-href={googleFontsFullHref}>
-			{`(() => {
+			(() => {
   const current = document.currentScript;
   const href = current && current.getAttribute('data-full-href');
   if (!href) return;
@@ -159,7 +159,7 @@ const googleFontsFullHref = `${googleFontsBase}&display=${googleFontsDisplay}`;
   } else {
     window.addEventListener('load', () => setTimeout(loadFull, 1200), { once: true });
   }
-})();`}
+})();
 		</script>
 		<noscript>
 			<link
