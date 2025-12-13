@@ -1,4 +1,8 @@
 ---
+import '@fontsource/libre-baskerville/400.css';
+import '@fontsource/noto-sans-jp/400.css';
+// import '@fontsource/noto-sans-jp/700.css'; // LCP改善のためBoldウェイトの読み込みを削除（擬似ボールドで対応、または軽量化優先）
+
 // グローバルSCSSをインポート
 import '../styles/_global.scss';
 // コンポーネントをインポート
@@ -117,21 +121,7 @@ const structuredData = {
 			</script>
 		)}
 
-		{/* Google Fonts (非同期読み込みでレンダリングブロック回避) */}
-		<link rel="preconnect" href="https://fonts.googleapis.com">
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link 
-			href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Noto+Sans+JP:wght@400;700&display=swap" 
-			rel="stylesheet" 
-			media="print" 
-			onload="this.media='all'"
-		>
-		<noscript>
-			<link 
-				href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Noto+Sans+JP:wght@400;700&display=swap" 
-				rel="stylesheet"
-			>
-		</noscript>
+		{/* Noto Sans JP は @fontsource で自前配信（PSIの第三者キャッシュTTL=Google Fontsを解消） */}
 	</head>
 	<body>
 		{backgroundPc && backgroundSp && (
@@ -162,8 +152,6 @@ const structuredData = {
 		<Footer />
 
 		<script>
-			// フォントロードスクリプトは不要になったため削除
-
 			const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
 			let lenis: any = null;
 
