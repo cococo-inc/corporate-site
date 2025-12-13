@@ -25,3 +25,8 @@ pnpm-debug.log*
 
 # Local Netlify folder
 .netlify
+
+# Lighthouse reports / profiles (generated)
+.lighthouse/
+lighthouse-reports/
+.lighthouse-chrome-profile/

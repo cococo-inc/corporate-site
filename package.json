@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "lighthouse:develop": "node ./scripts/lighthouse-netlify-password.mjs --url=https://develop--cococo-site.netlify.app/ --password=cococo-site --outputDir=./lighthouse-reports"
   },
   "dependencies": {
     "@astrojs/netlify": "^6.6.0",
@@ -25,6 +26,9 @@
   },
   "devDependencies": {
     "@astrojs/sitemap": "^3.6.0",
+    "chrome-launcher": "^1.1.2",
+    "lighthouse": "^12.8.0",
+    "puppeteer-core": "^23.11.1",
     "sass-embedded": "^1.93.3"
   }
 }
