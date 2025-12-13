@@ -7,7 +7,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "lighthouse:develop": "node ./scripts/lighthouse-netlify-password.mjs --url=https://develop--cococo-site.netlify.app/ --password=cococo-site --outputDir=./lighthouse-reports"
+    "lighthouse:develop": "node ./scripts/lighthouse-netlify-password.mjs --url=https://develop--cococo-site.netlify.app/ --password=cococo-site --outputDir=./lighthouse-reports --preset=desktop",
+    "lighthouse:develop:mobile": "node ./scripts/lighthouse-netlify-password.mjs --url=https://develop--cococo-site.netlify.app/ --password=cococo-site --outputDir=./lighthouse-reports --preset=mobile"
   },
   "dependencies": {
     "@astrojs/netlify": "^6.6.0",

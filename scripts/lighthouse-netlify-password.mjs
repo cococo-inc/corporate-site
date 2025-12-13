@@ -40,6 +40,7 @@ async function main() {
   const password = args.password ?? '';
   const outputDir = args.outputDir ?? './lighthouse-reports';
   const onlyCategories = (args.onlyCategories ?? 'performance').split(',').map((s) => s.trim()).filter(Boolean);
+  const preset = (args.preset ?? 'mobile').toLowerCase(); // 'mobile' | 'desktop'
 
   if (!url) {
     console.error('Missing --url=...');
@@ -53,6 +54,17 @@ async function main() {
   const __filename = fileURLToPath(import.meta.url);
   const __dirname = path.dirname(__filename);
   const userDataDir = path.join(__dirname, '..', '.lighthouse-chrome-profile');
+
+  // Lighthouse config（Mobile/Desktopプリセット）
+  let lhConfig;
+  if (preset === 'mobile') {
+    lhConfig = (await import('lighthouse/core/config/lr-mobile-config.js')).default;
+  } else if (preset === 'desktop') {
+    lhConfig = (await import('lighthouse/core/config/lr-desktop-config.js')).default;
+  } else {
+    console.error(`Invalid --preset=${preset}. Use mobile or desktop.`);
+    process.exit(1);
+  }
 
   // Chrome起動（同一プロファイルでcookie保持）
   const chrome = await launchChrome({
@@ -105,7 +117,7 @@ async function main() {
       disableStorageReset: true,
       onlyCategories,
       output: ['json', 'html'],
-    });
+    }, lhConfig);
 
     const stamp = nowStamp();
     await ensureDir(outputDir);
@@ -118,6 +130,7 @@ async function main() {
 
     const perf = lhResult.lhr.categories.performance?.score;
     console.log(`Lighthouse categories: ${onlyCategories.join(', ')}`);
+    console.log(`Preset: ${preset}`);
     if (typeof perf === 'number') console.log(`Performance score: ${Math.round(perf * 100)}`);
     console.log(`Report JSON: ${jsonPath}`);
     console.log(`Report HTML: ${htmlPath}`);
