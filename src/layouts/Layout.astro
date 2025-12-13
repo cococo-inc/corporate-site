@@ -1,7 +1,7 @@
 ---
 // import '@fontsource/libre-baskerville/400.css';
 // import '@fontsource/noto-sans-jp/400.css';
-// フォント読み込みは完全に遅延させてLCPを最優先にする
+// フォント読み込みはJSで完全遅延させてLCPを最優先にする
 
 // グローバルSCSSをインポート
 import '../styles/_global.scss';
@@ -121,23 +121,9 @@ const structuredData = {
 			</script>
 		)}
 
-		{/* フォント読み込みを一時的に全停止（システムフォント使用でLCP爆速化を確認） */}
-		{/* 
+		{/* フォントのpreconnectだけ先に済ませておく */}
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link 
-			href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Noto+Sans+JP:wght@400;700&display=swap" 
-			rel="stylesheet"
-			media="print"
-			onload="this.media='all'"
-		>
-		<noscript>
-			<link 
-				href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Noto+Sans+JP:wght@400;700&display=swap" 
-				rel="stylesheet"
-			>
-		</noscript>
-		*/}
 	</head>
 	<body>
 		{backgroundPc && backgroundSp && (
@@ -168,7 +154,23 @@ const structuredData = {
 		<Footer />
 
 		<script>
-			// フォントロードスクリプトは不要になったため削除
+			// Webフォントを完全遅延読み込み（LCP確定後にロードして適用）
+			const loadFonts = () => {
+				const link = document.createElement('link');
+				// Noto Sans JP (400,700) と Libre Baskerville (400) を読み込む
+				link.href = 'https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Noto+Sans+JP:wght@400;700&display=swap';
+				link.rel = 'stylesheet';
+				document.head.appendChild(link);
+			};
+
+			// requestIdleCallbackを使って、ブラウザがアイドル状態になってから読み込む
+			// これにより初期描画（LCP）への影響を最小限に抑える
+			if (typeof (window as any).requestIdleCallback === 'function') {
+				(window as any).requestIdleCallback(loadFonts, { timeout: 2000 });
+			} else {
+				// フォールバック: onload後に少し待ってから読み込む
+				window.addEventListener('load', () => setTimeout(loadFonts, 1000));
+			}
 
 			const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
 			let lenis: any = null;
@@ -238,7 +240,6 @@ const structuredData = {
 
 			if (!prefersReducedMotion) {
 				// Lenisの初期化を遅らせて、初期ロード（LCP）と競合させない
-				// 3000ms遅延させることで、TBTへの影響を排除
 				window.addEventListener('load', () => setTimeout(initLenis, 3000), { once: true });
 			}
 
