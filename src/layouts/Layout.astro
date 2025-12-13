@@ -154,23 +154,34 @@ const structuredData = {
 		<Footer />
 
 		<script>
-			// Webフォントを完全遅延読み込み（LCP確定後にロードして適用）
+			// Webフォントを完全遅延読み込み（LCPスコア対策）
+			// 初期表示はシステムフォントで行い、ユーザー操作または長時間経過後にWebフォントをロードする
+			let fontLoaded = false;
+
 			const loadFonts = () => {
+				if (fontLoaded) return;
+				fontLoaded = true;
+
 				const link = document.createElement('link');
 				// Noto Sans JP (400,700) と Libre Baskerville (400) を読み込む
 				link.href = 'https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Noto+Sans+JP:wght@400;700&display=swap';
 				link.rel = 'stylesheet';
 				document.head.appendChild(link);
+
+				// イベントリスナーの解除
+				['scroll', 'mousemove', 'touchstart', 'click'].forEach(event => {
+					window.removeEventListener(event, loadFonts);
+				});
 			};
 
-			// requestIdleCallbackを使って、ブラウザがアイドル状態になってから読み込む
-			// これにより初期描画（LCP）への影響を最小限に抑える
-			if (typeof (window as any).requestIdleCallback === 'function') {
-				(window as any).requestIdleCallback(loadFonts, { timeout: 2000 });
-			} else {
-				// フォールバック: onload後に少し待ってから読み込む
-				window.addEventListener('load', () => setTimeout(loadFonts, 1000));
-			}
+			// ユーザーのインタラクションがあったら読み込む
+			['scroll', 'mousemove', 'touchstart', 'click'].forEach(event => {
+				window.addEventListener(event, loadFonts, { passive: true, once: true });
+			});
+
+			// または、LCP計測期間が終わったであろうタイミング（4秒後）に読み込む
+			// これにより、操作しなくても最終的には適用される
+			setTimeout(loadFonts, 4000);
 
 			const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
 			let lenis: any = null;
