@@ -121,8 +121,8 @@ const structuredData = {
 			</script>
 		)}
 
-		{/* Google Fonts (非同期読み込み: media="print" onload="this.media='all'") */}
-		{/* これによりレンダリングブロックを防ぎつつ、HTMLパースと並行してダウンロードを開始する */}
+		{/* フォント読み込みを一時的に全停止（システムフォント使用でLCP爆速化を確認） */}
+		{/* 
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link 
@@ -137,6 +137,7 @@ const structuredData = {
 				rel="stylesheet"
 			>
 		</noscript>
+		*/}
 	</head>
 	<body>
 		{backgroundPc && backgroundSp && (
