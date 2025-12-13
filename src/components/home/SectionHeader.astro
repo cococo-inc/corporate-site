@@ -6,18 +6,38 @@ interface Props {
 	level?: 'h1' | 'h2';
 	layout?: 'row' | 'column';
 	size?: 'large' | 'small';
+	/** PC時のルート要素のgap(px)。主に layout="column" の調整用 */
+	gapPcPx?: number;
+	/** SP時のルート要素のgap(px)。デザイン基準幅375pxでvw換算して適用 */
+	gapSpPx?: number;
 }
 
-const { titleMain, titleSub, description, level = 'h2', layout = 'row', size = 'large' } = Astro.props;
+const { titleMain, titleSub, description, level = 'h2', layout = 'row', size = 'large', gapPcPx, gapSpPx } = Astro.props;
 const TitleTag = level;
 
 // 改行文字を<br>タグに変換する関数
 const formatTextWithBreaks = (text: string) => {
 	return text.split('\n').join('<br>');
 };
+
+const pcGapPx =
+	typeof gapPcPx === 'number' && Number.isFinite(gapPcPx) ? `${gapPcPx}px` : undefined;
+
+// SP用gapをpx->vw換算（基準幅375px）
+const spGapVw =
+	typeof gapSpPx === 'number' && Number.isFinite(gapSpPx)
+		? `${((gapSpPx / 375) * 100).toFixed(4)}vw`
+		: undefined;
 ---
 
-<div class:list={['section-header', `section-header--${layout}`, `section-header--${size}`]}>
+<div
+	class:list={['section-header', `section-header--${layout}`, `section-header--${size}`]}
+	style={
+		pcGapPx || spGapVw
+			? { ...(pcGapPx ? { '--section-header-gap-pc': pcGapPx } : {}), ...(spGapVw ? { '--section-header-gap-sp': spGapVw } : {}) }
+			: undefined
+	}
+>
 	<div class="section-header__title">
 		<TitleTag class="section-header__title-main" set:html={formatTextWithBreaks(titleMain)} />
 		<div class="section-header__title-sub">
@@ -47,10 +67,10 @@ const formatTextWithBreaks = (text: string) => {
 
 		&--column {
 			flex-direction: column;
-			gap: 56px;
+			gap: var(--section-header-gap-pc, 56px);
 
 			@include sp {
-				gap: px-to-vw(40);
+				gap: var(--section-header-gap-sp, px-to-vw(40));
 			}
 
 			.section-header__title {
@@ -67,7 +87,10 @@ const formatTextWithBreaks = (text: string) => {
 
 		@include sp {
 			flex-direction: column;
-			gap: px-to-vw(30);
+			// columnレイアウトは上の &--column 側で制御する（上書き事故防止）
+			&:not(.section-header--column) {
+				gap: var(--section-header-gap-sp, px-to-vw(30));
+			}
 		}
 	}
 

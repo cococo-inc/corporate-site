@@ -32,17 +32,34 @@
 .infoColumn {
   display: flex;
   flex-direction: column;
-  gap: 56px;
   flex: 1;
+
+  // gapだと「最初の1個だけ間隔を変える」ができないため、marginで制御する
+  > * + * {
+    margin-top: 56px;
+  }
+
+  // 1つ目のgapのみ（= 2番目の子要素の上マージン）をPC時16pxにする
+  > :nth-child(2) {
+    margin-top: 16px;
+  }
 
   @media (max-width: 830px) {
     width: 100%;
   }
 
   @include sp {
-    gap: px-to-vw(56);
     width: 100%;
     padding: 0 px-to-vw(18);
+
+    > * + * {
+      margin-top: px-to-vw(16);
+    }
+
+    // SPは元々16相当なので明示しておく（上書き事故防止）
+    > :nth-child(2) {
+      margin-top: px-to-vw(16);
+    }
   }
 }
 
