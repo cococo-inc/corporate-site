@@ -155,7 +155,7 @@ const structuredData = {
 
 		<script>
 			// Webフォントを完全遅延読み込み（LCPスコア対策）
-			// 初期表示はシステムフォントで行い、ユーザー操作または長時間経過後にWebフォントをロードする
+			// 初期表示はシステムフォントで行い、ページロード完了後に自動的にWebフォントをロードする
 			let fontLoaded = false;
 
 			const loadFonts = () => {
@@ -167,21 +167,19 @@ const structuredData = {
 				link.href = 'https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Noto+Sans+JP:wght@400;700&display=swap';
 				link.rel = 'stylesheet';
 				document.head.appendChild(link);
-
-				// イベントリスナーの解除
-				['scroll', 'mousemove', 'touchstart', 'click'].forEach(event => {
-					window.removeEventListener(event, loadFonts);
-				});
 			};
 
-			// ユーザーのインタラクションがあったら読み込む
-			['scroll', 'mousemove', 'touchstart', 'click'].forEach(event => {
-				window.addEventListener(event, loadFonts, { passive: true, once: true });
-			});
-
-			// または、LCP計測期間が終わったであろうタイミング（4秒後）に読み込む
-			// これにより、操作しなくても最終的には適用される
-			setTimeout(loadFonts, 4000);
+			// requestIdleCallbackでブラウザが暇になったら読み込む（推奨）
+			// ただし、いつまでも暇にならないと困るので、setTimeoutでフォールバックする
+			if (typeof (window as any).requestIdleCallback === 'function') {
+				(window as any).requestIdleCallback(() => {
+					// LCP計測期間（約2.5秒）を避けるために少し遅らせる
+					setTimeout(loadFonts, 1500); 
+				}, { timeout: 4000 });
+			} else {
+				// フォールバック: onload後に1.5秒待ってから読み込む
+				window.addEventListener('load', () => setTimeout(loadFonts, 1500));
+			}
 
 			const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
 			let lenis: any = null;
