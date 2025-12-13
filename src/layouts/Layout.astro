@@ -1,9 +1,6 @@
 ---
 import '@fontsource/libre-baskerville/400.css';
 import '@fontsource/libre-baskerville/700.css';
-// 日本語フォントはCSSのみ読み込み（全ファイルのダウンロードを防ぐため）
-import '@fontsource/noto-sans-jp/japanese-400.css';
-import '@fontsource/noto-sans-jp/japanese-700.css';
 
 // グローバルSCSSをインポート
 import '../styles/_global.scss';
@@ -114,9 +111,13 @@ const structuredData = {
 			</script>
 		)}
 
-		{/* Noto Sans JPのプリロード (よく使われるサブセットのみ) */}
-		<link rel="preload" href="/fonts/noto-sans-jp-400.woff2" as="font" type="font/woff2" crossorigin />
-		<link rel="preload" href="/fonts/noto-sans-jp-700.woff2" as="font" type="font/woff2" crossorigin />
+		{/* Google Fonts（Noto Sans JPはunicode-rangeで分割配信されるため、巨大woff2の直読みより軽くなりやすい） */}
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap"
+		/>
 	</head>
 	<body>
 		{backgroundPc && backgroundSp && (
