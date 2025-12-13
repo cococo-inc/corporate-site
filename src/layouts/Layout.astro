@@ -1,6 +1,8 @@
 ---
 import '@fontsource/libre-baskerville/400.css';
 import '@fontsource/libre-baskerville/700.css';
+import '@fontsource/noto-sans-jp/400.css';
+import '@fontsource/noto-sans-jp/700.css';
 
 // グローバルSCSSをインポート
 import '../styles/_global.scss';
@@ -87,14 +89,6 @@ const structuredData = {
 	].filter(Boolean),
 };
 
-// Google Fonts（初期表示の文字だけ先に最小セットを読み、フルはアイドルで後追い）
-const googleFontsBase = 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700';
-const googleFontsDisplay = 'swap';
-// TOPのファーストビュー周辺で使う文字を中心に（不足時は後段のフル読み込みで補完）
-const minimalFontText =
-	'株式会社cococoIT×UXで伴走するデジタルエージェンシー顧客と共に考え体験と成果をつくるテクノロジーを軸に体験とビジネスの両面から事業に伴走します無料相談する資料請求会社概要お問い合わせ個人情報保護方針';
-const googleFontsMinimalHref = `${googleFontsBase}&display=${googleFontsDisplay}&text=${encodeURIComponent(minimalFontText)}`;
-const googleFontsFullHref = `${googleFontsBase}&display=${googleFontsDisplay}`;
 ---
 
 <!doctype html>
@@ -128,45 +122,7 @@ const googleFontsFullHref = `${googleFontsBase}&display=${googleFontsDisplay}`;
 			</script>
 		)}
 
-		{/* Google Fonts（Noto Sans JPはunicode-rangeで分割配信されるため、巨大woff2の直読みより軽くなりやすい） */}
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		{/* render-blocking を避ける（Lighthouseの“critical request chain”/“render-blocking resources”対策） */}
-		<link
-			rel="preload"
-			as="style"
-			href={googleFontsMinimalHref}
-			onload="this.onload=null;this.rel='stylesheet'"
-		/>
-		<script is:inline data-full-href={googleFontsFullHref}>
-			(() => {
-  const current = document.currentScript;
-  const href = current && current.getAttribute('data-full-href');
-  if (!href) return;
-
-  const loadFull = () => {
-    if (document.querySelector('link[data-fonts-full]')) return;
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = href;
-    link.setAttribute('data-fonts-full', 'true');
-    document.head.appendChild(link);
-  };
-
-  if ('requestIdleCallback' in window) {
-    // 多少遅くても良いので、初期描画(LCP)より後に回す
-    window.requestIdleCallback(loadFull, { timeout: 2500 });
-  } else {
-    window.addEventListener('load', () => setTimeout(loadFull, 1200), { once: true });
-  }
-})();
-		</script>
-		<noscript>
-			<link
-				rel="stylesheet"
-				href={googleFontsFullHref}
-			/>
-		</noscript>
+		{/* Noto Sans JP は @fontsource で自前配信（PSIの第三者キャッシュTTL=Google Fontsを解消） */}
 	</head>
 	<body>
 		{backgroundPc && backgroundSp && (
@@ -197,11 +153,18 @@ const googleFontsFullHref = `${googleFontsBase}&display=${googleFontsDisplay}`;
 		<Footer />
 
 		<script>
-			import Lenis from 'lenis';
 			const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
 			let lenis: any = null;
 
 			const initLenis = () => {
+				// 重要: Lenisのバンドル自体をクリティカルチェーンから外すため動的import
+				const loadLenis = async () => {
+					const mod = await import('lenis');
+					return mod.default;
+				};
+
+				const start = async () => {
+					const Lenis = await loadLenis();
 				// Lenisの初期化（初期描画後に回してCPU負荷/TBTを抑える）
 				lenis = new Lenis({
 					duration: 1.2,
@@ -223,6 +186,11 @@ const googleFontsFullHref = `${googleFontsBase}&display=${googleFontsDisplay}`;
 
 				// グローバルにlenisインスタンスを公開（他のスクリプトから使用可能にする）
 				(window as any).lenis = lenis;
+				};
+
+				start().catch(() => {
+					// Lenisが読み込めない場合は何もしない（ネイティブスクロールにフォールバック）
+				});
 			};
 
 			if (!prefersReducedMotion) {
