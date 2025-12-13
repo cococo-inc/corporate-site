@@ -175,10 +175,10 @@ export default function ContactSection({ children }: ContactSectionProps) {
                 </p>
                 <a
                   href="/pdf/cococo_会社紹介資料_202510.pdf"
-                  className={styles.downloadButton}
+                  className={`${styles.downloadButton} btn btn-secondary`}
                   download="cococo_会社紹介資料_202510.pdf"
                 >
-                  ダウンロード
+                  <span className="btn__label">ダウンロード</span>
                 </a>
               </div>
             </div>
@@ -379,10 +379,10 @@ export default function ContactSection({ children }: ContactSectionProps) {
             {/* Submit Button */}
             <button 
               type="submit" 
-              className={styles.submitButton}
+              className={`${styles.submitButton} btn btn-primary`}
               disabled={isSubmitting}
             >
-              {isSubmitting ? '送信中...' : '送信'}
+              <span className="btn__label">{isSubmitting ? '送信中...' : '送信'}</span>
             </button>
           </form>
         </div>

@@ -413,17 +413,13 @@
   height: 46px;
   margin: 0 auto;
   border-radius: 23px;
-  background: var(--cococo-black);
-  color: var(--color-white);
   font-weight: 700;
   font-size: 16px;
   letter-spacing: 0.8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
-  overflow: hidden;
-  transition: all 0.3s;
+  border: none;
   
   @include sp {
     width: px-to-vw(220);
@@ -433,14 +429,18 @@
     letter-spacing: px-to-vw(0.8);
   }
   
-  &:hover:not(:disabled) {
-    background: var(--cococo-green);
-    opacity: 0.8;
-  }
-  
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+  }
+
+  // disabledでも:hoverが当たってスライド演出が動かないように抑制
+  &:disabled:hover::before {
+    transform: translateX(-110%);
+  }
+
+  &:disabled:hover :global(.btn__label) {
+    transform: translateX(0);
   }
 }
 
@@ -594,24 +594,13 @@
   width: 220px;
   height: 46px;
   border-radius: 23px;
-  border: 1px solid var(--cococo-black);
-  background: var(--color-white);
-  color: var(--cococo-black);
   font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s;
   
   @include sp {
     width: px-to-vw(220);
     height: px-to-vw(46);
     border-radius: px-to-vw(23);
     font-size: px-to-vw(16);
-  }
-  
-  &:hover {
-    background: #d2f4e8;
   }
 }
 

@@ -8,6 +8,7 @@ interface Props {
 }
 
 import bgSpMenu from '../../assets/common/bg_spmenu.png';
+import ButtonLink from '../common/ButtonLink.astro';
 
 const { 
   siteName = 'cococo',
@@ -40,14 +41,14 @@ const {
           
           {/* SP Menu content wrapper */}
           <div class="sp-menu-actions">
-            <a href="https://app.spirinc.com/t/ewZKRiZdk5G5XXDbF0Hnk/as/k-bsUmfbm0ftumkwncR1U/confirm" class="btn btn-primary">無料相談する</a>
-            <a href="/contact?purpose=material" class="btn btn-outline">資料請求</a>
+            <ButtonLink href="https://app.spirinc.com/t/ewZKRiZdk5G5XXDbF0Hnk/as/k-bsUmfbm0ftumkwncR1U/confirm" variant="primary" target="_blank">無料相談する</ButtonLink>
+            <ButtonLink href="/contact?purpose=material" variant="outline">資料請求</ButtonLink>
           </div>
         </nav>
 
         <div class="header-actions" data-header-actions>
-          <a href="/contact?purpose=material" class="btn btn-outline">資料請求</a>
-          <a href="https://app.spirinc.com/t/ewZKRiZdk5G5XXDbF0Hnk/as/k-bsUmfbm0ftumkwncR1U/confirm" class="btn btn-primary">無料相談する</a>
+          <ButtonLink href="/contact?purpose=material" variant="outline">資料請求</ButtonLink>
+          <ButtonLink href="https://app.spirinc.com/t/ewZKRiZdk5G5XXDbF0Hnk/as/k-bsUmfbm0ftumkwncR1U/confirm" variant="primary" target="_blank">無料相談する</ButtonLink>
         </div>
 
         <button class="header-toggle" aria-label="メニューを開く" aria-expanded="false" id="menu-toggle">
@@ -310,7 +311,8 @@ const {
     }
   }
 
-  .btn {
+  .header-actions :global(.btn),
+  .sp-menu-actions :global(.btn) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -343,27 +345,19 @@ const {
     }
   }
 
-  .btn-outline {
+  .header-actions :global(.btn-outline),
+  .sp-menu-actions :global(.btn-outline) {
     color: #000;
     background-color: transparent;
     border: 1px solid #000;
-
-    &:hover {
-      background-color: rgba(0,0,0,0.05);
-    }
   }
 
-  .btn-primary {
+  .header-actions :global(.btn-primary),
+  .sp-menu-actions :global(.btn-primary) {
     color: #ffffff;
     background-color: #0c0c0c;
-    border: 1px solid #0c0c0c;
+    border: none;
     letter-spacing: 0.75px;
-
-    &:hover {
-      background-color: #000000;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    }
   }
 
   .header-toggle {

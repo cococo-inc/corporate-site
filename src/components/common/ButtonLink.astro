@@ -1,0 +1,42 @@
+---
+type Variant = 'primary' | 'secondary' | 'outline';
+
+interface Props {
+  href: string;
+  variant?: Variant;
+  class?: string;
+  target?: string;
+  rel?: string;
+  ariaLabel?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  class: className,
+  target,
+  rel,
+  ariaLabel,
+} = Astro.props;
+
+const variantClass =
+  variant === 'primary'
+    ? 'btn-primary'
+    : variant === 'secondary'
+      ? 'btn-secondary'
+      : 'btn-outline';
+
+const computedRel = target === '_blank' ? (rel ?? 'noopener noreferrer') : rel;
+---
+
+<a
+  href={href}
+  class:list={['btn', variantClass, className]}
+  target={target}
+  rel={computedRel}
+  aria-label={ariaLabel}
+>
+  <span class="btn__label"><slot /></span>
+</a>
+
+

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import imgTopSymbol from '../../assets/top/img_top_symbol.png';
+import ButtonLink from '../common/ButtonLink.astro';
 ---
 
 <section class="hero-content">
@@ -10,8 +11,8 @@ import imgTopSymbol from '../../assets/top/img_top_symbol.png';
 			デジタルエージェンシー</h1>
 		<p class="hero-content__description">テクノロジーを​軸に、​<br class="sp-only">体験と​ビジネスの​両面から​事業に​伴走します。​</p>
 		<div class="hero-content__buttons">
-			<a href="https://app.spirinc.com/t/ewZKRiZdk5G5XXDbF0Hnk/as/k-bsUmfbm0ftumkwncR1U/confirm" class="btn btn-primary">無料相談する​</a>
-			<a href="/contact?purpose=material" class="btn btn-secondary">資料請求</a>
+			<ButtonLink href="https://app.spirinc.com/t/ewZKRiZdk5G5XXDbF0Hnk/as/k-bsUmfbm0ftumkwncR1U/confirm" variant="primary" target="_blank">無料相談する​</ButtonLink>
+			<ButtonLink href="/contact?purpose=material" variant="secondary">資料請求</ButtonLink>
 		</div>
 	</div>
 	<div class="hero-content__bg">
@@ -242,7 +243,7 @@ import imgTopSymbol from '../../assets/top/img_top_symbol.png';
 		}
 	}
 
-	.hero-content__buttons .btn {
+	.hero-content__buttons :global(.btn) {
 		width: 220px;
 		height: 46px;
 		border-radius: 23px;
@@ -267,7 +268,7 @@ import imgTopSymbol from '../../assets/top/img_top_symbol.png';
 		}
 	}
 
-	.hero-content__buttons .btn-primary {
+	.hero-content__buttons :global(.btn-primary) {
 		background-color: var(--cococo-black, #0c0c0c);
 		color: white;
 		letter-spacing: 0.8px;
@@ -278,18 +279,17 @@ import imgTopSymbol from '../../assets/top/img_top_symbol.png';
 		}
 	}
 
-	.hero-content__buttons .btn-primary:hover {
-		opacity: 0.9;
+	.hero-content__buttons :global(.btn-primary:hover) {
+		/* hoverはグローバルの .btn を使用（_global.scss） */
 	}
 
-	.hero-content__buttons .btn-secondary {
+	.hero-content__buttons :global(.btn-secondary) {
 		background-color: #ffffff;
 		color: var(--cococo-black, #0c0c0c);
 		border: 1px solid var(--cococo-black, #0c0c0c);
 	}
 
-	.hero-content__buttons .btn-secondary:hover {
-		background-color: var(--cococo-black, #0c0c0c);
-		color: white;
+	.hero-content__buttons :global(.btn-secondary:hover) {
+		/* hoverはグローバルの .btn を使用（_global.scss） */
 	}
 </style>
