@@ -121,9 +121,22 @@ const structuredData = {
 			</script>
 		)}
 
-		{/* フォントはJSで完全遅延読み込み（LCP最優先） */}
+		{/* Google Fonts (非同期読み込み: media="print" onload="this.media='all'") */}
+		{/* これによりレンダリングブロックを防ぎつつ、HTMLパースと並行してダウンロードを開始する */}
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link 
+			href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Noto+Sans+JP:wght@400;700&display=swap" 
+			rel="stylesheet"
+			media="print"
+			onload="this.media='all'"
+		>
+		<noscript>
+			<link 
+				href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Noto+Sans+JP:wght@400;700&display=swap" 
+				rel="stylesheet"
+			>
+		</noscript>
 	</head>
 	<body>
 		{backgroundPc && backgroundSp && (
@@ -154,20 +167,7 @@ const structuredData = {
 		<Footer />
 
 		<script>
-			// フォントを完全に遅延読み込みしてLCP（初期表示）を阻害させない
-			// loadイベント（ページ読み込み完了）後にGoogle Fontsを取得
-			const loadFonts = () => {
-				const link = document.createElement('link');
-				link.href = 'https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Noto+Sans+JP:wght@400;700&display=swap';
-				link.rel = 'stylesheet';
-				document.head.appendChild(link);
-			};
-
-			if (document.readyState === 'complete') {
-				loadFonts();
-			} else {
-				window.addEventListener('load', loadFonts);
-			}
+			// フォントロードスクリプトは不要になったため削除
 
 			const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
 			let lenis: any = null;
