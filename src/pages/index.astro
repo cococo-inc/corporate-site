@@ -27,7 +27,12 @@ const optimizedImageSp = await getImage({
 });
 ---
 
-<Layout backgroundPc={optimizedImagePc.src} backgroundSp={optimizedImageSp.src}>
+<Layout
+	title="株式会社cococo | IT×UXで伴走するデジタルエージェンシー"
+	description="株式会社cococoは、IT×UXで構想整理から開発・運用まで伴走するデジタルエージェンシー。Webアプリ/EC/新規サービス/AI導入を支援します。"
+	backgroundPc={optimizedImagePc.src}
+	backgroundSp={optimizedImageSp.src}
+>
 	<div class="home-container">
 		<!-- Hero + Services: 共通背景のセクション -->
 		<HeroContent />

@@ -30,6 +30,55 @@ const {
 	isHeaderFixed = true,
 	isHeaderSimple = false
 } = Astro.props;
+
+// canonical はクエリ/ハッシュを含めず、末尾スラッシュの揺れも統一する（root以外は末尾/を落とす）
+const canonicalPathname =
+	Astro.url.pathname !== '/' && Astro.url.pathname.endsWith('/')
+		? Astro.url.pathname.slice(0, -1)
+		: Astro.url.pathname;
+const canonicalUrl = Astro.site ? new URL(canonicalPathname, Astro.site).toString() : undefined;
+
+// OGP画像はSNSで安定させるため、site がある場合は絶対URL化（外部URLでも問題なし）
+const ogImageUrl = Astro.site ? new URL(image, Astro.site).toString() : image;
+const siteNameMeta = "株式会社cococo";
+
+// 構造化データ（JSON-LD）
+const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : undefined;
+const organizationId = siteOrigin ? `${siteOrigin}/#organization` : undefined;
+const websiteId = siteOrigin ? `${siteOrigin}/#website` : undefined;
+const webpageId = canonicalUrl ? `${canonicalUrl}#webpage` : undefined;
+const logoUrl = siteOrigin ? `${siteOrigin}/logo.svg` : "/logo.svg";
+
+const structuredData = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "Organization",
+			"@id": organizationId,
+			name: siteNameMeta,
+			url: siteOrigin,
+			logo: logoUrl,
+		},
+		{
+			"@type": "WebSite",
+			"@id": websiteId,
+			url: siteOrigin,
+			name: siteNameMeta,
+			publisher: organizationId ? { "@id": organizationId } : undefined,
+			inLanguage: "ja-JP",
+		},
+		{
+			"@type": "WebPage",
+			"@id": webpageId,
+			url: canonicalUrl,
+			name: title,
+			description,
+			isPartOf: websiteId ? { "@id": websiteId } : undefined,
+			about: organizationId ? { "@id": organizationId } : undefined,
+			inLanguage: "ja-JP",
+		},
+	].filter(Boolean),
+};
 ---
 
 <!doctype html>
@@ -42,15 +91,26 @@ const {
 		<title>{title}</title>
 		<meta name="description" content={description} />
 
+		{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+		<meta property="og:locale" content="ja_JP" />
+		<meta property="og:site_name" content={siteNameMeta} />
+		{canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
-		<meta property="og:image" content={image} />
+		<meta property="og:image" content={ogImageUrl} />
 		
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
-		<meta name="twitter:image" content={image} />
+		<meta name="twitter:image" content={ogImageUrl} />
+
+		{siteOrigin && canonicalUrl && (
+			<script type="application/ld+json">
+				{JSON.stringify(structuredData)}
+			</script>
+		)}
 
 		{/* Noto Sans JPのプリロード (よく使われるサブセットのみ) */}
 		<link rel="preload" href="/fonts/noto-sans-jp-400.woff2" as="font" type="font/woff2" crossorigin />
