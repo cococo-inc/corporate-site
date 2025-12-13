@@ -1,7 +1,7 @@
 ---
 import '@fontsource/libre-baskerville/400.css';
 import '@fontsource/noto-sans-jp/400.css';
-import '@fontsource/noto-sans-jp/700.css';
+// import '@fontsource/noto-sans-jp/700.css'; // 遅延読み込みに変更してLCPを高速化
 
 // グローバルSCSSをインポート
 import '../styles/_global.scss';
@@ -152,6 +152,18 @@ const structuredData = {
 		<Footer />
 
 		<script>
+			// Noto Sans JP 700 (Bold) を遅延読み込みして初期ロード（LCP）を高速化
+			// requestIdleCallback でブラウザが暇な時に読み込む
+			const loadFonts = () => {
+				import('@fontsource/noto-sans-jp/700.css');
+			};
+
+			if (typeof (window as any).requestIdleCallback === 'function') {
+				(window as any).requestIdleCallback(loadFonts, { timeout: 3000 });
+			} else {
+				window.addEventListener('load', () => setTimeout(loadFonts, 1000), { once: true });
+			}
+
 			const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
 			let lenis: any = null;
 
