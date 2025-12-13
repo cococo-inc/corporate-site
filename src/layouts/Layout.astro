@@ -1,6 +1,5 @@
 ---
 import '@fontsource/libre-baskerville/400.css';
-import '@fontsource/libre-baskerville/700.css';
 import '@fontsource/noto-sans-jp/400.css';
 import '@fontsource/noto-sans-jp/700.css';
 
@@ -186,6 +185,22 @@ const structuredData = {
 
 				// グローバルにlenisインスタンスを公開（他のスクリプトから使用可能にする）
 				(window as any).lenis = lenis;
+
+				// 初期化完了後にハッシュスクロールを実行（ロード直後のリフロー回避）
+				if (window.location.hash) {
+					const hash = window.location.hash;
+					const target = document.querySelector(hash) as HTMLElement;
+					if (target) {
+						// 少し遅延させてからスクロール実行
+						setTimeout(() => {
+							const headerHeight = getHeaderHeight();
+							lenis.scrollTo(target, {
+								offset: -headerHeight,
+								duration: 1.2,
+							});
+						}, 100);
+					}
+				}
 				};
 
 				start().catch(() => {
@@ -231,28 +246,6 @@ const structuredData = {
 					}
 				});
 			});
-
-			// ページ読み込み時にハッシュがある場合はスクロール
-			if (window.location.hash) {
-				const hash = window.location.hash;
-				const target = document.querySelector(hash) as HTMLElement;
-				if (target) {
-					// Lenisが使えるならLenis、なければネイティブでスクロール
-					setTimeout(() => {
-						const headerHeight = getHeaderHeight();
-						if ((window as any).lenis) {
-							(window as any).lenis.scrollTo(target, {
-								offset: -headerHeight,
-								duration: 1.2,
-							});
-						} else {
-							// ざっくりヘッダー分オフセットしてスクロール
-							const y = target.getBoundingClientRect().top + window.scrollY - headerHeight;
-							window.scrollTo({ top: y, behavior: 'auto' });
-						}
-					}, 100);
-				}
-			}
 		</script>
 	</body>
 </html>
