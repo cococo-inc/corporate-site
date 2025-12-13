@@ -78,6 +78,15 @@ const structuredData = {
 		},
 	].filter(Boolean),
 };
+
+// Google Fonts（初期表示の文字だけ先に最小セットを読み、フルはアイドルで後追い）
+const googleFontsBase = 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700';
+const googleFontsDisplay = 'swap';
+// TOPのファーストビュー周辺で使う文字を中心に（不足時は後段のフル読み込みで補完）
+const minimalFontText =
+	'株式会社cococoIT×UXで伴走するデジタルエージェンシー顧客と共に考え体験と成果をつくるテクノロジーを軸に体験とビジネスの両面から事業に伴走します無料相談する資料請求会社概要お問い合わせ個人情報保護方針';
+const googleFontsMinimalHref = `${googleFontsBase}&display=${googleFontsDisplay}&text=${encodeURIComponent(minimalFontText)}`;
+const googleFontsFullHref = `${googleFontsBase}&display=${googleFontsDisplay}`;
 ---
 
 <!doctype html>
@@ -114,10 +123,38 @@ const structuredData = {
 		{/* Google Fonts（Noto Sans JPはunicode-rangeで分割配信されるため、巨大woff2の直読みより軽くなりやすい） */}
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		{/* render-blocking を避ける（Lighthouseの“critical request chain”/“render-blocking resources”対策） */}
 		<link
-			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap"
+			rel="preload"
+			as="style"
+			href={googleFontsMinimalHref}
+			onload="this.onload=null;this.rel='stylesheet'"
 		/>
+		<script is:inline>
+			{`(() => {
+  const href = ${JSON.stringify(googleFontsFullHref)};
+  const loadFull = () => {
+    if (document.querySelector('link[data-fonts-full]')) return;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = href;
+    link.setAttribute('data-fonts-full', 'true');
+    document.head.appendChild(link);
+  };
+  if ('requestIdleCallback' in window) {
+    // 多少遅くても良いので、初期描画(LCP)より後に回す
+    window.requestIdleCallback(loadFull, { timeout: 2500 });
+  } else {
+    window.addEventListener('load', () => setTimeout(loadFull, 1200), { once: true });
+  }
+})();`}
+		</script>
+		<noscript>
+			<link
+				rel="stylesheet"
+				href={googleFontsFullHref}
+			/>
+		</noscript>
 	</head>
 	<body>
 		{backgroundPc && backgroundSp && (
@@ -143,26 +180,41 @@ const structuredData = {
 
 		<script>
 			import Lenis from 'lenis';
-			
-			// Lenisの初期化
-			const lenis = new Lenis({
-				duration: 1.2,
-				easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-				orientation: 'vertical',
-				gestureOrientation: 'vertical',
-				smoothWheel: true,
-				wheelMultiplier: 1,
-				touchMultiplier: 2,
-				infinite: false,
-			});
+			const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
+			let lenis: any = null;
 
-			// requestAnimationFrameでLenisを更新
-			function raf(time: number) {
-				lenis.raf(time);
+			const initLenis = () => {
+				// Lenisの初期化（初期描画後に回してCPU負荷/TBTを抑える）
+				lenis = new Lenis({
+					duration: 1.2,
+					easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+					orientation: 'vertical',
+					gestureOrientation: 'vertical',
+					smoothWheel: true,
+					wheelMultiplier: 1,
+					touchMultiplier: 2,
+					infinite: false,
+				});
+
+				// requestAnimationFrameでLenisを更新
+				function raf(time: number) {
+					lenis.raf(time);
+					requestAnimationFrame(raf);
+				}
 				requestAnimationFrame(raf);
-			}
 
-			requestAnimationFrame(raf);
+				// グローバルにlenisインスタンスを公開（他のスクリプトから使用可能にする）
+				(window as any).lenis = lenis;
+			};
+
+			if (!prefersReducedMotion) {
+				const ric = (window as any).requestIdleCallback as undefined | ((cb: () => void, opts?: { timeout?: number }) => void);
+				if (typeof ric === 'function') {
+					ric(initLenis, { timeout: 2500 });
+				} else {
+					window.addEventListener('load', () => setTimeout(initLenis, 0), { once: true });
+				}
+			}
 
 			// ヘッダーの高さを取得する関数
 			const getHeaderHeight = () => {
@@ -177,13 +229,15 @@ const structuredData = {
 			// リンクのスムーススクロールを有効化
 			document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 				anchor.addEventListener('click', function (e) {
+					// Lenisがまだ初期化されていない/無効化されている場合はネイティブ挙動に任せる
+					if (!(window as any).lenis) return;
 					const href = (anchor as HTMLAnchorElement).getAttribute('href');
 					if (href && href !== '#') {
 						e.preventDefault();
 						const target = document.querySelector(href) as HTMLElement;
 						if (target) {
 							const headerHeight = getHeaderHeight();
-							lenis.scrollTo(target, {
+							(window as any).lenis.scrollTo(target, {
 								offset: -headerHeight,
 								duration: 1.2,
 							});
@@ -192,21 +246,24 @@ const structuredData = {
 				});
 			});
 
-			// グローバルにlenisインスタンスを公開（他のスクリプトから使用可能にする）
-			(window as any).lenis = lenis;
-
 			// ページ読み込み時にハッシュがある場合はスクロール
 			if (window.location.hash) {
 				const hash = window.location.hash;
 				const target = document.querySelector(hash) as HTMLElement;
 				if (target) {
-					// Lenisが初期化されるまで少し待つ
+					// Lenisが使えるならLenis、なければネイティブでスクロール
 					setTimeout(() => {
 						const headerHeight = getHeaderHeight();
-						lenis.scrollTo(target, {
-							offset: -headerHeight,
-							duration: 1.2,
-						});
+						if ((window as any).lenis) {
+							(window as any).lenis.scrollTo(target, {
+								offset: -headerHeight,
+								duration: 1.2,
+							});
+						} else {
+							// ざっくりヘッダー分オフセットしてスクロール
+							const y = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+							window.scrollTo({ top: y, behavior: 'auto' });
+						}
 					}, 100);
 				}
 			}
