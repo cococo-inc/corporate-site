@@ -1,0 +1,14 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# 本番（production）は認証なしのヘッダーを採用
+[context.production]
+  command = "npm run build && cp ./custom-headers/_prodHeaders ./dist/_headers"
+
+# develop / stg は認証ありのヘッダーを採用
+[context.develop]
+  command = "npm run build && cp ./custom-headers/_stagingHeaders ./dist/_headers"
+
+[context.stg]
+  command = "npm run build && cp ./custom-headers/_stagingHeaders ./dist/_headers"
