@@ -174,9 +174,9 @@ export default function ContactSection({ children }: ContactSectionProps) {
                   ご確認いただけます。<br className={styles.uSpOnly}/>ぜひご覧ください。
                 </p>
                 <a
-                  href="/pdf/cococo_会社紹介資料_202510.pdf"
+                  href="/pdf/cococo_サービス概要資料.pdf"
                   className={`${styles.downloadButton} btn btn-secondary`}
-                  download="cococo_会社紹介資料_202510.pdf"
+                  download="cococo_サービス概要資料.pdf"
                 >
                   <span className="btn__label">ダウンロード</span>
                 </a>
