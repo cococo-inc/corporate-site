@@ -149,12 +149,17 @@
 		line-height: 1.6;
 		letter-spacing: 0.42px;
 		color: var(--cococo-black, #0c0c0c);
-		text-decoration: underline;
-		text-underline-position: from-font;
-
+		text-decoration: none;
+		transition: opacity 0.3s ease;
+		
 		@include sp {
 			font-size: px-to-vw(14);
 			letter-spacing: px-to-vw(0.42);
+		}
+
+		&:hover {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
 		}
 	}
 

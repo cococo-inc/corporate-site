@@ -394,12 +394,7 @@
   }
   
   a {
-    text-decoration: underline;
     cursor: pointer;
-    
-    &:hover {
-      text-decoration: none;
-    }
   }
 
   .required {
@@ -420,6 +415,11 @@
   align-items: center;
   justify-content: center;
   border: none;
+  text-decoration: none;
+  
+  &:hover {
+    text-decoration: none;
+  }
   
   @include sp {
     width: px-to-vw(220);

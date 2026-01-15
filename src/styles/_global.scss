@@ -75,6 +75,12 @@ ol {
 a {
   text-decoration: none;
   color: inherit;
+  transition: opacity 0.3s ease;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
 }
 
 /* 画像の表示 */
@@ -177,6 +183,10 @@ body {
     transform var(--transition-base),
     box-shadow var(--transition-base),
     opacity var(--transition-base);
+
+  &:hover {
+    text-decoration: none;
+  }
 }
 
 .btn__label {
