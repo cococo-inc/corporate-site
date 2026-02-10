@@ -1,0 +1,261 @@
+---
+import { getImage } from "astro:assets";
+import PhilosophyItem from './PhilosophyItem.astro';
+
+import diagramPcImage from '../../assets/top/img_feature_01_pc.png';
+import diagramSpImage from '../../assets/top/img_feature_01_sp.png';
+import bgOfficePc from '../../assets/company/bg_office_pc.png';
+import bgOfficeSp from '../../assets/company/bg_office_sp.png';
+
+const optimizedDiagramPc = await getImage({
+    src: diagramPcImage,
+    format: 'webp',
+    quality: 80,
+});
+
+const optimizedDiagramSp = await getImage({
+    src: diagramSpImage,
+    format: 'webp',
+    quality: 80,
+});
+
+const optimizedBgOfficePc = await getImage({
+    src: bgOfficePc,
+    format: 'webp',
+    quality: 80,
+});
+
+const optimizedBgOfficeSp = await getImage({
+    src: bgOfficeSp,
+    format: 'webp',
+    quality: 80,
+});
+---
+
+<section id="philosophy" class="philosophy-section">
+    <div class="l-section__container philosophy-section__inner">
+        
+        {/* 01. Vision */}
+        <PhilosophyItem 
+            label="Vision" 
+            subLabel="cococoが実現したい未来像"
+            title="多様な知をつないで<br class='u-sp-only'>創造する人が、<br>あたりまえになる社会へ"
+        >
+            <div class="philosophy-item__text-stack">
+                <div class="philosophy-item__text-block">
+                    <p>これまでの社会では、ひとつの専門性を磨き、その道を極めることが尊ばれてきました。</p>
+                    <p>しかし、変化が激しく複雑さを増すいまの時代においては、<br class="u-pc-only">事業の意図を理解し、構想と実装を行き来しながら成果をつくる力が求められています。</p>
+                </div>
+                <div class="philosophy-item__text-block">
+                    <p>領域を越えて知をつなぎ、事業の前進に貢献できる人こそが、<br class="u-pc-only">これからの創造をリードする存在になると、私たちは考えています。</p>
+                </div>
+                <div class="philosophy-item__text-block">
+                    <p>cococoは、そんな「事業に向かって考え、動けるクリエイター」が<br class="u-pc-only">社会のあたりまえになる未来を目指しています。</p>
+                </div>
+            </div>
+        </PhilosophyItem>
+
+        {/* 02. Mission */}
+        <PhilosophyItem 
+            label="Mission" 
+            subLabel="cococoはどのような組織を目指すか？"
+            title="顧客と共に考え、<br>体験と成果をつくる<br class='u-sp-only'>デジタルパートナー"
+        >
+            <div class="philosophy-item__text-stack">
+               <div class="philosophy-item__text-block">
+                    <p>私たちは、お客様と共に考え、課題の本質を見極めながら、<br class="u-pc-only">技術とデザインの力でより良い体験とのかな成果をつくっていきます。</p>
+                </div>
+                <div class="philosophy-item__text-block">
+                    <p>私たちが重視するのは、技術や美術（見た目）の斬新さや派手さではなく、<br class="u-pc-only">それが人や事業にもたらす意味と成果です。</p>
+                    <p>「つくること」を目的化せず、「変化や価値を生み出すこと」を局的に据える。</p>
+                </div>
+                <div class="philosophy-item__text-block">
+                    <p>お客様の挑戦に併走しながら、<br class="u-pc-only">体験と成果を積み重ねるデジタルパートナーでありたいと考えています。</p>
+                </div>
+            </div>
+            <div class="philosophy-diagram">
+                <picture>
+                    <source 
+                        media="(max-width: 767px)"
+                        srcset={optimizedDiagramSp.src}
+                    />
+                    <img
+                        src={optimizedDiagramPc.src}
+                        alt="提供価値の図解"
+                        {...optimizedDiagramPc.attributes}
+                        decoding="async"
+                        loading="lazy"
+                    />
+                </picture>
+            </div>
+        </PhilosophyItem>
+
+        {/* 03. Value */}
+        <PhilosophyItem 
+            label="Value" 
+            subLabel="cococoが大切にしていきたい価値観"
+            title="" 
+        >
+            <div class="value-list">
+                <div class="value-item">
+                    <h4 class="value-item__title">受け止める姿勢</h4>
+                    <p class="value-item__text">人の話をしっかり聞き、相手の考えや背景を理解しようとする姿勢</p>
+                </div>
+                <div class="value-item">
+                    <h4 class="value-item__title">答えを急がず、考え続ける</h4>
+                    <p class="value-item__text">人はすぐ答えを求めたくなるもの。<br class="u-pc-only">その衝動に抗い、短絡的な結論に逃げずに考え続ける姿勢</p>
+                </div>
+                <div class="value-item">
+                    <h4 class="value-item__title">知的好奇心にまっすぐに</h4>
+                    <p class="value-item__text">知を楽しむ力を養う。書籍だけで無く、色んな体験をする。<br class="u-pc-only">いろんな事を知ることで、相手の立場に立てる</p>
+                </div>
+                <div class="value-item">
+                    <h4 class="value-item__title">細かいことにこだわり、試す</h4>
+                    <p class="value-item__text">人の能力は大差ない。派手なアイデアに惑わされず<br class="u-pc-only">細部にこだわり、試し、磨き続ける量が差を生む</p>
+                </div>
+            </div>
+        </PhilosophyItem>
+    </div>
+
+    {/* 境界の画像 */}
+    <div class="philosophy-section__border-image">
+        <picture>
+            <source 
+                media="(max-width: 767px)" 
+                srcset={optimizedBgOfficeSp.src}
+            />
+            <img 
+                src={optimizedBgOfficePc.src} 
+                alt="オフィス風景" 
+                {...optimizedBgOfficePc.attributes}
+                decoding="async"
+                loading="lazy"
+            />
+        </picture>
+    </div>
+</section>
+
+<style lang="scss">
+    @use '../../styles/mixins' as *;
+
+    .philosophy-section {
+        width: 100%;
+        margin-top: 120px;
+
+        @include sp {
+            margin-top: px-to-vw(60);
+        }
+
+        &__inner {
+            width: 100%;
+            max-width: 1092px; 
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 140px; 
+
+            @include sp {
+                padding: 0 px-to-vw(18);
+                gap: px-to-vw(100);
+            }
+
+            :global(.philosophy-item:nth-of-type(2)) {
+
+                :global(.philosophy-item__title) {
+                    font-size: 42px;
+
+                    @include sp {
+                        height: px-to-vw(126); 
+                        font-size: px-to-vw(28);
+                    }
+                }
+
+                :global(.philosophy-item__header-group) {
+                    gap: 20px;
+
+                    @include sp {
+                        gap: px-to-vw(32);
+                    }
+                }
+            }
+        }
+
+        &__border-image {
+            width: 100%;
+            margin-top: 120px;
+
+            @include sp {
+               margin-top: px-to-vw(100);
+            }
+
+            img {
+                width: 100%;
+                height: auto;
+                display: block;
+                object-fit: cover;
+                aspect-ratio: 1440 / 300; 
+
+                @include sp {
+                    aspect-ratio: 375 / 180; 
+                }
+            }
+        }
+    }
+
+    .philosophy-diagram {
+        width: 100%;
+        max-width: 454px;
+        margin: 0 auto;
+        aspect-ratio: 454 / 426;
+
+        @include sp {
+            max-width: px-to-vw(339);
+            aspect-ratio: 339 / 318;
+        }
+
+        img { 
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    }
+
+    .value-list {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+
+        @include sp {
+            gap: px-to-vw(32);
+        }
+    }
+
+    .value-item {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        &__title { 
+            font-size: 24px; 
+            font-weight: 700; 
+            letter-spacing: 0.02em;
+            line-height: 2;
+
+            @include sp {
+                font-size: px-to-vw(20);
+                line-height: 1.5;
+            }
+        }
+
+        &__text { 
+            font-size: 16px; 
+            line-height: 1.8;
+
+            @include sp {
+                line-height: 2;
+            }
+        }
+    }
+</style>

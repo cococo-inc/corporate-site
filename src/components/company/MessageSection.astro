@@ -1,0 +1,191 @@
+---
+import SectionHeader from '../home/SectionHeader.astro';
+import { Image } from "astro:assets";
+import ceoImage from "../../assets/company/img_ceo-profile.png"; 
+---
+
+<section id="ceo-message" class="ceo-message-section">
+    <div class="l-section__container ceo-message-section__inner">
+        <SectionHeader
+			titleMain="CEO Message"
+			titleSub="代表メッセージ"
+			description={[]}
+		/>
+
+        <div class="ceo-message__container">
+            <div class="ceo-message__image">
+                <Image 
+                    src={ceoImage} 
+                    alt="代表取締役 矢島 揚大" 
+                    width={430} 
+                    height={330} 
+                />
+            </div>
+
+            <div class="ceo-message__content">
+                <div class="ceo-message__text-stack">
+                    <div class="ceo-message__text-block u-sp-merge">
+                        <p>仕事は、思い通りに進まないことのほうが多い。</p>
+                        <p>だからこそ、考え、試し、直しながら、<br>少しずつ形にしていく過程を大切にしています。</p>
+                    </div>
+                    <div class="ceo-message__text-block">
+                        <p>目に見えない細部にこそ、仕事の質は宿る。</p>
+                        <p class="u-sp-merge">違和感を見逃さず、意味を問い直し、磨き続ける。</p>
+                        <p class="u-sp-merge">その地道な積み重ねが、唯一信頼できる創造の形だと思います。</p>
+                    </div>
+                    <div class="ceo-message__text-block u-sp-merge">
+                        <p>効率や正解よりも、遊ぶ力を持ちたい。</p>
+                        <p>誰に求められたわけでもなく、<br class="u-pc-only">自分の内側から湧く好奇心で動けるかどうか。</p>
+                        <p>AIが多くを代替する時代に、人間に残るのは、<br class="u-pc-only">その“遊ぶ力”だと思います。</p>
+                    </div>
+                    <div class="ceo-message__text-block">
+                        <p>cococoは、その力を信じて、<br class="u-pc-only">考え、つくり、上手くいかずに悔しい思いをし、<br class="u-pc-only">その思いをバネに、行動し続けるチームでありたいと思います。</p>
+                    </div>
+                </div>
+                <div class="ceo-message__signature">
+                    <p class="ceo-message__position">代表取締役 CEO</p>
+                    <p class="ceo-message__name">
+                        矢島 揚大<span class="ceo-message__name-en"> / Akihiro Yajima</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style lang="scss">
+    @use '../../styles/mixins' as *;
+
+    .ceo-message-section {
+        width: 100%;
+
+        &__inner {
+            width: 100%;
+            max-width: 1092px; 
+            margin: 0 auto;
+            padding: 0 40px;
+
+            @include sp {
+                padding: 0 px-to-vw(18);
+            }
+        }
+
+        :global(.section-header) {
+            margin-bottom: 70px;
+
+            @include sp {
+                margin-bottom: px-to-vw(56);
+                flex-direction: column;
+                gap: px-to-vw(8);
+            }
+        }
+
+        :global(.section-header__title) {
+            gap: 16px;
+
+            @include sp {
+                gap: px-to-vw(8);
+            }   
+        }
+
+        :global(.section-header__title-main) {
+            white-space: nowrap;
+            font-size: 58px;
+
+            @include sp {
+                font-size: px-to-vw(40);
+            }   
+        }
+
+        :global(.section-header__description) {
+            display: none;
+        }
+
+        .ceo-message {
+            &__container {
+                display: flex;
+                align-items: flex-start;
+                gap: 64px;
+
+                @include sp {
+                    flex-direction: column;
+                    gap: px-to-vw(40);
+                }
+            }
+
+            &__image {
+                width: 430px;
+
+                img { 
+                    display: block;
+                    width: 100%;
+                    height: auto;
+                }
+
+                @include sp { 
+                    width: px-to-vw(339); 
+                    height: px-to-vw(260);
+                }
+            }
+
+            &__content {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 32px;
+            }
+
+            &__text-stack {
+                display: flex;
+                flex-direction: column;
+                gap: 32px;
+            }
+
+            &__text-block {
+                p {
+                    font-size: 16px;
+                    line-height: 1.8;
+                    margin: 0;
+
+                    @include sp { 
+                        line-height: 2;
+                    }
+                }
+
+                br.u-pc-only {
+                    display: block; // PCでは改行
+                    
+                    @include sp {
+                        display: none; // SPでは非表示にして1行に繋げる
+                    }
+                }
+
+                &.u-sp-merge,
+                p.u-sp-merge {
+                    @include sp {
+                        display: inline;
+
+                        p { 
+                            display: inline;
+                        }
+                    }
+                }
+            }
+
+            &__signature {
+                line-height: 1.35;
+                
+                .ceo-message__position {
+                    font-size: 14px;
+                    font-weight: bold;
+                    color: var(--cococo-gray, #5A5A5A);
+                }
+
+                .ceo-message__name {
+                    font-size: 16px;
+                    font-weight: 700;
+                }
+            }
+        }
+    }
+</style>

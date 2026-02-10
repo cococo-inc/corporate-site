@@ -1,0 +1,137 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+    title: string;
+    number: string;
+    href: string;
+    imageSrc?: any;
+}
+
+const { title, number, href, imageSrc } = Astro.props;
+
+const iconPc = "/externalLinks_pc.svg";
+const iconSp = "/externalLinks_sp.svg";
+---
+
+<article class="recruit-interview-card">
+    <a href={href} class="recruit-interview-card__link" target="_blank" rel="noopener noreferrer">
+        <div class="recruit-interview-card__image">
+            {imageSrc ? (
+                <Image 
+                    src={imageSrc}
+                    alt={title}
+                    width={316}
+                    widths={[316, 632]} /* 1倍と2倍を生成 */
+                    sizes="(max-width: 767px) 339px, 316px"
+                />
+            ) : (
+                <div class="recruit-interview-card__dummy">Image</div>
+            )}
+        </div>
+        <div class="recruit-interview-card__info">
+            <h4 class="recruit-interview-card__title">{title}</h4>
+            <div class="recruit-interview-card__number-row">
+                <p class="recruit-interview-card__number">{number}</p>
+                <img class="icon-external--pc" src={iconPc} alt="外部リンク" width="14" height="14" loading="lazy" />
+                <img class="icon-external--sp" src={iconSp} alt="外部リンク" width="16" height="16" loading="lazy" />
+            </div>
+        </div>
+    </a>
+</article>
+
+<style lang="scss">
+    @use '../../styles/mixins' as *;
+
+    .recruit-interview-card {
+        &__link {
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: opacity 0.3s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            
+            @media (any-hover: hover) {
+                &:hover {
+                    opacity: 0.8;
+
+                    .recruit-interview-card__image img {
+                        transform: scale(1.05);
+                    }
+                }
+            }
+
+            @include sp {
+                &:active {
+                    opacity: 0.7;
+                    .recruit-interview-card__image img {
+                        transform: scale(1.02);
+                    }
+                }
+            }
+        }
+
+        &__info {
+            line-height: 1.8;
+
+            @include sp {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px;
+                line-height: 1.6;
+            }
+        }
+
+        &__title {
+            font-weight: 700;
+            margin: 0;
+        }
+
+        &__number-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        &__number {
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .icon-external--pc {
+            display: block;
+
+            @include sp {
+                display: none;
+            }
+        }
+
+        .icon-external--sp {
+            display: none;
+            
+            @include sp {
+                display: block;
+            }
+        }
+
+        &__image {
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 316 / 180;
+
+            @include sp {
+                aspect-ratio: 339 / 193;
+            }
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.5s ease;
+            }
+        }
+    }
+</style>
