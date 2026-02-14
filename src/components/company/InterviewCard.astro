@@ -58,18 +58,18 @@ const iconSp = "/externalLinks_sp.svg";
                 &:hover {
                     opacity: 0.8;
 
-                    .recruit-interview-card__image img {
-                        transform: scale(1.05);
+                    .recruit-interview-card__image {
+                        transform: translateY(-3px);
+                        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
                     }
                 }
             }
 
             @include sp {
+                -webkit-tap-highlight-color: transparent;
+
                 &:active {
                     opacity: 0.7;
-                    .recruit-interview-card__image img {
-                        transform: scale(1.02);
-                    }
                 }
             }
         }
@@ -121,6 +121,7 @@ const iconSp = "/externalLinks_sp.svg";
             border-radius: 20px;
             overflow: hidden;
             aspect-ratio: 316 / 180;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
 
             @include sp {
                 aspect-ratio: 339 / 193;

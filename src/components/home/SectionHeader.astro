@@ -50,9 +50,10 @@ const spGapVw =
 		</div>
 	</div>
 	<div class="section-header__description">
-		{description.map((text) => (
-			<p set:html={formatTextWithBreaks(text)} />
-		))}
+			{description.map((text) => (
+				<p set:html={formatTextWithBreaks(text)} />
+			))}
+		<slot />
 	</div>
 </div>
 

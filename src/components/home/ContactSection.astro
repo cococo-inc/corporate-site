@@ -6,6 +6,8 @@ import ButtonLink from '../common/ButtonLink.astro';
 
 const optimizedBgPc = await getImage({ src: bgPc, format: 'webp' });
 const optimizedBgSp = await getImage({ src: bgSp, format: 'webp' });
+const iconPcWhite = "/externalLinks_pc_white.svg";
+const iconSpWhite = "/externalLinks_sp_white.svg";
 ---
 
 <section class="contact-section" data-bg-pc={optimizedBgPc.src} data-bg-sp={optimizedBgSp.src}>
@@ -31,6 +33,8 @@ const optimizedBgSp = await getImage({ src: bgSp, format: 'webp' });
 						target="_blank"
 					>
 						無料相談する
+						<img class="icon-external--pc" src={iconPcWhite} alt="外部リンク" width="14" height="14" loading="lazy" />
+            			<img class="icon-external--sp" src={iconSpWhite} alt="外部リンク" width="16" height="16" loading="lazy" />
 					</ButtonLink>
 					<ButtonLink href="/contact?purpose=material" variant="secondary" class="contact-section__button">
 						資料請求
@@ -90,7 +94,7 @@ const optimizedBgSp = await getImage({ src: bgSp, format: 'webp' });
 		position: relative;
 		width: calc(100% - 40px);
 		max-width: 1314px;
-		margin: 120px auto 0;
+		margin: 120px auto;
 		overflow: hidden;
 		padding: 120px 0;
 		background-image: var(--bg-pc);
@@ -105,7 +109,7 @@ const optimizedBgSp = await getImage({ src: bgSp, format: 'webp' });
 			background-image: var(--bg-sp);
 			background-position: center top;
 			border-radius: px-to-vw(40);
-			margin-top: px-to-vw(70);
+			margin: px-to-vw(70) auto px-to-vw(50);
 		}
 	}
 
@@ -255,6 +259,31 @@ const optimizedBgSp = await getImage({ src: bgSp, format: 'webp' });
 			height: px-to-vw(52);
 			border-radius: px-to-vw(30);
 			font-size: px-to-vw(18);
+		}
+	}
+
+	.contact-section__buttons :global(.btn-primary) {
+		:global(.btn__label) {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 4px;
+		}
+
+		.icon-external--pc {
+	        display: block;
+
+			@include sp { 
+				display: none;
+			}
+		}
+
+		.icon-external--sp {
+			display: none;
+
+			@include sp {
+				display: block;
+			}
 		}
 	}
 
