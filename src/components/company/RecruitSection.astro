@@ -1,0 +1,204 @@
+---
+import SectionHeader from '../home/SectionHeader.astro';
+import InterviewCard from './InterviewCard.astro';
+import { interviews } from '../../data/interviews.js';
+import { getImage } from "astro:assets";
+import wantedlyPc from "../../assets/company/img_wantedly_pc.png"; 
+import wantedlySp from "../../assets/company/img_wantedly_sp.png"; 
+
+const optimizedwantedlyPc = await getImage({
+    src: wantedlyPc,
+    format: 'webp',
+    quality: 80,
+});
+
+const optimizedwantedlySp = await getImage({
+    src: wantedlySp,
+    format: 'webp',
+    quality: 80,
+});
+---
+
+<section id="recruit" class="recruit-section">
+    <div class="l-section__container recruit-section__inner">
+        <SectionHeader 
+            titleMain="Recruit" 
+            titleSub="採用情報" 
+            description={[]}
+        />
+
+        <div class="recruit-section__container">
+            <div class="recruit-gap-item"></div>
+
+            {/* 応募要項 */}
+            <div class="recruit-block">
+                <div class="recruit-block__header">
+                    <h3 class="recruit-block__sub-title">応募要項</h3>
+                    <p class="recruit-block__text">募集要項や選考についてはこちらをご覧ください。</p>
+                </div>
+                <a href="https://www.wantedly.com/companies/cococo" target="_blank" class="recruit-wantedly-card">
+                    <picture>
+                        <source 
+                            media="(max-width: 767px)" 
+                            srcset={optimizedwantedlySp.src}
+                        />
+                        <img 
+                            src={optimizedwantedlyPc.src} 
+                            alt="wantedly 応募要項<"
+                            {...optimizedwantedlyPc.attributes} 
+                            decoding="async"
+                            loading="lazy"
+                        />
+                    </picture>
+                </a>
+            </div>
+
+            <div class="recruit-separator"></div>
+
+            {/* インタビュー */}
+            <div class="recruit-block">
+                <div class="recruit-block__header">
+                    <h3 class="recruit-block__sub-title">代表インタビュー</h3>
+                    <p class="recruit-block__text">会社や仕事に対する代表の考えを紹介します。</p>
+                </div>
+                <div class="recruit-interview-grid">
+                    {interviews.map((item) => <InterviewCard {...item} />)}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style lang="scss">
+    @use '../../styles/mixins' as *;
+
+    .recruit-section {
+        width: 100%;
+
+        &__inner {
+            width: 100%;
+            max-width: 1092px; 
+            margin: 0 auto;
+            padding: 0 40px;
+
+            @include sp {
+                padding: 0 px-to-vw(18);
+            }
+        }
+
+        &__container {
+            display: flex;
+            flex-direction: column;
+            gap: 70px;
+
+            @include sp {
+                gap: px-to-vw(56);
+            }
+        }
+    }
+
+    :global(.recruit-section .section-header) {
+        @include sp {
+            gap: 0 !important;
+        }
+    }
+
+    :global(.recruit-section .section-header__title) {
+        gap: 16px;
+
+        @include sp {
+            gap: px-to-vw(8);
+        }   
+    }
+
+    :global(.recruit-section .section-header__title-main) {
+        white-space: nowrap;
+        font-size: 58px;
+
+        @include sp {
+            font-size: px-to-vw(40);
+        }   
+    }
+
+    .recruit-block {
+        display: flex;
+        flex-direction: column;
+        gap: 56px;
+
+        @include sp {
+            gap: px-to-vw(32);
+        }
+
+        &__header {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+
+            @include sp {
+                gap: px-to-vw(8);
+            }
+        }
+
+        &__sub-title { 
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 2;
+            margin: 0;
+
+            @include sp {
+                line-height: 1.25
+            }
+        }
+
+        &__text { 
+            font-size: 16px;
+            line-height: 1.9;
+            margin: 0;
+
+            @include sp {
+                line-height: 2
+            }
+        }
+    }
+
+    .recruit-separator {
+        width: 100%;
+        height: 1px; 
+        background-color: #fff;
+    }
+
+    .recruit-wantedly-card {
+        max-width: 480px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+        img {
+            width: 100%;
+        }
+
+        @media (any-hover: hover) {
+            &:hover { 
+                transform: translateY(-3px);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            }
+        }
+
+        @include sp {
+            -webkit-tap-highlight-color: transparent;
+            
+            &:active {
+                opacity: 0.7;
+            }
+        }
+    }
+
+    .recruit-interview-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+        
+        @include sp { 
+            grid-template-columns: 1fr;
+            gap: px-to-vw(48);
+        }
+    }
+</style>

@@ -16,6 +16,9 @@ const {
   isFixed = true,
   isSimple = false
 } = Astro.props;
+
+const iconPcWhite = "/externalLinks_pc_white.svg";
+const iconSpWhite = "/externalLinks_sp_white.svg";
 ---
 
 <header class:list={['header', { 'header--static': !isFixed }]} data-header>
@@ -32,7 +35,13 @@ const {
         <nav class="header-nav" data-header-nav aria-label="メインナビゲーション" style={{ '--bg-sp-menu': `url(${bgSpMenu.src})` }}>
           <ul class="nav-list">
             <li class="nav-item">
-              <a href="/#company" class="nav-link" data-nav-company>会社概要</a>
+              <a href="/" class="nav-link">TOP</a>
+            </li>
+            <li class="nav-item">
+              <a href="/service" class="nav-link">サービス概要</a>
+            </li>
+            <li class="nav-item">
+              <a href="/company" class="nav-link">会社概要</a>
             </li>
             <li class="nav-item">
               <a href="/contact" class="nav-link">お問い合わせ</a>
@@ -41,14 +50,22 @@ const {
           
           {/* SP Menu content wrapper */}
           <div class="sp-menu-actions">
-            <ButtonLink href="https://app.spirinc.com/t/ewZKRiZdk5G5XXDbF0Hnk/as/k-bsUmfbm0ftumkwncR1U/confirm" variant="primary" target="_blank">無料相談する</ButtonLink>
+            <ButtonLink href="https://app.spirinc.com/t/ewZKRiZdk5G5XXDbF0Hnk/as/k-bsUmfbm0ftumkwncR1U/confirm" variant="primary" target="_blank">
+              無料相談する
+              <img class="icon-external--pc" src={iconPcWhite} alt="外部リンク" width="14" height="14" loading="lazy" />
+              <img class="icon-external--sp" src={iconSpWhite} alt="外部リンク" width="16" height="16" loading="lazy" />
+            </ButtonLink>
             <ButtonLink href="/contact?purpose=material" variant="outline">資料請求</ButtonLink>
           </div>
         </nav>
 
         <div class="header-actions" data-header-actions>
           <ButtonLink href="/contact?purpose=material" variant="outline">資料請求</ButtonLink>
-          <ButtonLink href="https://app.spirinc.com/t/ewZKRiZdk5G5XXDbF0Hnk/as/k-bsUmfbm0ftumkwncR1U/confirm" variant="primary" target="_blank">無料相談する</ButtonLink>
+          <ButtonLink href="https://app.spirinc.com/t/ewZKRiZdk5G5XXDbF0Hnk/as/k-bsUmfbm0ftumkwncR1U/confirm" variant="primary" target="_blank">
+            無料相談する
+            <img class="icon-external--pc" src={iconPcWhite} alt="外部リンク" width="14" height="14" loading="lazy" />
+            <img class="icon-external--sp" src={iconSpWhite} alt="外部リンク" width="16" height="16" loading="lazy" />
+          </ButtonLink>
         </div>
 
         <button class="header-toggle" aria-label="メニューを開く" aria-expanded="false" id="menu-toggle">
@@ -274,6 +291,7 @@ const {
 
     @include sp {
       font-size: px-to-vw(30);
+      line-height: 1.5;
       letter-spacing: px-to-vw(0.48);
       white-space: normal; // SP表示時は改行を許可
     }
@@ -290,8 +308,8 @@ const {
     @include sp {
       display: flex;
       flex-direction: column;
-      gap: px-to-vw(10);
-      margin-top: px-to-vw(32);
+      gap: px-to-vw(24);
+      margin-top: px-to-vw(64);
       width: px-to-vw(280);
     }
 
@@ -364,6 +382,29 @@ const {
     background-color: #0c0c0c;
     border: none;
     letter-spacing: 0.75px;
+
+    :global(.btn__label) {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 4px;
+		}
+
+		.icon-external--pc {
+	        display: block;
+
+			@include sp { 
+				display: none;
+			}
+		}
+
+		.icon-external--sp {
+			display: none;
+
+			@include sp {
+				display: block;
+			}
+		}
   }
 
   .header-toggle {
@@ -432,14 +473,16 @@ const {
           
           &:nth-child(1) { transition-delay: 0.1s; }
           &:nth-child(2) { transition-delay: 0.2s; }
+          &:nth-child(3) { transition-delay: 0.3s; }
+          &:nth-child(4) { transition-delay: 0.4s; }
         }
 
         .sp-menu-actions .btn {
           opacity: 1;
           transform: translateY(0);
           
-          &:nth-child(1) { transition-delay: 0.3s; }
-          &:nth-child(2) { transition-delay: 0.4s; }
+          &:nth-child(1) { transition-delay: 0.5s; }
+          &:nth-child(2) { transition-delay: 0.6s; }
         }
       }
     }

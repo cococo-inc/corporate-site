@@ -1,0 +1,52 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/common/PageHeader.astro';
+
+// 中身が未作成のため、一時的にコメントアウト
+// import ServiceAnchorNav from '../components/service/ServiceAnchorNav.astro';
+// import ServiceIntro from '../components/service/ServiceIntro.astro';
+// import ServiceDetailGroup from '../components/service/ServiceDetailGroup.astro'; 
+
+// import SupportGuide from '../components/service/SupportGuide.astro';
+// import Faq from '../components/service/Faq.astro';
+
+import ContactSection from '../components/home/ContactSection.astro'; 
+
+// import StickyBanner from '../components/service/StickyBanner.astro';
+
+import bgCompanyHero from '../assets/common/bg_pc-header.png';
+---
+
+<Layout 
+  title="サービス概要 | 株式会社cococo"
+  description=""
+  isHeaderFixed={false}
+  isHeaderSimple={false}
+>
+    <PageHeader 
+        titleMain="Our Services" 
+        titleSub="共に実現できること" 
+    />
+
+    {/* <ServiceAnchorNav /> */}
+
+    <div class="service-container">
+        <div class="service-container__inner">
+            <main class="service-main">
+                {/* <ServiceIntro />  */}
+                {/* <ServiceDetailGroup /> */}
+
+                <section class="support-section">
+                    {/* <SupportGuide />  */}
+                    {/* <Faq />  */}
+                    <ContactSection />         
+                </section>        
+            </main>
+
+            <aside class="service-sidebar">
+                {/* <StickyBanner /> */}
+            </aside>
+        </div>
+    </div>
+    
+</Layout>

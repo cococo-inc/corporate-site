@@ -37,18 +37,22 @@ import SectionHeader from './SectionHeader.astro';
 			</div>
 
 			<div class="company-list__row">
-				<dt class="company-list__term">本社所在地</dt>
-				<dd class="company-list__description">
-					〒141-0031<br>
-					東京都品川区西五反田8-2-12 7A
-				</dd>
-			</div>
-
-			<div class="company-list__row">
-				<dt class="company-list__term">ラボオフィス</dt>
-				<dd class="company-list__description">
-					〒151-0053<br>
-					東京都渋谷区代々木2-27-5 &プレイス代々木305
+				<dt class="company-list__term">住所</dt>
+				<dd class="company-list__description company-list__description--address">
+					<div class="company-list__address-group">
+						<p class="company-list__address-label">▼本社所在地</p>
+						<p class="company-list__address-text">
+							〒141-0031<br>
+							東京都品川区西五反田8-2-12 7A
+						</p>
+					</div>
+					<div class="company-list__address-group">
+						<p class="company-list__address-label">▼ラボオフィス</p>
+						<p class="company-list__address-text">
+							〒151-0053<br>
+							東京都渋谷区代々木2-27-5 &プレイス代々木305
+						</p>
+					</div>
 				</dd>
 			</div>
 
@@ -73,12 +77,6 @@ import SectionHeader from './SectionHeader.astro';
 
 	.company-section {
 		position: relative;
-        margin-top: 120px;
-		@include sp {
-			margin-top: px-to-vw(0);
-			padding-top: px-to-vw(80);
-			padding-bottom: px-to-vw(30);
-		}
 	}
 
 	.company-section__container {
@@ -95,10 +93,10 @@ import SectionHeader from './SectionHeader.astro';
 
 	/* SectionHeaderのmargin-bottomを設定 */
 	:global(.company-section .section-header) {
-		margin-bottom: 40px;
+		margin-bottom: 70px;
 
 		@include sp {
-			margin-bottom: px-to-vw(30);
+			margin-bottom: px-to-vw(56);
 			flex-direction: column;
 			gap: px-to-vw(8);
 		}
@@ -106,7 +104,7 @@ import SectionHeader from './SectionHeader.astro';
 
 	/* SectionHeaderのタイトルサイズ上書き */
 	:global(.company-section .section-header__title-main) {
-		font-size: 64px;
+		font-size: 58px;
 
 		@include sp {
 			font-size: px-to-vw(40);
@@ -120,6 +118,8 @@ import SectionHeader from './SectionHeader.astro';
 	
 	/* SP版でSectionHeaderの配置を調整 */
 	:global(.company-section .section-header__title) {
+		gap: 16px;
+
 		@include sp {
 			gap: px-to-vw(8);
 			width: 100%;
@@ -184,6 +184,16 @@ import SectionHeader from './SectionHeader.astro';
 		@include sp {
 			width: 100%;
 			font-size: px-to-vw(16);
+		}
+
+		&--address {
+			display: flex;
+			flex-direction: column;
+			gap: 5px; // 拠点間の余白
+
+			@include sp {
+				gap: px-to-vw(2);
+			}
 		}
 	}
 </style>

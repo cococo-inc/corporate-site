@@ -1,5 +1,6 @@
 ---
 import SectionHeader from './SectionHeader.astro';
+const iconArrow = "/icon_arrow.svg";
 ---
 
 <section class="services-section">
@@ -12,37 +13,76 @@ import SectionHeader from './SectionHeader.astro';
 				'解くべきテーマを​整理し、​UX設計から​運用保守まで​一貫した​体制で​並走。​',
 				'フェーズを​またいで​知見を​つなぎ、​目的に​最適な​アプローチで​共に​成果を​育てていきます。​'
 			]}
-		/>
+		>
+			{/* 詳しく見るボタン用のslotの中身 */}
+			<div class="services-section__link">
+				<a href="/service" class="services-section__moreLink">
+					詳しく見る
+					<span class="services-section__icon-circle">
+						<span class="services-section__arrow-window">
+							<img src="/icon_whiteArrow.svg" alt="" width="12" height="12" class="arrow-main" />
+							{/* 2枚目はPCの時だけ表示、またはPCの時だけ動かす */}
+							<img src="/icon_whiteArrow.svg" alt="" width="12" height="12" class="arrow-sub" aria-hidden="true" />
+						</span>
+					</span>
+				</a>
+			</div>
+		</SectionHeader>
+
 		<div class="services-list">
 			<div class="services-list__border-top"></div>
-			<div class="services-list__item">
+			<a href="/service" class="services-list__item">
 				<div class="services-list__content">
 					<span class="services-list__number">01</span>
-					<h3 class="services-list__title">Webアプリ・システム開発</h3>
+					<h3 class="services-list__title">Webアプリ・<br class="uSpOnly"/>システム開発</h3>
+					<div class="services-list__arrow">
+						<div class="services-list__arrow-window">
+							<img src={iconArrow} alt="矢印" width="79" height="64" class="arrow-main" />
+							<img src={iconArrow} alt="矢印" width="79" height="64" class="arrow-sub" aria-hidden="true" />
+						</div>
+					</div>
 				</div>
 				<div class="services-list__divider"></div>
-			</div>
-			<div class="services-list__item">
+			</a>
+			<a href="/service" class="services-list__item">
 				<div class="services-list__content">
 					<span class="services-list__number">02</span>
 					<h3 class="services-list__title">ECサイト制作</h3>
+					<div class="services-list__arrow">
+						<div class="services-list__arrow-window">
+							<img src={iconArrow} alt="矢印" width="79" height="64" class="arrow-main" />
+							<img src={iconArrow} alt="矢印" width="79" height="64" class="arrow-sub" aria-hidden="true" />
+						</div>
+					</div>
 				</div>
 				<div class="services-list__divider"></div>
-			</div>
-			<div class="services-list__item">
+			</a>
+			<a href="/service" class="services-list__item">
 				<div class="services-list__content">
 					<span class="services-list__number">03</span>
-					<h3 class="services-list__title">新規デジタルサービス開発</h3>
+					<h3 class="services-list__title">新規デジタルサービス<br class="uSpOnly"/>開発</h3>
+					<div class="services-list__arrow">
+						<div class="services-list__arrow-window">
+							<img src={iconArrow} alt="矢印" width="79" height="64" class="arrow-main" />
+							<img src={iconArrow} alt="矢印" width="79" height="64" class="arrow-sub" aria-hidden="true" />
+						</div>
+					</div>
 				</div>
 				<div class="services-list__divider"></div>
-			</div>
-			<div class="services-list__item">
+			</a>
+			<a href="/service" class="services-list__item">
 				<div class="services-list__content">
 					<span class="services-list__number">04</span>
 					<h3 class="services-list__title">AIソリューション<br class="uSpOnly"/>開発・導入支援</h3>
+					<div class="services-list__arrow">
+						<div class="services-list__arrow-window">
+							<img src={iconArrow} alt="矢印" width="79" height="64" class="arrow-main" />
+							<img src={iconArrow} alt="矢印" width="79" height="64" class="arrow-sub" aria-hidden="true" />
+						</div>
+					</div>
 				</div>
 				<div class="services-list__divider"></div>
-			</div>
+			</a>
 		</div>
 	</div>
 </section>
@@ -64,6 +104,98 @@ import SectionHeader from './SectionHeader.astro';
 		}
 	}
 
+	.services-section__link {
+		margin-top: 10px;
+
+		@include sp {
+			margin-top: px-to-vw(4);
+		}
+	}	
+
+	.services-section__moreLink {
+		display: inline-flex;
+		height: 64px;
+		justify-content: center;
+		align-items: center;
+		gap: 8px;
+		font-size: 18px;
+		font-weight: bold;
+		text-decoration: none;
+		transition: opacity 0.3s ease;
+
+		.services-section__icon-circle {
+			position: relative;
+			display: flex;
+			width: 23px;
+			height: 23px;
+			background: url('/icon_greenCircle.svg') no-repeat center / contain;
+			align-items: center;
+			justify-content: center;
+			overflow: hidden; // 窓の外に出た矢印を隠す
+
+			@include sp {
+				width: px-to-vw(23);
+				height: px-to-vw(23);
+			}
+		}
+
+		// 矢印が通る窓
+		.services-section__arrow-window {
+			position: relative;
+			width: 12px;
+			height: 12px;
+
+			@include sp {
+				width: px-to-vw(12);
+				height: px-to-vw(12);
+			}
+
+			img {
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				object-fit: contain;
+
+				&.arrow-sub {
+					transform: translateX(-250%); // 左側に待機
+
+					@include sp {
+						display: none; // SPでは不要のため非表示
+					}
+				}
+			}
+		}
+
+		@media (any-hover: hover) {
+			&:hover {
+				opacity: 0.8;
+
+				// 2枚の矢印を同時に右へスライド
+				.services-section__arrow-window img {
+					transition: transform 0.35s cubic-bezier(0.45, 0, 0.55, 1);
+
+					&.arrow-main {
+						transform: translateX(250%); // 右へ消える
+					}
+					
+					&.arrow-sub {
+						transform: translateX(0);
+					}
+				}
+			}
+		}
+
+		@include sp {
+			-webkit-tap-highlight-color: transparent;
+			
+			&:active {
+				opacity: 0.7;
+			}
+		}
+	}
+	
 	.services-section__container {
 		position: relative;
 		max-width: 1052px;
@@ -77,15 +209,13 @@ import SectionHeader from './SectionHeader.astro';
 	}
 
 	/* SectionHeaderのmargin-bottomを設定 */
-	:global(.section-header) {
+	.services-section__container :global(.section-header) {
 		margin-bottom: 64px;
 
 		@include sp {
 			margin-bottom: px-to-vw(60);
 		}
 	}
-
-
 
 	.services-list {
 		position: relative;
@@ -94,6 +224,46 @@ import SectionHeader from './SectionHeader.astro';
 
 		@include sp {
 			width: 100%;
+		}
+
+		&__arrow {
+			margin-left: auto;
+			width: 79px;
+			height: 64px;
+			overflow: hidden; // 窓の外に出た矢印を隠す
+			position: relative;
+
+			@include sp {
+				width: px-to-vw(79);
+				height: px-to-vw(64);
+			}
+		}
+
+		&__arrow-window {
+			position: relative;
+			width: 100%;
+			height: 100%;
+
+			img {
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				object-fit: contain;
+
+				&.arrow-main {
+					transform: translateX(0);
+				}
+
+				&.arrow-sub {
+					transform: translateX(-110%); // 左側に待機
+					
+					@include sp { 
+						display: none;
+					}
+				}
+			}
 		}
 	}
 
@@ -104,11 +274,38 @@ import SectionHeader from './SectionHeader.astro';
 	}
 
 	.services-list__item {
+		display: block;
 		position: relative;
 		padding-top: 16px;
+		cursor: pointer;
+		text-decoration: none;
+		transition: opacity 0.3s ease;
 
 		@include sp {
 			padding-top: px-to-vw(16);
+			-webkit-tap-highlight-color: transparent;
+
+			&:active {
+				opacity: 0.7; 
+			}
+		}
+
+		@media (any-hover: hover) {
+			&:hover {
+				opacity: 0.6;
+
+				// 矢印コンテナ内のimgにtransitionをかけて動かす
+				.services-list__arrow-window img {
+					transition: transform 0.4s cubic-bezier(0.45, 0, 0.55, 1);
+
+					&.arrow-main {
+						transform: translateX(110%); // 右へ消える
+					}
+					&.arrow-sub {
+						transform: translateX(0);
+					}
+				}
+			}
 		}
 	}
 
@@ -118,9 +315,26 @@ import SectionHeader from './SectionHeader.astro';
 		gap: 12px;
 
 		@include sp {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: px-to-vw(6);
+			display: grid;
+			grid-template-columns: 1fr auto; 
+			grid-template-areas: 
+				"num   arrow"
+				"title arrow";
+			align-items: center;
+			column-gap: px-to-vw(16);
+	        row-gap: px-to-vw(4);
+
+			.services-list__number {
+				grid-area: num;
+			}
+
+			.services-list__title {
+				grid-area: title;
+			}
+
+			.services-list__arrow {
+				grid-area: arrow;
+			}
 		}
 	}
 
