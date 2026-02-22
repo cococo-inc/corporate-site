@@ -82,18 +82,26 @@ const { label, subLabel, title } = Astro.props;
                 display: none; 
             }
 
-            @include sp {
+            @media (max-width: 1024px) {
+                font-size: 50px; 
+                letter-spacing: -0.02em;
+            }
+
+            @media (max-width: 830px) {
                 display: block;
+                white-space: normal;
+                letter-spacing: normal;
+
+                :global(br.u-sp-only) {
+                    display: block;
+                }
+            }
+
+            @include sp {
                 width: px-to-vw(308);
                 height: px-to-vw(126);
                 font-size: px-to-vw(28);
                 line-height: normal;
-                white-space: normal; // SPでは改行を許可する
-
-                // SPでは br タグを有効化
-                :global(br.u-sp-only) {
-                    display: block;
-                }
             }
         }
 

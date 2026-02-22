@@ -105,7 +105,7 @@ import ceoImage from "../../assets/company/img_ceo-profile.png";
             &__container {
                 display: flex;
                 align-items: flex-start;
-                gap: 64px;
+                gap: clamp(20px, 4vw, 64px);
 
                 @include sp {
                     flex-direction: column;
@@ -114,7 +114,9 @@ import ceoImage from "../../assets/company/img_ceo-profile.png";
             }
 
             &__image {
-                width: 430px;
+                flex: 0 1 430px; 
+                min-width: 300px; 
+                width: 100%;
 
                 img { 
                     display: block;
@@ -123,13 +125,15 @@ import ceoImage from "../../assets/company/img_ceo-profile.png";
                 }
 
                 @include sp { 
+                    flex: none; 
                     width: px-to-vw(339); 
+                    min-width: 0;
                     height: px-to-vw(260);
                 }
             }
 
             &__content {
-                flex: 1;
+                flex: 1 1 500px;
                 display: flex;
                 flex-direction: column;
                 gap: 32px;

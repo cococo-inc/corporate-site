@@ -37,19 +37,21 @@ const optimizedwantedlySp = await getImage({
                     <p class="recruit-block__text">募集要項や選考についてはこちらをご覧ください。</p>
                 </div>
                 <a href="https://www.wantedly.com/companies/cococo" target="_blank" class="recruit-wantedly-card">
-                    <picture>
-                        <source 
-                            media="(max-width: 767px)" 
-                            srcset={optimizedwantedlySp.src}
-                        />
-                        <img 
-                            src={optimizedwantedlyPc.src} 
-                            alt="wantedly 応募要項<"
-                            {...optimizedwantedlyPc.attributes} 
-                            decoding="async"
-                            loading="lazy"
-                        />
-                    </picture>
+                    <div class="recruit-wantedly-card__image-container">
+                        <picture>
+                            <source 
+                                media="(max-width: 767px)" 
+                                srcset={optimizedwantedlySp.src}
+                            />
+                            <img 
+                                src={optimizedwantedlyPc.src} 
+                                alt="wantedly 応募要項<"
+                                {...optimizedwantedlyPc.attributes} 
+                                decoding="async"
+                                loading="lazy"
+                            />
+                        </picture>
+                    </div>
                 </a>
             </div>
 
@@ -169,25 +171,33 @@ const optimizedwantedlySp = await getImage({
 
     .recruit-wantedly-card {
         max-width: 480px;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
 
-        img {
-            width: 100%;
+        &__image-container {
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            line-height: 0;
+
+            img {
+                display: block;
+                width: 100%;
+                height: auto; 
+            }
         }
 
         @media (any-hover: hover) {
             &:hover { 
-                transform: translateY(-3px);
-                box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+                opacity: 0.7;
+
+                .recruit-wantedly-card__image-container {
+                    transform: translateY(-3px);
+                    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+                }
             }
         }
 
         @include sp {
             -webkit-tap-highlight-color: transparent;
-            
-            &:active {
-                opacity: 0.7;
-            }
         }
     }
 
