@@ -1,0 +1,79 @@
+---
+import ServiceSectionHeader from './ServiceSectionHeader.astro';
+import ServiceItem from './ServiceItem.astro';
+
+import img01 from '../../assets/service/img_service_01.png';
+import img02 from '../../assets/service/img_service_02.png';
+import img03 from '../../assets/service/img_service_03.png';
+import img04 from '../../assets/service/img_service_04.png';
+
+const serviceList = [
+    {
+        id: "app-dev",
+        number: "01",
+        title: "Webアプリ・システム開発",
+        image: img01,
+        description: "どれほど優れたデザインや技術があっても、ユーザーに届かなければ価値を生み出すことはできません。<br>私たちは、技術を目的ではなく“体験を形にする手段”と捉え、事業や組織にとって意味のある仕組みづくりを支援します。",
+        approachList: ["課題ヒアリング・要件定義", "UX設計", "システム開発", "テスト・検収", "運用・保守"]
+    },
+    {
+        id: "ec-site",
+        number: "02",
+        title: "ECサイト制作",
+        image: img02,
+        description: "ECサイトは、​単に​商品を​販売する​場所ではなく、​ブランドの​姿勢や​体験を​届ける​接点でもあります。<br>​私たちは、​まず​事業や​ブランドの​背景を​丁寧に​理解し、​市場・競合・ユーザーの​状況を​整理する​ところから​始めます。​",
+        approachList: ["事業・ブランド戦略の​理解", "ペルソナ／カスタマージャーニー設計", "タッチポイント設計", "マーケティング施策の​プランニング"]
+    },
+        {
+        id: "new-digital-service-dev",
+        number: "03",
+        title: "新規デジタルサービス開発",
+        image: img03,
+        description: "新しいサービスを立ち上げるには、構想を整理し、体験の形にしていくための設計が欠かせません。<br>私たちは、​事業の​方​向性や​ビジネスモデルの​整理を​共に​実施しながら、​UX設計・要件定義の​段階から​開発・運用までを​一貫して​支援します。​",
+        approachList: ["事業戦略・市場の​理解", "ペルソナ／カスタマージャーニー設計・UX設計", "要件定義・情報設計・システム設計", "システム開発・運用支援"]
+    },
+    {
+        id: "ai-dev",
+        number: "04",
+        title: "AIソリューション開発",
+        image: img04,
+        description: "生成AIや​自動化技術は、​業務や​体験を​大きく​変える​可能性を​秘めています。<br>​一方で、​それらは​万能の​ソリューションではなく、​適切な​設計と​運用のもとで​こそ、​真の​価値を​発揮します。​",
+        approachList: ["事業・業務プロセスの​理解", "AI活用領域の​整理・要件定義", "データ設計・システム連携", "モデル選定・実装支援", "運用設計・改善"]
+    }
+];
+---
+
+<section id="service-detail" class="service-detail-group c-section-stack">
+    <ServiceSectionHeader 
+        title="ご支援できること" 
+        subTitle="構想の整理から体験設計、開発・運用まで" 
+    />
+
+    <div class="service-detail-group__content">
+        {serviceList.map((item) => (
+            <ServiceItem key={item.id} {...item} />
+        ))}
+    </div>
+</section>
+
+<style lang="scss">
+    @use '../../styles/mixins' as *;
+
+    .service-detail-group {
+        width: 100%;
+        
+        &__content {
+            display: flex;
+            flex-direction: column;
+            gap: 140px;
+
+            @include sp {
+                gap: px-to-vw(88);
+            }
+        }
+    }
+
+    .c-section-stack {
+        scroll-margin-top: 55px;
+    }
+</style>

@@ -1,0 +1,232 @@
+---
+import ServiceSectionHeader from './ServiceSectionHeader.astro';
+
+const faqItems = [
+	{
+		q: "プロジェクトにおける開発の体制について教えてください。",
+		a: "原則、自社の社員（プロパー）で開発体制を整えております。<br>但し、プロジェクトの規模によりパートナー企業に開発の一部を委託するケースもございますが、開発において最重要となる上流工程は委託せず、下流工程のみとなるように調整しております。<br>※いわゆる丸投げといわれる委託方法はとっておりません。"
+	},
+	{
+		q: "プロジェクトはどのような方が担当しますか。",
+		a: "プロジェクトの内容により最適な担当を弊社にて選任しております。基本的にはお話の初期段階から担当するエンジニアが同席してお話を伺います。<br>プロジェクトの成功には、コミュニケーションも重要となりますので、お話がしにくいなどございましたら、お気軽に営業担当へお申し付けください。"
+	},
+	{
+		q: "お見積りがすぐに欲しいのですが。",
+		a: "弊社では、ご要望や要件などをヒアリングさせていただいてから、5〜10営業日を目途にお見積りを提出することを目指しております。<br>よく「在庫管理システムの開発はいくらでできますか？」とお話を伺いますが、どの範囲をどの程度システム化するのか？により開発費用は大きく変わります。<br>原則として、要件が確認できてからのご提出となりますので、ご了承ください。"
+	},
+	{
+		q: "リリース後に不具合があった場合の対応はどうなりますか。",
+		a: "お客様の業務に支障が出ないように、迅速に対応致します。<br>システム導入時の研修ですべてを確認することは難しいことと考えております。システム運用が安定するまで、最後までサポートしますので、ご安心ください。<br>但し、仕様の変更や追加等については内容により、ご相談させていただく場合があります。"
+	}
+];
+---
+
+<section id="faq" class="faq-section c-section-stack">
+    <ServiceSectionHeader 
+        title="よくあるご質問" 
+    />
+
+    <div class="faq-section__content">
+		<div class="faq-list">
+			{faqItems.map((item) => (
+				<details class="faq-item" data-accordion>
+					<summary class="faq-question">
+						<span class="faq-label">Q.</span>
+						<span class="faq-question-text">{item.q}</span>
+						<span class="faq-icon"></span>
+					</summary>
+					<div class="faq-answer-wrapper">
+						<div class="faq-answer-content">
+							<p class="faq-answer-text" set:html={item.a}></p>
+						</div>
+					</div>
+				</details>
+			))}
+		</div>
+	</div>
+</section>
+
+<style lang="scss">
+	@use '../../styles/mixins' as *;
+
+	.faq-section {
+		width: 100%;
+		scroll-margin-top: 70px;
+	}
+
+	.faq-item {
+		display: block;
+		width: 100%;
+		border-bottom: 1px solid #a7a7a7;
+
+		&:first-child {
+			border-top: 1px solid #a7a7a7;
+		}
+
+		&.is-opened {
+			.faq-question-text {
+				opacity: 1;
+			}
+
+            .faq-question {
+				// 開いた時：閉じている時の 16px を 0 にして、wrapper 側の余白にバトンタッチする
+				margin-bottom: 0;
+			}
+
+			.faq-icon {
+				&::before {
+                    opacity: 0;
+					transform: translate(-50%, -50%) rotate(90deg);
+                    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease 0.1s;
+				}
+
+				&::after {
+					opacity: 1;
+					transform: translate(-50%, -50%) rotate(180deg);
+					transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+				}
+			}
+
+			.faq-answer-wrapper {
+				grid-template-rows: 1fr;
+				padding: 12px 0 16px;
+			}
+
+			.faq-answer-text {
+				opacity: 1;
+				transform: translateY(0);
+                transition: opacity 0.3s ease 0.1s, transform 0.4s ease 0.1s;
+			}
+		}
+	}
+
+	.faq-question {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		min-height: 64px;
+		margin: 16px 0;
+        padding-right: 90px;
+		cursor: pointer;
+		list-style: none;
+		position: relative;
+		user-select: none;
+        transition: margin 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+        @media (any-hover: hover) {
+            &:hover {
+                opacity: 0.7;
+            }
+        }
+	}
+
+	.faq-label {
+		font-family: 'Libre Baskerville', serif;
+		font-size: 24px;
+		color: var(--cococo-pink);
+		flex-shrink: 0;
+		line-height: 1;
+        letter-spacing: 0.07em;
+	}
+
+	.faq-question-text {
+		font-size: 18px;
+		font-weight: bold;
+		line-height: 1.5;
+		transition: opacity 0.3s ease;
+
+		@include sp {
+			max-width: px-to-vw(208);
+		}
+	}
+
+	.faq-icon {
+		position: absolute;
+		right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 79px;
+        height: 64px;
+
+		&::before, &::after {
+			content: "";
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			width: 23.6px;
+			height: 3px;
+			background-color: var(--cococo-black);
+			transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+		}
+
+		&::before {
+			transform: translate(-50%, -50%) rotate(0deg);
+		}
+
+		&::after {
+			transform: translate(-50%, -50%) rotate(90deg);
+		}
+	}
+
+	.faq-answer-wrapper {
+		display: grid;
+		grid-template-rows: 0fr;
+        padding: 0 0 0;
+		transition: grid-template-rows 0.4s cubic-bezier(0.65, 0, 0.35, 1), padding 0.4s ease;
+		overflow: hidden;
+	}
+
+	.faq-answer-content {
+		min-height: 0;
+	}
+
+	.faq-answer-text {
+		padding-bottom: 12px;
+		line-height: 1.8;
+		opacity: 0;
+		transform: translateY(10px);
+		transition: opacity 0.3s ease, transform 0.3s ease;
+	}
+</style>
+
+<script>
+	const initAccordion = () => {
+		const accordions = document.querySelectorAll('[data-accordion]');
+
+		accordions.forEach((el) => {
+			const summary = el.querySelector('summary');
+			
+			// 二重登録防止
+			if (!summary || summary.hasAttribute('data-bound')) return;
+			summary.setAttribute('data-bound', 'true');
+
+			summary.addEventListener('click', (e) => {
+				// 標準の挙動をキャンセルしてJSで制御する
+				e.preventDefault(); 
+
+				const isOpen = el.classList.contains('is-opened');
+
+				if (isOpen) {
+					el.classList.remove('is-opened');
+					setTimeout(() => {
+						el.removeAttribute('open');
+					}, 600);
+				} else {
+					el.setAttribute('open', 'true');
+					requestAnimationFrame(() => {
+						el.classList.add('is-opened');
+					});
+				}
+			});
+		});
+	};
+
+	// 初回実行とページ遷移（Astro使用時）への対応
+	initAccordion();
+	document.addEventListener('astro:page-load', initAccordion);
+</script>

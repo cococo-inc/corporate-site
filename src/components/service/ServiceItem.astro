@@ -1,0 +1,270 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import ButtonLink from '../common/ButtonLink.astro';
+const iconPcWhite = "/externalLinks_pc_white.svg";
+const iconSpWhite = "/externalLinks_sp_white.svg";
+
+interface Props {
+    id: string;
+    number: string;
+    title: string;
+    description: string;
+    image: ImageMetadata;
+    approachList: string[];
+}
+
+const { id, number, title, description, image, approachList } = Astro.props;
+---
+
+<article id={id} class="service-item">
+    {/* ① header group */}
+    <div class="service-item__header-group">
+        <span class="service-item__number">{number}</span>
+        <h3 class="service-item__title" set:html={title} />
+    </div>
+
+    {/* ② image + text group */}
+    <div class="service-item__main-content">
+        <div class="service-item__image">
+            <Image 
+                src={image} 
+                alt={title}
+                format="webp"
+                quality={80} 
+                width={1402} 
+                height={800} 
+                widths={[701, 1402]} 
+                sizes="(max-width: 767px) 100vw, 701px"
+                loading="lazy"
+            />
+        </div>
+        <p class="service-item__text" set:html={description} />
+    </div>
+
+    {/* ③ approach + button group */}
+    <div class="service-item__approach-group">
+        <div class="service-item__approach">
+            <p class="service-item__approach-label">Approach</p>
+            <ul class="service-item__approach-list">
+                {approachList.map((item) => (
+                    <li class="service-item__approach-item">
+                        <img src="/icon-dot-fill.svg" alt="" width="5" height="5" />
+                        <span set:html={item} />
+                    </li>
+                ))}
+            </ul>
+        </div>
+
+        <div class="service-item__button-area">
+			<ButtonLink href="https://app.spirinc.com/t/ewZKRiZdk5G5XXDbF0Hnk/as/k-bsUmfbm0ftumkwncR1U/confirm" variant="primary" target="_blank">
+				無料相談する
+				<img class="icon-external--pc" src={iconPcWhite} alt="外部リンク" width="14" height="14" loading="lazy" />
+				<img class="icon-external--sp" src={iconSpWhite} alt="外部リンク" width="16" height="16" loading="lazy" />
+			​</ButtonLink>
+        </div>
+    </div>
+</article>
+
+<style lang="scss">
+    @use '../../styles/mixins' as *;
+
+    .service-item {
+        display: flex;
+        flex-direction: column;
+        gap: 60px;
+        max-width: 701px;
+        scroll-margin-top: 70px;
+
+        @media (max-width: 1024px) {
+            max-width: 100%; 
+        }
+
+        @include sp {
+            gap: px-to-vw(40);
+            scroll-margin-top: px-to-vw(44);
+        }
+
+        &__header-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            @include sp {
+                gap: px-to-vw(6);
+            }
+        }
+
+        // ② Main Content Group
+        &__main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        // ③ Approach Group
+        &__approach-group {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        &__number {
+            font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+            font-size: 14px;
+            line-height: 1;
+        }
+
+        &__title {
+            font-size: 36px;
+            font-weight: bold;
+            line-height: 1.4;
+
+            @include sp { 
+                font-size: px-to-vw(28);
+            }
+        }
+
+        &__image {
+            width: 100%;
+            
+            img {
+                width: 100%;
+                height: auto;
+                border-radius: 8px;
+            }
+        }
+
+        &__text {
+            font-size: 18px;
+            line-height: 2;
+
+            @include sp { 
+                font-size: px-to-vw(16);
+            }
+        }
+
+        &__approach {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+
+            @include sp { 
+                gap: px-to-vw(24);
+            }
+
+            &-label {
+                font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+                font-size: 32px;
+                line-height: 1;
+
+                 @include sp { 
+                    font-size: px-to-vw(26);
+                }
+            }
+
+            &-list {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+
+                @include sp { 
+                    gap: px-to-vw(4);
+                }
+            }
+
+            &-item {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                min-height: 29px;
+                line-height: 1.8;
+
+                span {
+                    // テキストが長い場合に自然に改行させる
+                    overflow-wrap: anywhere; 
+                    word-break: auto-phrase;
+                }
+
+                @include sp {
+                    min-height: 32px;
+                }
+            }
+
+       }
+
+        &__button-area {
+            width: 100%;
+            height: 66px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            background-image: linear-gradient(to right, #a7a7a7 2px, transparent 2px);
+            background-size: 4px 1px;
+            background-repeat: repeat-x;
+            background-position: top;
+
+            @include sp {
+                height: auto; 
+                padding-top: px-to-vw(24);
+            }
+
+            :global(.btn) {
+                width: 220px;
+                height: 46px;
+                border-radius: 23px;
+                font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+                font-weight: 700;
+                font-size: 16px;
+                letter-spacing: 0.8px;
+
+                @include sp {
+                    width: px-to-vw(220);
+                    height: px-to-vw(46);
+                    border-radius: px-to-vw(23);
+                    font-size: px-to-vw(15);
+                }
+            }
+
+            :global(.btn-primary) {
+                :global(.btn__label) {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 4px;
+                }
+            }
+
+            :global(.icon-external--pc) {
+                display: block;
+
+                @include sp { 
+                    display: none;
+                }
+            }
+
+            :global(.icon-external--sp) {
+                display: none;
+
+                @include sp {
+                    display: block;
+                }
+            }
+        }
+    }
+
+    :global(html),
+    :global(body) {
+        overflow: visible;
+        width: 100%;
+    }
+
+    :global(main) {
+        position: relative;
+		z-index: 1;
+		width: 100%;
+		background-color: transparent;
+        overflow-x: clip;
+        display: flow-root;
+    }
+</style>
