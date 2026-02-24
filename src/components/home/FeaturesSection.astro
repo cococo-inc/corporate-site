@@ -192,7 +192,7 @@ const optimizedFeature03SpImage = await getImage({
         for (const e of entries) {
           setActive(e.isIntersecting);
         }
-      }, { rootMargin: '0px 0px', threshold: 0.01 });
+      }, { rootMargin: '-50% 0px', threshold: 0 });
       ioActive.observe(section);
     }
   } else {
@@ -254,7 +254,9 @@ const optimizedFeature03SpImage = await getImage({
 			height: 100vh;
 			z-index: 0; // global-bg(-1)より上、コンテンツ(1)より下
 			opacity: 0;
-			transition: opacity 0.2s ease;
+			transition: opacity 0.8s ease;
+			will-change: opacity;
+			transform: translateZ(0);
 
 			&.is-active {
 				opacity: 1;
