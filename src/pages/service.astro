@@ -2,51 +2,161 @@
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/common/PageHeader.astro';
 
-// 中身が未作成のため、一時的にコメントアウト
-// import ServiceAnchorNav from '../components/service/ServiceAnchorNav.astro';
-// import ServiceIntro from '../components/service/ServiceIntro.astro';
-// import ServiceDetailGroup from '../components/service/ServiceDetailGroup.astro'; 
+import ServiceAnchorNav from '../components/service/ServiceAnchorNav.astro';
+import ServiceSectionHeader from '../components/service/ServiceSectionHeader.astro';
+import ServiceDetailGroup from '../components/service/ServiceDetailGroup.astro'; 
 
-// import SupportGuide from '../components/service/SupportGuide.astro';
-// import Faq from '../components/service/Faq.astro';
+import SupportGuide from '../components/service/SupportGuide.astro';
+import Faq from '../components/service/Faq.astro';
 
 import ContactSection from '../components/home/ContactSection.astro'; 
 
-// import StickyBanner from '../components/service/StickyBanner.astro';
-
-import bgCompanyHero from '../assets/common/bg_pc-header.png';
+import StickyBanner from '../components/service/StickyBanner.astro';
 ---
 
 <Layout 
   title="サービス概要 | 株式会社cococo"
   description=""
-  isHeaderFixed={false}
+  isHeaderFixed={true}
   isHeaderSimple={false}
 >
     <PageHeader 
         titleMain="Our Services" 
         titleSub="共に実現できること" 
     />
-
-    {/* <ServiceAnchorNav /> */}
-
+    <ServiceAnchorNav />
     <div class="service-container">
         <div class="service-container__inner">
             <main class="service-main">
-                {/* <ServiceIntro />  */}
-                {/* <ServiceDetailGroup /> */}
-
+                <ServiceDetailGroup />
+                <div class="service-separator"></div>
                 <section class="support-section">
-                    {/* <SupportGuide />  */}
-                    {/* <Faq />  */}
-                    <ContactSection />         
+                    <SupportGuide />
+                    <Faq />
                 </section>        
             </main>
-
             <aside class="service-sidebar">
-                {/* <StickyBanner /> */}
+                <StickyBanner />
             </aside>
         </div>
     </div>
-    
+    <div id="contact" class="service-contact-wrapper">
+        <ContactSection />
+    </div>
 </Layout>
+
+<style lang="scss">
+    @use "sass:string";
+    @use '../styles/mixins' as *;
+
+    .service-container {
+        width: 100%;
+        margin-top: 110px;
+
+        @include sp {
+            margin-top: px-to-vw(50);
+        }
+
+        &__inner {
+            display: flex;
+            position: relative;
+            align-items: stretch;
+            justify-content: space-between;
+            column-gap: 40px;
+            padding-left: string.unquote("max(40px, (100% - 1092px) / 2 + 40px)");
+            padding-right: string.unquote("max(40px, 110px - (1440px - 100%) / 2)");
+
+            @include sp {
+                padding: 0 px-to-vw(17.5);
+            }
+        }
+    }
+
+    .service-main {
+        flex: 0 0 701px;
+        display: flex;
+        flex-direction: column;
+        gap: 120px;
+        width: 100%;
+        margin-left: 0;
+
+        @media (max-width: 1024px) {
+            flex: 1 1 auto; // 固定を解除して、残りの幅をすべて使う
+            width: 100%;
+            max-width: 100%;
+        }
+
+        @include sp {
+            flex: none;
+            gap: px-to-vw(70);
+        }
+    }
+
+    .service-separator {
+        width: 100%;
+        height: 1px; 
+        background-color: #fff;
+    }
+
+    .service-sidebar {
+        position: relative;
+        flex: 0 0 309px;
+        height: auto;
+        // FAQの最後で、サイドバーがこれ以上下にいかないようにブロックする
+        padding-bottom: 160px;
+
+        @media (max-width: 1024px) {
+            flex: 0 1 30%; 
+            min-width: 180px;
+        }
+
+        @include sp {
+            display: none;
+        }
+    }
+
+    .support-section {
+        display: flex; 
+        flex-direction: column;
+        gap: 140px;
+
+        @include sp {
+            gap: px-to-vw(88);
+        }
+    }
+
+    :global(.sticky-menu) {
+        position: sticky;
+    }
+
+    :global(.c-section-stack) {
+        display: flex;
+        flex-direction: column;
+        gap: 140px;
+
+        @include sp {
+            gap: px-to-vw(88);
+        }
+    }
+
+    :global(.faq-section.c-section-stack) {
+        gap: 70px;
+
+        @include sp {
+            gap: px-to-vw(40);
+        }
+    }
+
+    .service-contact-wrapper {
+        margin-bottom: 120px;
+        scroll-margin-top: 60px;
+
+        @include sp {
+            margin-bottom: px-to-vw(50);
+        }
+    }
+
+    :global(html) {
+        scroll-behavior: smooth;
+    }
+</style>

@@ -1,0 +1,134 @@
+---
+const navItems = [
+  { id: 'app-dev', label: 'Webアプリ・システム開発' },
+  { id: 'ec-site', label: 'ECサイト制作' },
+  { id: 'new-digital-service-dev', label: '新規デジタルサービス開発' },
+  { id: 'ai-dev', label: 'AIソリューション開発' },
+];
+---
+
+<nav class="anchor-nav">
+  <ul class="anchor-nav__list">
+    {navItems.map((item) => (
+      <li class="anchor-nav__item">
+        <a href={`#${item.id}`} class="anchor-nav__link">
+          <span class="anchor-nav__text">{item.label}</span>
+          <span class="anchor-nav__icon-window">
+            <img src="/icon_greenArrow.svg" alt="" width="" height="11" class="arrow-main" />
+            <img src="/icon_greenArrow.svg" alt="" width="" height="11" class="arrow-sub" aria-hidden="true" />
+          </span>
+          </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style lang="scss">
+    @use '../../styles/mixins' as *;
+
+    .anchor-nav {
+        max-width: 1092px;
+        margin: 0 auto;
+        padding: 40px;
+
+        @include sp {
+            padding: px-to-vw(40) px-to-vw(18);
+        }
+
+        &__list {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            gap: clamp(30px, 3.0vw, 40px);
+            list-style: none;
+
+            @include sp {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+        &__item {
+            flex: 1;
+            border-bottom: 1px solid #a7a7a7;
+        }
+
+        &__link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 80px;
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+
+            @media (max-width: 1024px) {
+                min-height: 70px;
+            }
+
+            @include sp {
+                min-height: auto; 
+                padding: 19px 0;
+            }
+
+            @media (any-hover: hover) {
+                &:hover {
+                    opacity: 0.7;
+
+                    .anchor-nav__icon-window img {
+                        transition: transform 0.4s cubic-bezier(0.45, 0, 0.55, 1);
+
+                        &.arrow-main {
+                            transform: translateY(250%); // 下へ消える
+                        }
+                        &.arrow-sub {
+                            transform: translateY(0);
+                        }
+                    }
+                }
+            }
+        }
+
+        &__text {
+            font-size: 15px;
+            font-weight: bold;
+
+            @include sp {
+                font-size: px-to-vw(15);
+            }
+        }
+
+        &__icon-window {
+            position: relative;
+            display: flex;
+            width: 23px;
+            height: 23px;
+            margin-left: 6px;
+            box-sizing: border-box; 
+            border: 1.6px solid var(--cococo-green); // 内側に1.6pxの線
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden; // 窓の外に出た矢印を隠す
+            flex-shrink: 0;
+
+            img {
+                position: absolute;
+                width: auto;
+                height: 11px;
+                object-fit: contain;
+
+                &.arrow-main {
+                    transform: translateY(0);
+                }
+
+                &.arrow-sub {
+                    transform: translateY(-250%); // 上側に待機
+                    
+                    @include sp { 
+                        display: none; 
+                    }
+                }
+            }
+        }
+    }
+</style>
