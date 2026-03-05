@@ -11,7 +11,7 @@ const navItems = [
   <ul class="anchor-nav__list">
     {navItems.map((item) => (
       <li class="anchor-nav__item">
-        <a href={`#${item.id}`} class="anchor-nav__link">
+        <a href={`#${item.id}`} class="anchor-nav__link" data-anchor-link>
           <span class="anchor-nav__text">{item.label}</span>
           <span class="anchor-nav__icon-window">
             <img src="/icon_greenArrow.svg" alt="" width="" height="11" class="arrow-main" />
@@ -68,6 +68,18 @@ const navItems = [
             @include sp {
                 min-height: auto; 
                 padding: 19px 0;
+                -webkit-tap-highlight-color: transparent;
+
+                // SPではタップ時に矢印が動かないように固定
+                &:hover, &:focus, &:active {
+                    .anchor-nav__icon-window img.arrow-main {
+                        transform: translateY(0) !important; // 下に消えないように固定
+                        transition: none !important;
+                    }
+                    .anchor-nav__icon-window img.arrow-sub {
+                        display: none !important; // 上から出てこないように非表示
+                    }
+                }
             }
 
             @media (any-hover: hover) {

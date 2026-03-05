@@ -187,6 +187,16 @@ const iconArrow = "/icon_arrow.svg";
 
 		@include sp {
 			-webkit-tap-highlight-color: transparent;
+
+			&:hover, &:focus, &:active {
+				.services-section__arrow-window img.arrow-main {
+					transform: translateX(0) !important; // 右に逃げないように固定
+					transition: none !important; // 動かないように固定
+				}
+				.services-section__arrow-window img.arrow-sub {
+					display: none !important; // 左から出てこないように非表示
+				}
+			}
 		}
 	}
 	
@@ -278,6 +288,16 @@ const iconArrow = "/icon_arrow.svg";
 		@include sp {
 			padding-top: px-to-vw(16);
 			-webkit-tap-highlight-color: transparent;
+
+			&:hover, &:focus, &:active {
+                .services-list__arrow-window img.arrow-main {
+                    transform: translateX(0) !important; // 右に逃げないように固定
+                    transition: none !important;         // 動かないように固定
+                }
+				.services-list__arrow-window img.arrow-sub {
+					display: none !important; // 左から出てこないように非表示
+                }
+            }
 		}
 
 		@media (any-hover: hover) {

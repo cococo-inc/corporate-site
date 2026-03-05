@@ -43,6 +43,60 @@ import StickyBanner from '../components/service/StickyBanner.astro';
     <div id="contact" class="service-contact-wrapper">
         <ContactSection />
     </div>
+
+    <script is:inline>
+        function initServiceAnchor() {
+            const anchorLinks = document.querySelectorAll('[data-anchor-link]');
+            const header = document.querySelector('[data-header]');
+            
+            anchorLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const href = link.getAttribute('href');
+                    
+                    // リンク先が空、または '#' で始まらない場合の処理
+                    if (!href || href[0] !== '#') {
+                        // もし href が "/service#id" のようにURLを含む場合の考慮
+                        if (!href.includes('#')) return;
+                    }
+
+                    const targetId = href.substring(href.indexOf('#'));
+                    const target = document.querySelector(targetId);
+                    
+                    if (target) {
+                        e.preventDefault();
+                        
+                        // ヘッダーの高さを取得（取得できない場合の数値を実数に合わせる）
+                        const headerHeight = header ? header.offsetHeight : (window.innerWidth <= 767 ? 78 : 100);
+
+                        // SP（767px以下）なら 20px、PCなら 40px と使い分ける
+                        const extraMargin = window.innerWidth <= 767 ? 10 : 40;
+
+                        if (window.lenis) {
+                            // Lenisを使用してスクロール
+                            window.lenis.scrollTo(target, {
+                                offset: -headerHeight - extraMargin, // 動的に余白を変える
+                                duration: 1.2,
+                            });
+                        } else {
+                            // フォールバック
+                            const targetPosition = target.getBoundingClientRect().top + window.pageYOffset;
+                            window.scrollTo({
+                                top: targetPosition - headerHeight - extraMargin,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        }
+
+        // 実行タイミングの制御
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initServiceAnchor);
+        } else {
+            initServiceAnchor();
+        }
+    </script>
 </Layout>
 
 <style lang="scss">
@@ -149,14 +203,9 @@ import StickyBanner from '../components/service/StickyBanner.astro';
 
     .service-contact-wrapper {
         margin-bottom: 120px;
-        scroll-margin-top: 60px;
 
         @include sp {
             margin-bottom: px-to-vw(50);
         }
-    }
-
-    :global(html) {
-        scroll-behavior: smooth;
     }
 </style>

@@ -74,7 +74,7 @@ const { id, number, title, description, image, approachList } = Astro.props;
         flex-direction: column;
         gap: 60px;
         max-width: 701px;
-        scroll-margin-top: 70px;
+        scroll-margin-top: 140px;
 
         @media (max-width: 1024px) {
             max-width: 100%; 
@@ -82,7 +82,7 @@ const { id, number, title, description, image, approachList } = Astro.props;
 
         @include sp {
             gap: px-to-vw(40);
-            scroll-margin-top: px-to-vw(44);
+            scroll-margin-top: px-to-vw(88);
         }
 
         &__header-group {

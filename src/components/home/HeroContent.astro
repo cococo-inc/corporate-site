@@ -58,7 +58,7 @@ const iconSpWhite = "/externalLinks_sp_white.svg";
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		height: calc(100vh); // Adjust for header/padding
+		height: 100dvh;
 		min-height: 650px; // Ensure content fits
 
 		@include sp {
@@ -70,7 +70,7 @@ const iconSpWhite = "/externalLinks_sp_white.svg";
 			display: block;
 			height: auto;
 			min-height: auto;
-			height: calc(100vh - 78px);
+			height: calc(100dvh - px-to-vw(75));
 			min-height: 600px;
 		}
 	}
