@@ -68,7 +68,7 @@ import StickyBanner from '../components/service/StickyBanner.astro';
                         // ヘッダーの高さを取得（取得できない場合の数値を実数に合わせる）
                         const headerHeight = header ? header.offsetHeight : (window.innerWidth <= 767 ? 78 : 100);
 
-                        // SP（767px以下）なら 20px、PCなら 40px と使い分ける
+                        // SP（767px以下）なら 10px、PCなら 40px と使い分ける
                         const extraMargin = window.innerWidth <= 767 ? 10 : 40;
 
                         if (window.lenis) {
