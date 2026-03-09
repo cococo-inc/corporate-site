@@ -29,7 +29,7 @@ const menuGroups = [
         {menuGroups.map((group) => (
             <div class="sticky-menu__group">
                 <p class="sticky-menu__group-title">
-                    <a href={`#${group.id}`} class="sticky-menu__group-link">
+                    <a href={`#${group.id}`} class="sticky-menu__group-link" data-anchor-link>
                         <img src={group.icon} alt="" width="5" height="5" class="sticky-menu__icon" />
                         {group.groupTitle}
                     </a>
@@ -37,7 +37,7 @@ const menuGroups = [
                 <ul class="sticky-menu__list">
                     {group.items.map((item) => (
                         <li class="sticky-menu__item">
-                            <a href={`#${item.id}`} class="sticky-menu__link">
+                            <a href={`#${item.id}`} class="sticky-menu__link" data-anchor-link>
                                 {item.label}
                             </a>
                         </li>
