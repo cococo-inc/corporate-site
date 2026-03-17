@@ -1,0 +1,62 @@
+---
+import { getImage } from "astro:assets";
+import sliderBg from "../../assets/company/bg_slider.png";
+
+const optimizedSliderBg = await getImage({
+    src: sliderBg,
+    format: 'webp', 
+    quality: 80,    
+    width: 2286,    
+});
+---
+
+<div class="infinite-slider">
+  <div class="slider-track">
+    {/* 継ぎ目なくループさせるために2枚並べる */}
+    <img src={optimizedSliderBg.src} alt="オフィス風景ギャラリー" width="2286" height="249" loading="lazy" />
+    <img src={optimizedSliderBg.src} alt="" aria-hidden="true" width="2286" height="249" loading="lazy" />
+  </div>
+</div>
+
+<style lang="scss">
+  @use '../../styles/mixins' as *;
+
+    .infinite-slider {
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+        background: transparent;
+        line-height: 0;
+
+        .slider-track {
+            display: flex;
+            width: max-content;
+            animation: loop-animation 45s linear infinite;
+
+            @include sp {
+                animation-duration: 60s; 
+            }
+
+            img {
+                width: 2286px;
+                height: auto;
+                object-fit: cover;
+
+                @include sp {
+                    width: 1650px;
+                    height: auto;
+                }
+            }
+        }
+    }
+
+    /* 1枚分（50%）移動したら初期位置にリセットすることで無限ループを実現 */
+    @keyframes loop-animation {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(-50%);
+        }
+    }
+</style>

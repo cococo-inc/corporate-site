@@ -1,0 +1,113 @@
+---
+import { getImage } from 'astro:assets';
+import SectionHeader from '../home/SectionHeader.astro';
+
+import bgPc from '../../assets/common/bg_pc-header.png';
+import bgSp from '../../assets/common/bg_sp-header.png';
+
+interface Props {
+  titleMain: string;
+  titleSub: string;
+}
+
+const { titleMain, titleSub } = Astro.props;
+
+const optimizedPc = await getImage({ 
+    src: bgPc, 
+    format: 'webp', 
+    width: 2880,
+    quality: 80
+});
+
+const optimizedSp = await getImage({ 
+    src: bgSp, 
+    format: 'webp', 
+    width: 750, 
+    quality: 80
+});
+---
+
+<section 
+  class="page-header" 
+  style={`--bg-pc: url(${optimizedPc.src}); --bg-sp: url(${optimizedSp.src});`}
+>
+  <div class="page-header__content">
+    <div class="page-header__title-area">
+      <SectionHeader 
+        titleMain={titleMain} 
+        titleSub={titleSub} 
+        description={[]} 
+        level="h1" 
+        size="large"
+        layout="column"
+      />
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+    @use '../../styles/mixins' as *;
+
+    .page-header {
+        position: relative;
+        width: 100%;
+        height: 323px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-image: var(--bg-pc);
+        background-size: cover;
+        background-position: top;
+        background-repeat: no-repeat;
+
+        @include sp {
+            background-image: var(--bg-sp);
+            height: px-to-vw(274);
+        }
+    }
+
+    .page-header__content {
+        width: 100%;
+        max-width: 1092px; 
+        margin: 0 auto;
+        margin-top: 150px;
+        padding: 0 40px;
+
+        @include sp {
+            margin-top: px-to-vw(140);
+            padding: 0 px-to-vw(18);
+        }
+    }
+
+    .page-header__title-area {
+        max-width: 432px;
+        width: 100%;
+        
+        @include sp {
+            max-width: px-to-vw(339);
+        }
+
+        :global(.section-header--column) {
+            gap: 60px;
+
+            @include sp {
+                gap: px-to-vw(40);
+            }
+        }
+
+        :global(.section-header__title) {
+            @include sp {
+                gap: 0;
+            }
+        }
+
+        :global(.section-header__title-main) {
+            font-size: 58px;
+
+            @include sp {
+                font-size: px-to-vw(48);
+                line-height: 1.4;
+            }
+        }
+    }
+</style>

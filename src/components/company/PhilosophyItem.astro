@@ -1,0 +1,145 @@
+---
+interface Props {
+    label: string;
+    subLabel?: string;
+    title: string;
+}
+
+const { label, subLabel, title } = Astro.props;
+---
+
+<div class="philosophy-item">
+    <div class="philosophy-item__header-group">
+        <div class="philosophy-item__header">
+            <p class="philosophy-item__label">{label}</p>
+            {subLabel && <p class="philosophy-item__sub-label">{subLabel}</p>}
+        </div>
+        
+        {title && <h3 class="philosophy-item__title" set:html={title}></h3>}
+    </div>
+    
+    <div class="philosophy-item__body">
+        <slot />
+    </div>
+</div>
+
+<style lang="scss">
+    @use '../../styles/mixins' as *;
+
+    .philosophy-item {
+        max-width: 701px;
+        display: flex;
+        flex-direction: column;
+        gap: 70px; /* Top Group と Body の隙間 */
+
+        @include sp {
+			gap: px-to-vw(40);
+        }
+
+        &__header-group {
+            display: flex;
+            flex-direction: column;
+            gap: 24px; /* Header と Title の隙間 */
+            width: fit-content; 
+            min-width: 100%;
+
+            @include sp {
+                gap: px-to-vw(32);
+            }            
+        }
+
+        &__header {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            line-height: 1;
+        }
+
+        &__label {
+            color: var(--cococo-pink, #F05B60);
+            font-family: 'Libre Baskerville', serif;
+            font-size: 16px;
+        }
+
+        &__sub-label {
+            font-size: 14px;
+            margin-top: 4px;
+
+            @include sp {
+                margin-top: px-to-vw(8);
+            }
+        }
+
+        &__title {
+            font-size: 52px;
+            line-height: 1.8;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+
+            :global(br.u-sp-only) {
+                display: none; 
+            }
+
+            @media (max-width: 1024px) {
+                font-size: 50px; 
+                letter-spacing: -0.02em;
+            }
+
+            @media (max-width: 830px) {
+                display: block;
+                white-space: normal;
+                letter-spacing: normal;
+
+                :global(br.u-sp-only) {
+                    display: block;
+                }
+            }
+
+            @include sp {
+                width: px-to-vw(308);
+                height: px-to-vw(126);
+                font-size: px-to-vw(28);
+                line-height: normal;
+            }
+        }
+
+        &__body {
+            display: flex;
+            flex-direction: column;
+            gap: 70px;
+
+            @include sp {
+                gap: px-to-vw(40);
+            }
+
+            /* スロット経由の要素にスタイルを効かせる */
+            :global(.philosophy-item__text-stack) {
+                display: flex;
+                flex-direction: column;
+                gap: 32px;
+                line-height: 1.8;
+
+                @include sp {
+                    gap: px-to-vw(40);
+                    line-height: 2;
+                }
+            }
+
+            :global(.philosophy-item__text-block) {
+                display: flex;
+                flex-direction: column;
+                gap: 0;
+            }
+
+            :global(br.u-pc-only) {
+                display: block; // PCでは改行
+
+                @include sp {
+                    display: none; // SPでは非表示にして1行に繋げる
+                }
+            }
+        }
+    }
+</style>

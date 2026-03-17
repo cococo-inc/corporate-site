@@ -1,0 +1,196 @@
+---
+import ServiceSectionHeader from './ServiceSectionHeader.astro';
+---
+
+<section id="support-guide" class="support-guide c-section-stack">
+    <ServiceSectionHeader 
+        title="ご依頼・<br class='uSpOnly'>ご相談について" 
+        subTitle="ご依頼の流れや、よくある質問はこちら" 
+    />
+
+    <div id="flow" class="support-guide__content">
+        <h3 class="support-guide__content-title">支援までの流れ</h3>
+
+        <div class="support-step-list">
+            <div class="support-step-item">
+                <div class="support-step-card">
+                    <div class="support-step-head">
+                        <span class="support-step-number">1.</span>
+                        <h4 class="support-step-title">課題ヒアリング</h4>
+                    </div>
+                    <p class="support-step-text">
+                        まずは貴社の現状や背景を丁寧にお伺いし、​課題の​整理を​行います。<br>
+                        プロジェクトの目的やご状況を​共有いただいたうえで、​課題の​本質を​一緒に​見極めて​いきます。​
+                    </p>
+                </div>
+                <div class="support-step-arrow">
+                    <img src="/icon_downArrow.svg" alt="" width="50" height="22" />
+                </div>
+            </div>
+
+            <div class="support-step-item">
+                <div class="support-step-card">
+                    <div class="support-step-head">
+                        <span class="support-step-number">2.</span>
+                        <h4 class="support-step-title">ご提案</h4>
+                    </div>
+                    <p class="support-step-text">
+                        ヒアリング内容をもとに、​目的達成に​向けた​最適な​支援プランを​ご提案します。​<br>
+                        スコープや​期間、​体制、​進め方を​具体的に​整理し、​実現性の​高い​アプローチを​ご提示します。​
+                    </p>
+                </div>
+                <div class="support-step-arrow">
+                    <img src="/icon_downArrow.svg" alt="" width="50" height="22" />
+                </div>
+            </div>
+
+            <div class="support-step-item">
+                <div class="support-step-card">
+                    <div class="support-step-head">
+                        <span class="support-step-number">3.</span>
+                        <h4 class="support-step-title">ご契約</h4>
+                    </div>
+                    <p class="support-step-text">
+                        提案内容を​ご確認いただいたうえで、​契約条件を​調整し、​正式な​ご契約を​締結します。​<br>
+                        契約形態は​プロジェクト内容に​応じて​柔軟に​対応いたします。​
+                    </p>
+                </div>
+                <div class="support-step-arrow">
+                    <img src="/icon_downArrow.svg" alt="" width="50" height="22" />
+                </div>
+            </div>
+
+            <div class="support-step-item">
+                <div class="support-step-card">
+                    <div class="support-step-head">
+                        <span class="support-step-number">4.</span>
+                        <h4 class="support-step-title">キックオフ</h4>
+                    </div>
+                    <p class="support-step-text">
+                        プロジェクトメンバーが​集まり、​目的や​ゴールの​認識を​合わせます。​<br>
+                        進行スケジュール・体制・協働プロセスの​設計を​明確にし、​円滑な​協働の​基盤を​整えます。
+                    </p>
+                </div>
+                <div class="support-step-arrow">
+                    <img src="/icon_downArrow.svg" alt="" width="50" height="22" />
+                </div>
+            </div>
+
+            <div class="support-step-item">
+                <div class="support-step-card">
+                    <div class="support-step-head">
+                        <span class="support-step-number">5.</span>
+                        <h4 class="support-step-title">支援開始</h4>
+                    </div>
+                    <p class="support-step-text">
+                        実際の​支援を​開始します。​<br>
+                        定例ミーティングや​進行報告を​通じて​認識を​すり合わせながら、​プロジェクトを​着実に​推進します。​必要に​応じて​スコープ調整や​追加提案も​行い、​成果に​つな​げていきます。​
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style lang="scss">
+    @use '../../styles/mixins' as *;
+
+    #support-guide {
+        scroll-margin-top: 140px;
+    }
+
+    .support-guide {
+        width: 100%;
+        
+        &__content {
+            display: flex;
+            flex-direction: column;
+            gap: 70px;
+            scroll-margin-top: 140px;
+
+            @include sp {
+                gap: px-to-vw(40);
+            }
+
+            &-title {
+                font-size: 36px;
+                font-weight: bold;
+
+                @include sp {
+                    font-size: px-to-vw(28);
+                }
+            }
+        }
+    }
+
+    .support-step-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .support-step-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .support-step-card {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 100%;
+        border: 1px solid #a7a7a7;
+        border-radius: 10px;
+        padding: 18px 32px;
+    }
+
+    .support-step-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .support-step-number {
+        font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+        font-size: 30px;
+        color: var(--cococo-pink);
+        line-height: 1.5;
+    }
+
+    .support-step-title {
+        font-size: 18px;
+        font-weight: bold;
+        line-height: 1.4;
+   }
+
+    .support-step-text {
+        line-height: 1.8;
+    }
+
+    .support-step-arrow {
+        width: 50px;
+        height: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img {
+            width: 50px;
+            height: 22px;
+
+            @include sp {
+                width: px-to-vw(50);
+            }
+        }
+    }
+
+    :global(.uSpOnly) {
+        display: none;
+        
+        @include sp {
+            display: block;
+        }
+    }
+</style>

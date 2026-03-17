@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/common/PageHeader.astro';
+import PhilosophySection from '../components/company/PhilosophySection.astro';
+import MessageSection from '../components/company/MessageSection.astro';
+import CompanySection from '../components/home/CompanySection.astro';
+import RecruitSection from '../components/company/RecruitSection.astro';
+import SliderSection from '../components/company/SliderSection.astro';
+import ContactSection from '../components/home/ContactSection.astro'; 
+---
+
+<Layout 
+  title="会社概要 | 株式会社cococo"
+  description=""
+  isHeaderFixed={true}
+  isHeaderSimple={false}
+>
+    <PageHeader 
+        titleMain="About Us" 
+        titleSub="会社概要" 
+    />
+
+    <div class="company-page">
+        <div class="company-page__philosophy">
+            <PhilosophySection />
+        </div>
+
+        <div class="company-page__main-content">
+            <MessageSection />
+            <CompanySection />
+            <RecruitSection />
+        </div>
+
+        <div class="company-page__slider">
+            <SliderSection />
+        </div>
+    </div>
+    <div class="company-contact-wrapper">
+        <ContactSection />
+    </div>
+</Layout>
+
+<style lang="scss">
+    @use '../styles/mixins' as *;
+    
+    .company-page {
+        display: flex;
+        flex-direction: column;
+        gap: 120px; 
+
+        @include sp {
+            gap: px-to-vw(100);
+            padding-bottom: px-to-vw(30);
+        }
+
+        &__main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 140px; // Message, Company, Recruit の間の隙間
+            margin-bottom: 20px; 
+
+            @include sp {
+                gap:  px-to-vw(100);
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    .company-contact-wrapper {
+        margin-bottom: 120px; 
+
+        @include sp {
+            margin-bottom: px-to-vw(50);
+        }
+    }
+</style>
