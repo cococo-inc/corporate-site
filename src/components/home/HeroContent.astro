@@ -2,6 +2,9 @@
 import { Image } from 'astro:assets';
 import imgTopSymbol from '../../assets/top/img_top_symbol.png';
 import ButtonLink from '../common/ButtonLink.astro';
+
+const iconPcWhite = "/externalLinks_pc_white.svg";
+const iconSpWhite = "/externalLinks_sp_white.svg";
 ---
 
 <section class="hero-content">
@@ -9,9 +12,13 @@ import ButtonLink from '../common/ButtonLink.astro';
 		<h1 class="hero-content__title">顧客と​共に​考え、​<br>
 			体験と​成果を​つくる​<br>
 			デジタルエージェンシー</h1>
-		<p class="hero-content__description">テクノロジーを​軸に、​<br class="sp-only">体験と​ビジネスの​両面から​事業に​伴走します。​</p>
+		<p class="hero-content__description">テクノロジーを​軸に、​<br>体験と​ビジネスの​両面から​事業に​伴走します。​</p>
 		<div class="hero-content__buttons">
-			<ButtonLink href="https://app.spirinc.com/t/ewZKRiZdk5G5XXDbF0Hnk/as/k-bsUmfbm0ftumkwncR1U/confirm" variant="primary" target="_blank">無料相談する​</ButtonLink>
+			<ButtonLink href="https://app.spirinc.com/t/ewZKRiZdk5G5XXDbF0Hnk/as/k-bsUmfbm0ftumkwncR1U/confirm" variant="primary" target="_blank">
+				無料相談する
+				<img class="icon-external--pc" src={iconPcWhite} alt="外部リンク" width="14" height="14" loading="lazy" />
+				<img class="icon-external--sp" src={iconSpWhite} alt="外部リンク" width="16" height="16" loading="lazy" />
+			​</ButtonLink>
 			<ButtonLink href="/contact?purpose=material" variant="secondary">資料請求</ButtonLink>
 		</div>
 	</div>
@@ -42,7 +49,7 @@ import ButtonLink from '../common/ButtonLink.astro';
 
 	.hero-content {
 		position: relative;
-		width: calc(100% - 40px);
+		width: calc(100% - 80px);
 		max-width: 1018px;
 		margin: 0 auto;
 		padding-left: 0;
@@ -51,7 +58,7 @@ import ButtonLink from '../common/ButtonLink.astro';
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		height: calc(100vh); // Adjust for header/padding
+		height: 100dvh;
 		min-height: 650px; // Ensure content fits
 
 		@include sp {
@@ -63,7 +70,7 @@ import ButtonLink from '../common/ButtonLink.astro';
 			display: block;
 			height: auto;
 			min-height: auto;
-			height: calc(100vh - 78px);
+			height: calc(100dvh - px-to-vw(75));
 			min-height: 600px;
 		}
 	}
@@ -128,7 +135,7 @@ import ButtonLink from '../common/ButtonLink.astro';
 		z-index: 1;
 		flex: 1;
 		// Ensure text doesn't overlap image excessively if needed
-		max-width: 500px; // Adjust based on design if needed
+		max-width: 570px; // Adjust based on design if needed
 
 		@include sp {
 			flex: none;
@@ -189,14 +196,15 @@ import ButtonLink from '../common/ButtonLink.astro';
 	.hero-content__title {
 		font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
 		font-weight: 700;
-		font-size: 38px;
+		font-size: 48px;
 		line-height: 1.5;
 		color: var(--cococo-black, #0c0c0c);
 		margin: 0;
 		margin-bottom: 0;
+		white-space: nowrap;
 
 		@include sp {
-			font-size: px-to-vw(28);
+			font-size: px-to-vw(30);
 		}
 	}
 
@@ -207,24 +215,16 @@ import ButtonLink from '../common/ButtonLink.astro';
 	.hero-content__description {
 		font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
 		font-weight: 400;
-		font-size: 16px;
+		font-size: 18px;
 		line-height: 1.8;
 		color: var(--cococo-black, #0c0c0c);
 		margin: 0;
-		margin-top: 20px;
+		margin-top: 16px;
 		margin-bottom: 0;
 
 		@include sp {
 			font-size: px-to-vw(15);
-			margin-top: px-to-vw(16);
-		}
-	}
-
-	.sp-only {
-		display: none;
-
-		@include sp {
-			display: inline;
+			margin-top: px-to-vw(12);
 		}
 	}
 
@@ -233,13 +233,13 @@ import ButtonLink from '../common/ButtonLink.astro';
 		flex-direction: row;
 		align-items: center;
 		gap: 8px;
-		margin-top: 40px;
+		margin-top: 48px;
 
 		@include sp {
 			flex-direction: column;
 			align-items: flex-start;
-			gap: px-to-vw(10);
-			margin-top: px-to-vw(52);
+			gap: px-to-vw(24);
+			margin-top: px-to-vw(42);
 		}
 	}
 
@@ -276,6 +276,29 @@ import ButtonLink from '../common/ButtonLink.astro';
 
 		@include sp {
 			letter-spacing: px-to-vw(0.9);
+		}
+
+		:global(.btn__label) {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 4px;
+		}
+
+		.icon-external--pc {
+	        display: block;
+
+			@include sp { 
+				display: none;
+			}
+		}
+
+		.icon-external--sp {
+			display: none;
+
+			@include sp {
+				display: block;
+			}
 		}
 	}
 

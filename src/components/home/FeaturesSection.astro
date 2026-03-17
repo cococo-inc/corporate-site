@@ -192,7 +192,7 @@ const optimizedFeature03SpImage = await getImage({
         for (const e of entries) {
           setActive(e.isIntersecting);
         }
-      }, { rootMargin: '0px 0px', threshold: 0.01 });
+      }, { rootMargin: '-50% 0px', threshold: 0 });
       ioActive.observe(section);
     }
   } else {
@@ -213,7 +213,7 @@ const optimizedFeature03SpImage = await getImage({
 	/* Features Section */
 	.features-section {
 		position: relative;
-		padding: 120px 0;
+		padding: 120px 20px;
 		background-color: #f7f5f3;
 		z-index: 10;
 		
@@ -254,7 +254,9 @@ const optimizedFeature03SpImage = await getImage({
 			height: 100vh;
 			z-index: 0; // global-bg(-1)より上、コンテンツ(1)より下
 			opacity: 0;
-			transition: opacity 0.2s ease;
+			transition: opacity 0.8s ease;
+			will-change: opacity;
+			transform: translateZ(0);
 
 			&.is-active {
 				opacity: 1;
@@ -264,7 +266,7 @@ const optimizedFeature03SpImage = await getImage({
 
 	.features-section__container {
 		position: relative;
-		max-width: 1012px;
+		max-width: 1052px;
 		margin: 0 auto;
 		padding: 0 20px;
 		z-index: 1;
@@ -449,12 +451,16 @@ const optimizedFeature03SpImage = await getImage({
 
 	.features-section__feature-cards {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(300px, max-content));
+		grid-template-columns: repeat(3, 320px);
 		gap: 24px;
 		place-content: center;
 		max-width: 1008px;
 		margin: 0 auto;
 		justify-items: center;
+
+		@media (max-width: 1087px) {
+	        grid-template-columns: repeat(2, 320px);
+	    }
 
 		@include sp {
 			grid-template-columns: 1fr; 
