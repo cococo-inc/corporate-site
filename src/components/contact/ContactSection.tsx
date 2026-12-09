@@ -58,7 +58,6 @@ export default function ContactSection({ children }: ContactSectionProps) {
   const {
     register,
     handleSubmit,
-    watch,
     setValue,
     formState: { errors },
   } = useForm<FormData>({
@@ -77,11 +76,6 @@ export default function ContactSection({ children }: ContactSectionProps) {
       setValue('purpose', purpose, { shouldValidate: false });
     }
   }, [setValue]);
-
-  // 入力値をリアルタイムで監視して件名を生成
-  const lastName = watch('lastName') || '';
-  const firstName = watch('firstName') || '';
-  const subject = `【お問い合わせ】${lastName} ${firstName} 様より`;
 
   // エラーが発生したときにスクロール
   useEffect(() => {
@@ -112,7 +106,7 @@ export default function ContactSection({ children }: ContactSectionProps) {
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: encode({
           'form-name': 'contact',
-          'subject': subject,
+          'subject': `【お問い合わせ】${data.company}｜${data.lastName} ${data.firstName} 様より`,
           ...data,
         }),
       });
@@ -229,7 +223,7 @@ export default function ContactSection({ children }: ContactSectionProps) {
             data-netlify-honeypot="bot-field"
             noValidate
           >
-            <input type="hidden" name="subject" value={subject} />
+            <input type="hidden" name="subject" />
             {/* Hidden Input for Netlify Forms */}
             <input type="hidden" name="form-name" value="contact" />
             {/* Honey Pot Field for Spam Protection */}
